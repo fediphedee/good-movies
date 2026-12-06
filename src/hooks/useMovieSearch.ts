@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
 import { isCalm, isChaos, isDark, isStrange } from '../lib/vibes'
+import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
   id: string
@@ -509,5 +510,13 @@ export function useMovieSearch() {
     [allMovies]
   )
 
-  return { search, random, byId, loading, total: allMovies.length }
+  // Curated, hand-ordered Christmas list (seasonal feature). Pins specific
+  // films rather than searching, so it also surfaces the holiday titles that
+  // are otherwise hidden from normal search.
+  const christmas = useCallback(
+    (): Movie[] => selectChristmasPicks(allMovies),
+    [allMovies]
+  )
+
+  return { search, random, byId, christmas, loading, total: allMovies.length }
 }

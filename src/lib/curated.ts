@@ -1,7 +1,7 @@
 // Shared matcher for manually curated title lists (mumblecore, calm, chaos).
 // Matched by normalized title + year (±1 for premiere/release discrepancies).
 
-const normalizeTitle = (title: string) =>
+export const normalizeTitle = (title: string) =>
   title
     .toLowerCase()
     .normalize('NFD')

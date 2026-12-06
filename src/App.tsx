@@ -3,12 +3,14 @@ import { Button } from '@cloudflare/kumo/components/button'
 import { Input } from '@cloudflare/kumo/components/input'
 import { Text } from '@cloudflare/kumo/components/text'
 import { Header } from './components/Header'
-import { HeroTitle, INTRO_DURATION } from './components/HeroTitle'
+import { HeroTitle } from './components/HeroTitle'
+import { Loader } from './components/Loader'
 import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
 import { useMovieSearch } from './hooks/useMovieSearch'
 import type { Movie } from './hooks/useMovieSearch'
 import { useDaylight } from './hooks/useDaylight'
+import { isChristmasSeasonOpen } from './lib/christmas'
 import { asset } from './lib/asset'
 
 const PROMPTS = [
@@ -37,35 +39,23 @@ const PLACEHOLDER_MOODS = [
 ]
 
 export default function App() {
-  const { search, random, byId, loading } = useMovieSearch()
+  const { search, random, byId, christmas, loading } = useMovieSearch()
+  // Seasonal "Christmas Movies" button; auto-retires on 5 Jan 2027.
+  const christmasOpen = isChristmasSeasonOpen()
   // Theme follows local daylight: dark from sunset to sunrise
   const dark = useDaylight()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Movie[]>([])
   const [hasSearched, setHasSearched] = useState(false)
-  // The hero title runs a self-playing "hover preview" of its keyword clips on
-  // first landing; the rest of the page fades in once that intro finishes.
+  // The opening Loader counts 0 → 100% over ~2s, then flips this true; the page
+  // fades in as the loader dissolves away.
   const [introDone, setIntroDone] = useState(false)
-  // A simple counter that climbs 0 → 100% over the intro, shown under the title
-  // while the keyword clips preview-play. Finishes as the page reveals.
-  const [introPct, setIntroPct] = useState(0)
-  // Flips true on the frame after mount so the header can dissolve up from the
-  // opening black screen (and then stay put at the top).
+  // Flips true on the frame after mount so the header can fade in beneath the
+  // loader (and then stay put at the top).
   const [mounted, setMounted] = useState(false)
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true))
     return () => cancelAnimationFrame(id)
-  }, [])
-  useEffect(() => {
-    const start = performance.now()
-    let raf = 0
-    const step = (now: number) => {
-      const p = Math.min(100, Math.round(((now - start) / INTRO_DURATION) * 100))
-      setIntroPct(p)
-      if (p < 100) raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
   }, [])
   const reveal = {
     opacity: introDone ? 1 : 0,
@@ -115,6 +105,9 @@ export default function App() {
   const [cardIndex, setCardIndex] = useState(0)
   // Desktop: reveal 5 at a time, up to a hard cap of 15 (two "load more"s)
   const [visibleCount, setVisibleCount] = useState(5)
+  // A curated, finite list (e.g. the Christmas picks) shows in full — no 15-cap
+  // or "load more"/"still searching" nudge, which are for open-ended searches.
+  const [curated, setCurated] = useState(false)
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)')
     const on = () => setIsMobile(mq.matches)
@@ -148,6 +141,7 @@ export default function App() {
     setHasSearched(true)
     setCardIndex(0)
     setVisibleCount(5)
+    setCurated(false)
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -160,6 +154,7 @@ export default function App() {
     setHasSearched(true)
     setCardIndex(0)
     setVisibleCount(5)
+    setCurated(false)
   }
 
   function clearSearch() {
@@ -168,6 +163,7 @@ export default function App() {
     setHasSearched(false)
     setCardIndex(0)
     setVisibleCount(5)
+    setCurated(false)
     inputRef.current?.focus()
   }
 
@@ -183,6 +179,21 @@ export default function App() {
     setHasSearched(true)
     setCardIndex(0)
     setVisibleCount(5)
+    setCurated(false)
+  }
+
+  // Seasonal "Christmas Movies" button → the curated holiday list, shown like a
+  // search result. Bypasses search, so it surfaces the festive titles that are
+  // otherwise hidden from ordinary queries.
+  function showChristmas() {
+    const picks = christmas()
+    if (picks.length === 0) return
+    setQuery('')
+    setResults(picks)
+    setHasSearched(true)
+    setCardIndex(0)
+    setVisibleCount(picks.length)
+    setCurated(true)
   }
 
   // "Try something else" — bring the search field back into view and focus it
@@ -193,8 +204,12 @@ export default function App() {
 
   return (
     <>
-      {/* The wordmark dissolves up from the opening black screen; the rest of
-          the header (logo, countdown, divider) fades in once the intro ends. */}
+      {/* Opening loader: numeric 0 → 100% over ~2s on the light background,
+          then dissolves away to reveal the page. */}
+      {!introDone && <Loader onDone={() => setIntroDone(true)} />}
+
+      {/* The header fades in beneath the loader; its chrome (logo, countdown,
+          divider) appears once the loader has finished. */}
       <div style={{ opacity: mounted ? 1 : 0, transition: 'opacity 0.5s ease' }}>
         <Header
           onHome={() => { setQuery(''); setResults([]); setHasSearched(false) }}
@@ -211,28 +226,7 @@ export default function App() {
         <div style={!hasSearched
           ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }
           : { padding: isMobile ? '24px 0 40px' : '64px 0 40px' }}>
-          <HeroTitle dark={dark} onIntroDone={() => setIntroDone(true)} />
-
-          {!introDone && (
-            <div
-              aria-hidden
-              style={{
-                position: 'relative',
-                zIndex: 2, // sit above the title's clip layer (e.g. the "tonight?" clip)
-                textAlign: 'center',
-                marginTop: '-56px',
-                marginBottom: '24px',
-                fontFamily: 'var(--font)',
-                fontSize: '11px',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: 'var(--muted)',
-                fontVariantNumeric: 'tabular-nums',
-              }}
-            >
-              {introPct}% loading
-            </div>
-          )}
+          <HeroTitle dark={dark} />
 
           <div style={reveal}>
           <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto 32px' }}>
@@ -303,7 +297,7 @@ export default function App() {
             <button
               type="button"
               className="rgm-btn-link"
-              onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5) }}
+              onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5); setCurated(false) }}
               disabled={loading}
               style={{
                 fontFamily: 'var(--font)',
@@ -316,6 +310,35 @@ export default function App() {
               Surprise me
             </button>
           </div>
+
+          {/* Seasonal: a festive shortcut to the curated Christmas list.
+              Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
+          {christmasOpen && (
+            <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'center' }}>
+              <button
+                type="button"
+                className="rgm-btn-ghost"
+                onClick={showChristmas}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'transparent',
+                  border: '1px solid var(--divider)',
+                  padding: '8px 16px',
+                  fontFamily: 'var(--font)',
+                  fontSize: '12px',
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  color: 'var(--fg)',
+                  cursor: 'pointer',
+                  transition: 'border-color 0.15s ease, color 0.15s ease',
+                }}
+              >
+                <span aria-hidden>🎄</span> Christmas Movies
+              </button>
+            </div>
+          )}
           </div>
         </div>
 
@@ -362,6 +385,11 @@ export default function App() {
                 movie={results[Math.min(cardIndex, results.length - 1)]}
                 onNext={results.length > 1 ? nextMovie : undefined}
               />
+            ) : curated ? (
+              // Curated list (Christmas): show every pick, no cap or nudge.
+              results.map((movie, i) => (
+                <MovieResult key={movie.id} movie={movie} index={i} />
+              ))
             ) : (
               <>
                 {results.slice(0, visibleCount).map((movie, i) => (

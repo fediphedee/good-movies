@@ -5,9 +5,17 @@ interface HeaderProps {
   onHome?: () => void
   /** Sun-countdown chip click — queues the Before Sunset/Sunrise pair */
   onSunClick?: (night: boolean) => void
+  /** During the landing intro only the wordmark shows; the logo, countdown and
+      divider (the "chrome") fade in once the intro finishes. Defaults to on. */
+  showChrome?: boolean
 }
 
-export function Header({ onHome, onSunClick }: HeaderProps) {
+export function Header({ onHome, onSunClick, showChrome = true }: HeaderProps) {
+  const chrome = {
+    opacity: showChrome ? 1 : 0,
+    transition: 'opacity 0.4s ease',
+    pointerEvents: showChrome ? 'auto' : 'none',
+  } as const
   return (
     <header>
       <div
@@ -29,7 +37,7 @@ export function Header({ onHome, onSunClick }: HeaderProps) {
               onHome()
             }
           }}
-          style={{ display: 'block', lineHeight: 0, justifySelf: 'start' }}
+          style={{ display: 'block', lineHeight: 0, justifySelf: 'start', ...chrome }}
         >
           <img
             src={asset('/muybridge_race.gif')}
@@ -54,11 +62,11 @@ export function Header({ onHome, onSunClick }: HeaderProps) {
         </p>
         {/* explicit column: the wordmark is display:none on mobile, which
             would otherwise let this auto-place into the centre slot */}
-        <div style={{ gridColumn: 3, justifySelf: 'end' }}>
+        <div style={{ gridColumn: 3, justifySelf: 'end', ...chrome }}>
           {onSunClick && <SunCountdown onClick={onSunClick} />}
         </div>
       </div>
-      <hr />
+      <hr style={chrome} />
     </header>
   )
 }

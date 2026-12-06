@@ -69,7 +69,7 @@ export default function App() {
   }, [])
   const reveal = {
     opacity: introDone ? 1 : 0,
-    transition: 'opacity 0.85s ease',
+    transition: 'opacity 0.55s ease',
     pointerEvents: introDone ? 'auto' : 'none',
   } as const
   const inputRef = useRef<HTMLInputElement>(null)
@@ -193,13 +193,13 @@ export default function App() {
 
   return (
     <>
-      {/* The brand header dissolves up from the opening black screen and then
-          stays at the top through the loading intro — it is not part of the
-          reveal that waits for the intro to finish. */}
-      <div style={{ opacity: mounted ? 1 : 0, transition: 'opacity 1s ease' }}>
+      {/* The wordmark dissolves up from the opening black screen; the rest of
+          the header (logo, countdown, divider) fades in once the intro ends. */}
+      <div style={{ opacity: mounted ? 1 : 0, transition: 'opacity 0.5s ease' }}>
         <Header
           onHome={() => { setQuery(''); setResults([]); setHasSearched(false) }}
           onSunClick={showSunPair}
+          showChrome={introDone}
         />
       </div>
 

@@ -31,9 +31,9 @@ const DIM = 0.4 // resting opacity for every word
 // one's clip in turn — as if the visitor were hovering each keyword — so they
 // see the hover preview before the rest of the page fades in.
 const INTRO_WORDS = WORDS.filter(w => w.videoLight || w.videoDark).map(w => w.word)
-const INTRO_HOLD = 800 // ms each keyword stays revealed during the intro
-const INTRO_LEAD = 450 // ms of black before the title starts dissolving in
-const INTRO_FADE = 900 // ms the title takes to dissolve in before clips start
+const INTRO_HOLD = 240 // ms each keyword stays revealed during the intro — snappy, near-blink
+const INTRO_LEAD = 80 // ms of black before the title starts dissolving in
+const INTRO_FADE = 220 // ms the title takes to dissolve in before clips start
 
 // Total run time of the landing intro — the page's "% loading" counter counts
 // up over this span, finishing as the sequence settles and the page reveals:
@@ -169,7 +169,7 @@ export function HeroTitle({ dark, onIntroDone }: { dark: boolean; onIntroDone?: 
           transform: 'translate(-50%, -50%)',
           overflow: 'hidden',
           opacity: activeClip ? 1 : 0,
-          transition: 'opacity 0.6s ease',
+          transition: 'opacity 0.12s ease',
           pointerEvents: 'none',
           zIndex: -1,
         }}
@@ -224,7 +224,7 @@ export function HeroTitle({ dark, onIntroDone }: { dark: boolean; onIntroDone?: 
                 display: 'inline-block',
                 marginRight: '0.22em',
                 opacity: isActive ? 1 : DIM,
-                transition: 'opacity 0.5s ease',
+                transition: 'opacity 0.3s ease',
                 cursor: hasVideo ? 'pointer' : 'default',
                 outline: 'none',
                 WebkitTapHighlightColor: 'transparent',

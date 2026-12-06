@@ -48,14 +48,23 @@ function clipFor(c: WordConfig | undefined, dark: boolean): string | null {
 // The resolved URLs of every clip the opening sequence will play in a given
 // theme — what the Loader preloads so the first run shows real film. Resolved
 // with asset() so they match exactly the src the <video> later loads.
-export function heroClipUrls(dark: boolean): string[] {
+function heroClipUrls(dark: boolean): string[] {
   return WORDS
     .map(w => clipFor(w, dark))
     .filter((s): s is string => !!s)
     .map(asset)
 }
 
-export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolean }) {
+// The clip(s) the intro needs to preload, per device. On mobile we play only
+// the 'watching' clip on a loop (see the sequence effect), so there's a single
+// clip to warm — lighter and faster over cellular. Desktop warms all four.
+export function introClipUrls(dark: boolean, mobile: boolean): string[] {
+  if (!mobile) return heroClipUrls(dark)
+  const url = clipFor(WORDS.find(w => w.word === 'watching'), dark)
+  return url ? [asset(url)] : []
+}
+
+export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; revealed?: boolean; mobile?: boolean }) {
   // The word whose clip is currently revealed (hovered on desktop, tapped on
   // mobile, or lit by the opening sequence). Null = nothing revealed.
   const [active, setActive] = useState<string | null>(null)
@@ -81,6 +90,12 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
   // Loader has already warmed them (preloadVideos is memoised), so this resolves
   // at once; on a theme flip it waits for the new theme's clips, with a timeout
   // fallback so a slow clip never stalls the sequence.
+  //
+  // Mobile is different: rapidly swapping the <video> src to flash four clips is
+  // unreliable on mobile Safari (it serialises and throttles video loads), which
+  // is why the flashing sequence never showed on phones. There we skip the
+  // sequence entirely and simply loop the 'watching' clip behind the title once
+  // it's loaded — a single clip, no swapping.
   useEffect(() => {
     if (!revealed) return
     const reduce =
@@ -89,8 +104,16 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
     if (reduce) { setActive(null); return }
 
     let cancelled = false
+
+    if (mobile) {
+      preloadVideos(introClipUrls(dark, true), { timeout: 5000 }).then(() => {
+        if (!cancelled) setActive('watching')
+      })
+      return () => { cancelled = true; setActive(null) }
+    }
+
     const timers: number[] = []
-    preloadVideos(heroClipUrls(dark), { timeout: 4000 }).then(() => {
+    preloadVideos(introClipUrls(dark, false), { timeout: 4000 }).then(() => {
       if (cancelled) return
       let t = 0
       for (const word of SEQUENCE) {
@@ -105,7 +128,7 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
       timers.forEach(clearTimeout)
       setActive(null)
     }
-  }, [revealed, dark])
+  }, [revealed, dark, mobile])
 
   // Load + play the active clip; pause when nothing is revealed. Swapping the
   // src on activation keeps us from preloading every (large) clip at once.

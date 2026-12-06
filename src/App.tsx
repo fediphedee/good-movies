@@ -3,7 +3,7 @@ import { Button } from '@cloudflare/kumo/components/button'
 import { Input } from '@cloudflare/kumo/components/input'
 import { Text } from '@cloudflare/kumo/components/text'
 import { Header } from './components/Header'
-import { HeroTitle, heroClipUrls } from './components/HeroTitle'
+import { HeroTitle, introClipUrls } from './components/HeroTitle'
 import { Loader } from './components/Loader'
 import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
@@ -51,6 +51,12 @@ export default function App() {
   // The opening Loader counts 0 → 100% over ~2s, then flips this true; the page
   // fades in as the loader dissolves away.
   const [introDone, setIntroDone] = useState(false)
+  // Touch devices (phones/tablets) get a calmer intro — one looping clip rather
+  // than the flashing four-clip sequence, which mobile Safari can't play
+  // reliably. Based on a coarse pointer (or a narrow screen), read once at load.
+  const [mobileIntro] = useState(
+    () => window.matchMedia('(max-width: 640px), (pointer: coarse)').matches,
+  )
   // Flips true on the frame after mount so the header can fade in beneath the
   // loader (and then stay put at the top).
   const [mounted, setMounted] = useState(false)
@@ -192,7 +198,7 @@ export default function App() {
     <>
       {/* Opening loader: numeric 0 → 100% over ~2s on the light background,
           then dissolves away to reveal the page. */}
-      {!introDone && <Loader clipUrls={heroClipUrls(dark)} onDone={() => setIntroDone(true)} />}
+      {!introDone && <Loader clipUrls={introClipUrls(dark, mobileIntro)} onDone={() => setIntroDone(true)} />}
 
       {/* The header fades in beneath the loader; its chrome (logo, countdown,
           divider) appears once the loader has finished. */}
@@ -213,7 +219,7 @@ export default function App() {
         <div style={!hasSearched
           ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }
           : { padding: isMobile ? '24px 0 40px' : '64px 0 40px' }}>
-          <HeroTitle dark={dark} revealed={introDone} />
+          <HeroTitle dark={dark} revealed={introDone} mobile={mobileIntro} />
 
           <div style={reveal}>
           <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto 32px' }}>

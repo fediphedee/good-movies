@@ -3,7 +3,7 @@ import { Button } from '@cloudflare/kumo/components/button'
 import { Input } from '@cloudflare/kumo/components/input'
 import { Text } from '@cloudflare/kumo/components/text'
 import { Header } from './components/Header'
-import { HeroTitle } from './components/HeroTitle'
+import { HeroTitle, heroClipUrls } from './components/HeroTitle'
 import { Loader } from './components/Loader'
 import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
@@ -192,7 +192,7 @@ export default function App() {
     <>
       {/* Opening loader: numeric 0 → 100% over ~2s on the light background,
           then dissolves away to reveal the page. */}
-      {!introDone && <Loader onDone={() => setIntroDone(true)} />}
+      {!introDone && <Loader clipUrls={heroClipUrls(dark)} onDone={() => setIntroDone(true)} />}
 
       {/* The header fades in beneath the loader; its chrome (logo, countdown,
           divider) appears once the loader has finished. */}

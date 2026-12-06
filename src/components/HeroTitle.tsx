@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { asset } from '../lib/asset'
+import { preloadVideos } from '../lib/preload'
 
 interface WordConfig {
   word: string
@@ -44,6 +45,16 @@ function clipFor(c: WordConfig | undefined, dark: boolean): string | null {
   return src ?? null
 }
 
+// The resolved URLs of every clip the opening sequence will play in a given
+// theme — what the Loader preloads so the first run shows real film. Resolved
+// with asset() so they match exactly the src the <video> later loads.
+export function heroClipUrls(dark: boolean): string[] {
+  return WORDS
+    .map(w => clipFor(w, dark))
+    .filter((s): s is string => !!s)
+    .map(asset)
+}
+
 export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolean }) {
   // The word whose clip is currently revealed (hovered on desktop, tapped on
   // mobile, or lit by the opening sequence). Null = nothing revealed.
@@ -58,28 +69,18 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
 
   const activeClip = clipFor(WORDS.find(w => w.word === active), dark)
 
-  // Warm the current theme's four clips into the browser cache so the opening
-  // sequence can flash each one instantly — otherwise a cold clip may not
-  // decode within its short window and the word would light with no film behind
-  // it. Re-warms for the new theme on every light/dark flip.
-  useEffect(() => {
-    const urls = new Set(
-      SEQUENCE
-        .map(w => clipFor(WORDS.find(x => x.word === w), dark))
-        .filter((s): s is string => !!s)
-        .map(asset),
-    )
-    const ctrl = new AbortController()
-    urls.forEach(u => { fetch(u, { signal: ctrl.signal }).catch(() => {}) })
-    return () => ctrl.abort()
-  }, [dark])
-
   // Opening flourish: once the page is revealed, step through all four
   // clip-bearing words in order, flashing each clip once for a fraction of a
   // second. It re-runs every time this effect's deps change — on the first
   // reveal, and again each time the theme flips (dark) — so the videos play
   // afresh on every light/dark switch. Identical on desktop and mobile; fixed
   // timers keep it crisp regardless of clip length. Reduced-motion stays calm.
+  //
+  // We wait for this theme's clips to be decoded before stepping, so every word
+  // flashes real film rather than lighting over nothing. On the first load the
+  // Loader has already warmed them (preloadVideos is memoised), so this resolves
+  // at once; on a theme flip it waits for the new theme's clips, with a timeout
+  // fallback so a slow clip never stalls the sequence.
   useEffect(() => {
     if (!revealed) return
     const reduce =
@@ -89,13 +90,16 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
 
     let cancelled = false
     const timers: number[] = []
-    let t = 0
-    for (const word of SEQUENCE) {
-      const at = t
-      timers.push(window.setTimeout(() => { if (!cancelled) setActive(word) }, at))
-      timers.push(window.setTimeout(() => { if (!cancelled) setActive(a => (a === word ? null : a)) }, at + HOLD))
-      t += HOLD + GAP
-    }
+    preloadVideos(heroClipUrls(dark), { timeout: 4000 }).then(() => {
+      if (cancelled) return
+      let t = 0
+      for (const word of SEQUENCE) {
+        const at = t
+        timers.push(window.setTimeout(() => { if (!cancelled) setActive(word) }, at))
+        timers.push(window.setTimeout(() => { if (!cancelled) setActive(a => (a === word ? null : a)) }, at + HOLD))
+        t += HOLD + GAP
+      }
+    })
     return () => {
       cancelled = true
       timers.forEach(clearTimeout)

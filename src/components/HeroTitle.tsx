@@ -25,6 +25,15 @@ const WORDS: WordConfig[] = [
   { word: 'tonight?', videoLight: '/videos/tonight-light.mp4',  videoDark: '/videos/tonight-dark.mp4' },
 ]
 
+// The opening flourish steps through the four clip-bearing words in reading
+// order — What → feel → watching → tonight?/today? — lighting each one and
+// flashing its clip for a fraction of a second, once, then clearing before the
+// next. Fixed timers (not clip length) so it's crisp and identical on desktop
+// and mobile. Tweak these two numbers to retime it.
+const SEQUENCE = WORDS.filter(w => w.videoLight || w.videoDark).map(w => w.word)
+const HOLD = 520 // ms a word stays lit with its clip showing
+const GAP = 130 // ms of darkness between one word and the next
+
 const DIM = 0.4 // resting opacity for every word
 
 // Pick a clip for the current theme, falling back to the other theme's clip
@@ -37,35 +46,62 @@ function clipFor(c: WordConfig | undefined, dark: boolean): string | null {
 
 export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolean }) {
   // The word whose clip is currently revealed (hovered on desktop, tapped on
-  // mobile). Null = nothing revealed, everything dimmed. Once the page reveals
-  // we light "watching" and play its clip a single time (see below).
+  // mobile, or lit by the opening sequence). Null = nothing revealed.
   const [active, setActive] = useState<string | null>(null)
-  // While true, the active clip plays once (no loop) — the opening flourish.
-  // Cleared when that play ends, so the still freezes and later hovers loop.
-  const [autoOnce, setAutoOnce] = useState(false)
   // Remember how the last interaction started, so a touch-tap toggles the
   // clip while a mouse-click doesn't fight the hover state.
   const ptr = useRef<'mouse' | 'pen' | 'touch'>('mouse')
   const videoRef = useRef<HTMLVideoElement>(null)
   const clipLayerRef = useRef<HTMLSpanElement>(null)
-  const didAuto = useRef(false)
   // Per-word element refs, so the clip layer can be centred on the active word.
   const wordRefs = useRef<Record<string, HTMLSpanElement | null>>({})
 
   const activeClip = clipFor(WORDS.find(w => w.word === active), dark)
 
-  // Opening flourish: once the loader clears and the page reveals, light
-  // "watching" and play its clip exactly once, then freeze on the last frame.
-  // Runs a single time. Reduced-motion skips straight to the lit still.
+  // Warm the current theme's four clips into the browser cache so the opening
+  // sequence can flash each one instantly — otherwise a cold clip may not
+  // decode within its short window and the word would light with no film behind
+  // it. Re-warms for the new theme on every light/dark flip.
   useEffect(() => {
-    if (!revealed || didAuto.current) return
-    didAuto.current = true
+    const urls = new Set(
+      SEQUENCE
+        .map(w => clipFor(WORDS.find(x => x.word === w), dark))
+        .filter((s): s is string => !!s)
+        .map(asset),
+    )
+    const ctrl = new AbortController()
+    urls.forEach(u => { fetch(u, { signal: ctrl.signal }).catch(() => {}) })
+    return () => ctrl.abort()
+  }, [dark])
+
+  // Opening flourish: once the page is revealed, step through all four
+  // clip-bearing words in order, flashing each clip once for a fraction of a
+  // second. It re-runs every time this effect's deps change — on the first
+  // reveal, and again each time the theme flips (dark) — so the videos play
+  // afresh on every light/dark switch. Identical on desktop and mobile; fixed
+  // timers keep it crisp regardless of clip length. Reduced-motion stays calm.
+  useEffect(() => {
+    if (!revealed) return
     const reduce =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setAutoOnce(!reduce)
-    setActive('watching')
-  }, [revealed])
+    if (reduce) { setActive(null); return }
+
+    let cancelled = false
+    const timers: number[] = []
+    let t = 0
+    for (const word of SEQUENCE) {
+      const at = t
+      timers.push(window.setTimeout(() => { if (!cancelled) setActive(word) }, at))
+      timers.push(window.setTimeout(() => { if (!cancelled) setActive(a => (a === word ? null : a)) }, at + HOLD))
+      t += HOLD + GAP
+    }
+    return () => {
+      cancelled = true
+      timers.forEach(clearTimeout)
+      setActive(null)
+    }
+  }, [revealed, dark])
 
   // Load + play the active clip; pause when nothing is revealed. Swapping the
   // src on activation keeps us from preloading every (large) clip at once.
@@ -126,7 +162,7 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
           transform: 'translate(-50%, -50%)',
           overflow: 'hidden',
           opacity: activeClip ? 1 : 0,
-          transition: 'opacity 0.12s ease',
+          transition: 'opacity 0.18s ease',
           pointerEvents: 'none',
           zIndex: -1,
         }}
@@ -134,11 +170,10 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
         <video
           ref={videoRef}
           muted
-          // During the opening flourish the clip plays once (no loop); when it
-          // ends we clear the active word so the clip fades away and "watching"
-          // settles back to dimmed. Afterwards hovers loop as normal.
-          loop={!autoOnce}
-          onEnded={() => { setAutoOnce(false); setActive(null) }}
+          // The clip loops for as long as its word is lit — the opening
+          // sequence and hovers alike just toggle which word is active, and the
+          // timers (or the pointer leaving) decide when the clip disappears.
+          loop
           playsInline
           preload="none"
           style={{
@@ -185,7 +220,7 @@ export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolea
                 display: 'inline-block',
                 marginRight: '0.22em',
                 opacity: isActive ? 1 : DIM,
-                transition: 'opacity 0.3s ease',
+                transition: 'opacity 0.18s ease',
                 cursor: hasVideo ? 'pointer' : 'default',
                 outline: 'none',
                 WebkitTapHighlightColor: 'transparent',

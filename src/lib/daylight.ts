@@ -86,6 +86,8 @@ export interface Daylight {
   night: boolean
   /** When the current phase ends (next sunrise or sunset). */
   nextChange: Date
+  /** The most recent past sun event (last sunrise or sunset). */
+  lastChange: Date
 }
 
 export function daylight(now: Date = new Date(), opts?: { ignoreForce?: boolean }): Daylight {
@@ -95,7 +97,11 @@ export function daylight(now: Date = new Date(), opts?: { ignoreForce?: boolean 
   if (!opts?.ignoreForce && typeof location !== 'undefined') {
     const force = new URLSearchParams(location.search).get('sun')
     if (force === 'day' || force === 'night') {
-      return { night: force === 'night', nextChange: new Date(now.getTime() + 86400000) }
+      return {
+        night: force === 'night',
+        nextChange: new Date(now.getTime() + 86400000),
+        lastChange: new Date(now.getTime() - 86400000),
+      }
     }
   }
 
@@ -113,12 +119,25 @@ export function daylight(now: Date = new Date(), opts?: { ignoreForce?: boolean 
   }
   events.sort((a, b) => a.t - b.t)
 
-  const next = events.find(e => e.t > now.getTime())
-  if (!next) {
+  const nowMs = now.getTime()
+  const idx = events.findIndex(e => e.t > nowMs)
+  if (idx === -1) {
     // Deep polar night / midnight sun: no transition nearby, re-check in 6h
-    return { night: polarNight, nextChange: new Date(now.getTime() + 6 * 3600000) }
+    return {
+      night: polarNight,
+      nextChange: new Date(nowMs + 6 * 3600000),
+      lastChange: new Date(nowMs - 6 * 3600000),
+    }
   }
-  return { night: next.rise, nextChange: new Date(next.t) }
+  const next = events[idx]
+  const prev = events[idx - 1]
+  return {
+    night: next.rise,
+    nextChange: new Date(next.t),
+    // The event just behind us; falls back to "now" only in the rare case we
+    // have no prior event in the ±1-day window.
+    lastChange: new Date(prev ? prev.t : nowMs),
+  }
 }
 
 /** Apply the theme for the current moment. Returns the computed daylight. */

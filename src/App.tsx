@@ -9,7 +9,7 @@ import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
 import { useMovieSearch } from './hooks/useMovieSearch'
 import type { Movie } from './hooks/useMovieSearch'
-import { useDaylight } from './hooks/useDaylight'
+import { useTheme } from './hooks/useDaylight'
 import { isChristmasSeasonOpen } from './lib/christmas'
 import { asset } from './lib/asset'
 
@@ -39,11 +39,12 @@ const PLACEHOLDER_MOODS = [
 ]
 
 export default function App() {
-  const { search, random, byId, christmas, loading } = useMovieSearch()
+  const { search, random, christmas, loading } = useMovieSearch()
   // Seasonal "Christmas Movies" button; auto-retires on 5 Jan 2027.
   const christmasOpen = isChristmasSeasonOpen()
-  // Theme follows local daylight: dark from sunset to sunrise
-  const dark = useDaylight()
+  // Theme opens on local daylight (dark from sunset to sunrise); the sun chip
+  // toggles it by hand from there.
+  const { dark, toggle: toggleTheme } = useTheme()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Movie[]>([])
   const [hasSearched, setHasSearched] = useState(false)
@@ -167,21 +168,6 @@ export default function App() {
     inputRef.current?.focus()
   }
 
-  // Sun-countdown chip → the Linklater double bill, presented like a search
-  // result. The film matching the countdown ("Before Sunset" by day,
-  // "Before Sunrise" by night) leads. Letterboxd ids from movies.json.
-  function showSunPair(night: boolean) {
-    const ids = night ? ['2bcU', 'before-sunset'] : ['before-sunset', '2bcU']
-    const pair = ids.map(byId).filter((m): m is Movie => m !== null)
-    if (pair.length === 0) return
-    setQuery('')
-    setResults(pair)
-    setHasSearched(true)
-    setCardIndex(0)
-    setVisibleCount(5)
-    setCurated(false)
-  }
-
   // Seasonal "Christmas Movies" button → the curated holiday list, shown like a
   // search result. Bypasses search, so it surfaces the festive titles that are
   // otherwise hidden from ordinary queries.
@@ -213,7 +199,8 @@ export default function App() {
       <div style={{ opacity: mounted ? 1 : 0, transition: 'opacity 0.5s ease' }}>
         <Header
           onHome={() => { setQuery(''); setResults([]); setHasSearched(false) }}
-          onSunClick={showSunPair}
+          dark={dark}
+          onToggleTheme={toggleTheme}
           showChrome={introDone}
         />
       </div>

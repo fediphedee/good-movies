@@ -1,34 +1,49 @@
 import { useEffect, useState } from 'react'
 import { daylight } from '../lib/daylight'
 
-// Countdown to the next solar event, doubling as a Linklater film title:
-// "38 min. Before Sunset" by day, "… Before Sunrise" by night. Clicking it
-// queues the matching double bill (wired up by the parent). Always shows the
-// real sun times, even when the ?sun= preview override forces a theme.
-function read() {
+// The sun chip doubles as the light/dark toggle. Its text narrates the mode's
+// relationship to the real sun, as a Linklater-style title:
+//   • mode matches the sky  → counts DOWN to the next flip
+//       day + light  → "… Before Sunset"    (until it gets dark)
+//       night + dark  → "… Before Sunrise"  (until it gets light)
+//   • mode is held against the sky (manual override) → counts UP since the last
+//       day + dark   → "… After Sunrise"    (how long since the sun came up)
+//       night + light → "… After Sunset"    (how long since the sun went down)
+// Always reads the *real* sun times, even under the ?sun= preview override.
+function duration(ms: number) {
+  const mins = Math.max(1, Math.round(ms / 60000))
+  return mins < 60 ? `${mins} min.` : `${Math.floor(mins / 60)} h ${mins % 60} min.`
+}
+
+function read(dark: boolean) {
   const d = daylight(undefined, { ignoreForce: true })
-  const mins = Math.max(1, Math.round((d.nextChange.getTime() - Date.now()) / 60000))
-  return { night: d.night, mins }
+  const realNight = d.night
+  const now = Date.now()
+  // Mode matches the sky → count down to the next sunrise/sunset.
+  if (dark === realNight) {
+    return `${duration(d.nextChange.getTime() - now)} Before ${realNight ? 'Sunrise' : 'Sunset'}`
+  }
+  // Mode held against the sky → count up since the last sunrise/sunset.
+  return `${duration(now - d.lastChange.getTime())} After ${realNight ? 'Sunset' : 'Sunrise'}`
 }
 
-function label({ night, mins }: { night: boolean; mins: number }) {
-  const count = mins < 60 ? `${mins} min.` : `${Math.floor(mins / 60)} h ${mins % 60} min.`
-  return `${count} Before ${night ? 'Sunrise' : 'Sunset'}`
-}
+export function SunCountdown({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
+  const [text, setText] = useState(() => read(dark))
 
-export function SunCountdown({ onClick }: { onClick: (night: boolean) => void }) {
-  const [state, setState] = useState(read)
-
+  // Refresh when the mode changes and on a slow tick (the counter creeps).
   useEffect(() => {
-    const t = setInterval(() => setState(read()), 30_000)
+    setText(read(dark))
+    const t = setInterval(() => setText(read(dark)), 30_000)
     return () => clearInterval(t)
-  }, [])
+  }, [dark])
 
   return (
     <button
       type="button"
       className="rgm-btn-link rgm-sun-chip"
-      onClick={() => onClick(state.night)}
+      onClick={onToggle}
+      aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}
+      title={`Switch to ${dark ? 'light' : 'dark'} mode`}
       style={{
         fontFamily: 'var(--font)',
         fontSize: '12px',
@@ -37,7 +52,7 @@ export function SunCountdown({ onClick }: { onClick: (night: boolean) => void })
         transition: 'color 0.15s ease',
       }}
     >
-      {label(state)}
+      {text}
     </button>
   )
 }

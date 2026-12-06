@@ -3,14 +3,16 @@ import { SunCountdown } from './SunCountdown'
 
 interface HeaderProps {
   onHome?: () => void
-  /** Sun-countdown chip click — queues the Before Sunset/Sunrise pair */
-  onSunClick?: (night: boolean) => void
+  /** Current displayed mode (true = dark), shown by the sun chip. */
+  dark?: boolean
+  /** Sun-chip click — toggles light/dark mode. */
+  onToggleTheme?: () => void
   /** During the landing intro only the wordmark shows; the logo, countdown and
       divider (the "chrome") fade in once the intro finishes. Defaults to on. */
   showChrome?: boolean
 }
 
-export function Header({ onHome, onSunClick, showChrome = true }: HeaderProps) {
+export function Header({ onHome, dark = false, onToggleTheme, showChrome = true }: HeaderProps) {
   const chrome = {
     opacity: showChrome ? 1 : 0,
     transition: 'opacity 0.4s ease',
@@ -63,7 +65,7 @@ export function Header({ onHome, onSunClick, showChrome = true }: HeaderProps) {
         {/* explicit column: the wordmark is display:none on mobile, which
             would otherwise let this auto-place into the centre slot */}
         <div style={{ gridColumn: 3, justifySelf: 'end', ...chrome }}>
-          {onSunClick && <SunCountdown onClick={onSunClick} />}
+          {onToggleTheme && <SunCountdown dark={dark} onToggle={onToggleTheme} />}
         </div>
       </div>
       <hr style={chrome} />

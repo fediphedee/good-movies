@@ -30592,6 +30592,67 @@
       ]
     },
     {
+      "id": "bad-apples-2025",
+      "title": "Bad Apples",
+      "year": 2025,
+      "rating": 3.5,
+      "watchedDate": "2026-11-29",
+      "letterboxdUri": "https://letterboxd.com/film/bad-apples-2025",
+      "genres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "runtime": 100,
+      "synopsis": "A struggling primary school teacher is forced to take drastic action because of a foul-mouthed, violent student, and uncovers how her community will turn a blind eye to the most outrageous events to preserve harmony and their sense of safety.",
+      "posterPath": "/pcPLnxCThCIo9JFQIMFX4kAE5Yz.jpg",
+      "director": "Jonatan Etzler",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1198654,
+      "moods": [
+        "funny-dark",
+        "cerebral",
+        "strange"
+      ],
+      "keywords": [
+        "based on novel or book",
+        "england",
+        "dark comedy",
+        "satire",
+        "social commentary",
+        "school teacher",
+        "thoughtful",
+        "complex",
+        "cautionary",
+        "absurd",
+        "critical",
+        "intense",
+        "baffled",
+        "frustrated"
+      ],
+      "voteCount": 201,
+      "popularity": 6.4904,
+      "actors": [
+        "Saoirse Ronan",
+        "Eddie Waller",
+        "Nia Brown",
+        "Jacob Anderson",
+        "Rakie Ayola",
+        "Robert Emms",
+        "Sean Gilder",
+        "Kerry Howard",
+        "Jaye Jacobs",
+        "Joanna van Kampen"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "GB",
+        "US"
+      ]
+    },
+    {
       "id": "bang-my-box-the-robin-byrd-story",
       "title": "Bang My Box: The Robin Byrd Story",
       "year": 2026,
@@ -98583,6 +98644,6 @@
       ]
     }
   ],
-  "total": 1635,
-  "generated": "2026-11-21T16:58:17.412Z"
+  "total": 1636,
+  "generated": "2026-12-06T11:20:36.143Z"
 }

@@ -267,11 +267,11 @@ export default function App() {
             )}
           </div>
 
-          {/* Submit — "Find a film" is the primary action; "Surprise me" is a
-              quiet text link so it doesn't compete for attention. */}
+          {/* Submit — "Find a film" is the primary action, then the seasonal
+              Christmas shortcut, then "Surprise me" as a quiet text link. */}
           <div style={isMobile
             ? { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', width: '100%' }
-            : { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
+            : { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
             <Button
               variant="primary"
               onClick={() => handleSearch(query)}
@@ -281,6 +281,21 @@ export default function App() {
             >
               Find a film
             </Button>
+
+            {/* Seasonal: a festive shortcut to the curated Christmas list.
+                Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
+            {christmasOpen && (
+              <Button
+                variant="primary"
+                onClick={showChristmas}
+                disabled={loading}
+                className="rgm-btn-christmas text-xs tracking-widest uppercase justify-center"
+                style={{ width: isMobile ? '100%' : undefined }}
+              >
+                <span aria-hidden>🎄</span> Pretty Good Christmas Movies
+              </Button>
+            )}
+
             <button
               type="button"
               className="rgm-btn-link"
@@ -297,35 +312,6 @@ export default function App() {
               Surprise me
             </button>
           </div>
-
-          {/* Seasonal: a festive shortcut to the curated Christmas list.
-              Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
-          {christmasOpen && (
-            <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'center' }}>
-              <button
-                type="button"
-                className="rgm-btn-ghost"
-                onClick={showChristmas}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: 'transparent',
-                  border: '1px solid var(--divider)',
-                  padding: '8px 16px',
-                  fontFamily: 'var(--font)',
-                  fontSize: '12px',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  color: 'var(--fg)',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.15s ease, color 0.15s ease',
-                }}
-              >
-                <span aria-hidden>🎄</span> Christmas Movies
-              </button>
-            </div>
-          )}
           </div>
         </div>
 
@@ -430,7 +416,7 @@ export default function App() {
 
       <footer style={{ ...reveal, borderTop: '1px solid var(--divider)', padding: '32px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '64px', textAlign: 'center' }}>
         <p style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.04em' }}>
-          Powered by my{' '}
+          These are the movies I think are pretty good. Powered by my{' '}
           <a
             href="https://letterboxd.com/fediphe/"
             target="_blank"

@@ -226,7 +226,7 @@ export default function App() {
         <div style={!hasSearched
           ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }
           : { padding: isMobile ? '24px 0 40px' : '64px 0 40px' }}>
-          <HeroTitle dark={dark} />
+          <HeroTitle dark={dark} revealed={introDone} />
 
           <div style={reveal}>
           <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto 32px' }}>

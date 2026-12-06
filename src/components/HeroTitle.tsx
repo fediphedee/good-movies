@@ -35,28 +35,37 @@ function clipFor(c: WordConfig | undefined, dark: boolean): string | null {
   return src ?? null
 }
 
-// The word that stays lit at rest: nothing on desktop (wait for a hover), and
-// on mobile — where there's no hover — "watching" is kept active as a default.
-function restingWord(): string | null {
-  return typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
-    ? 'watching'
-    : null
-}
-
-export function HeroTitle({ dark }: { dark: boolean }) {
+export function HeroTitle({ dark, revealed }: { dark: boolean; revealed?: boolean }) {
   // The word whose clip is currently revealed (hovered on desktop, tapped on
-  // mobile). Null = nothing revealed, everything dimmed. Settles on the resting
-  // word at rest (null on desktop, "watching" on mobile).
-  const [active, setActive] = useState<string | null>(() => restingWord())
+  // mobile). Null = nothing revealed, everything dimmed. Once the page reveals
+  // we light "watching" and play its clip a single time (see below).
+  const [active, setActive] = useState<string | null>(null)
+  // While true, the active clip plays once (no loop) — the opening flourish.
+  // Cleared when that play ends, so the still freezes and later hovers loop.
+  const [autoOnce, setAutoOnce] = useState(false)
   // Remember how the last interaction started, so a touch-tap toggles the
   // clip while a mouse-click doesn't fight the hover state.
   const ptr = useRef<'mouse' | 'pen' | 'touch'>('mouse')
   const videoRef = useRef<HTMLVideoElement>(null)
   const clipLayerRef = useRef<HTMLSpanElement>(null)
+  const didAuto = useRef(false)
   // Per-word element refs, so the clip layer can be centred on the active word.
   const wordRefs = useRef<Record<string, HTMLSpanElement | null>>({})
 
   const activeClip = clipFor(WORDS.find(w => w.word === active), dark)
+
+  // Opening flourish: once the loader clears and the page reveals, light
+  // "watching" and play its clip exactly once, then freeze on the last frame.
+  // Runs a single time. Reduced-motion skips straight to the lit still.
+  useEffect(() => {
+    if (!revealed || didAuto.current) return
+    didAuto.current = true
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setAutoOnce(!reduce)
+    setActive('watching')
+  }, [revealed])
 
   // Load + play the active clip; pause when nothing is revealed. Swapping the
   // src on activation keeps us from preloading every (large) clip at once.
@@ -125,7 +134,11 @@ export function HeroTitle({ dark }: { dark: boolean }) {
         <video
           ref={videoRef}
           muted
-          loop
+          // During the opening flourish the clip plays once (no loop); when it
+          // ends we clear the active word so the clip fades away and "watching"
+          // settles back to dimmed. Afterwards hovers loop as normal.
+          loop={!autoOnce}
+          onEnded={() => { setAutoOnce(false); setActive(null) }}
           playsInline
           preload="none"
           style={{

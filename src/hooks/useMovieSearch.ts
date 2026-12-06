@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark } from '../lib/vibes'
+import { isCalm, isChaos, isDark, isStrange } from '../lib/vibes'
 
 export interface Movie {
   id: string
@@ -53,7 +53,7 @@ const MOOD_TRIGGERS: Record<string, string[]> = {
 
   // funny-dark
   satire: ['funny-dark'], satirical: ['funny-dark'],
-  absurd: ['funny-dark', 'strange'], uncomfortable: ['funny-dark'],
+  absurd: ['funny-dark'], uncomfortable: ['funny-dark'],
   twisted: ['twisted', 'funny-dark'],
 
   // late-night
@@ -78,10 +78,8 @@ const MOOD_TRIGGERS: Record<string, string[]> = {
   epic: ['epic'], grand: ['epic'], sweeping: ['epic'],
   historical: ['epic'], long: ['epic'], big: ['epic'],
 
-  // strange
-  surreal: ['strange'], weird: ['strange'], dreamlike: ['strange'],
-  dream: ['strange'], experimental: ['strange'], odd: ['strange'],
-  bizarre: ['strange'], uncanny: ['strange'],
+  // "strange"/"surreal"/"weird"/"bizarre"/… now hard-filter to the curated
+  // strange list (see wantsStrange), so they're no longer mood triggers.
 
   // sharp
   short: ['sharp'], quick: ['sharp'], tight: ['sharp'],
@@ -132,7 +130,6 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
   animation: ['warm', 'breezy'],
   western: ['epic'],
   mystery: ['tense', 'twisted'],
-  fantasy: ['strange'],
 }
 
 function tokenize(text: string): string[] {
@@ -222,6 +219,11 @@ const wantsChaos = (q: string) =>
 // dark list (lib/vibes.ts).
 const wantsDark = (q: string) =>
   /\b(dark|bleak|sinister|ominous|cold|miserable|hopeless|feel bad)\b/.test(q)
+
+// "strange" / "surreal" / "weird" (and friends) → only films on the manual
+// strange list (lib/vibes.ts), not the noisy auto "strange" mood.
+const wantsStrange = (q: string) =>
+  /\b(strange|surreal|surrealist|weird|bizarre|dreamlike|uncanny|trippy|psychedelic|experimental|off-?beat|off-?kilter|lynchian|mind-?bending)\b/.test(q)
 
 // Christmas films are hidden unless the query is explicitly festive; then only
 // they show. Matched on the "christmas" keyword.
@@ -418,6 +420,7 @@ export function useMovieSearch() {
     const calm = wantsCalm(fullQuery)
     const chaos = wantsChaos(fullQuery)
     const dark = wantsDark(fullQuery)
+    const strange = wantsStrange(fullQuery)
     // "…I haven't seen" → surface obscure picks first (ascending popularity)
     const obscureFirst = /haven'?t\s+(seen|watched|heard)|never\s+seen|unseen|underseen/.test(fullQuery)
     const targetMoods = new Set<string>()
@@ -458,7 +461,7 @@ export function useMovieSearch() {
       // christmas films only surface for festive queries; hidden otherwise —
       // except explicit curated vibe picks (The Green Knight has a "christmas"
       // keyword but belongs to the chaos list)
-      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || !isChristmasFilm(m)))
+      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || !isChristmasFilm(m)))
       // "musical" → real musicals only
       .filter(m => !musical || isMusical(m))
       // "laugh" → comedies only
@@ -473,6 +476,7 @@ export function useMovieSearch() {
       .filter(m => !calm || isCalm(m.title, m.year))
       .filter(m => !chaos || isChaos(m.title, m.year))
       .filter(m => !dark || isDark(m.title, m.year))
+      .filter(m => !strange || isStrange(m.title, m.year))
       .filter(m => {
         if (themes.size === 0) return true
         return m.keywords.some(k => {

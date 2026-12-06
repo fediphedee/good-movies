@@ -95,6 +95,65 @@ const DARK_TITLES: [string, number][] = [
   ['Wuthering Heights', 2011],
 ]
 
+// "strange"/"surreal"/"weird"/"bizarre" → this hand-curated list instead of the
+// noisy auto "strange" mood (which over-tagged ~200 films).
+const STRANGE_TITLES: [string, number][] = [
+  ['Annette', 2021],
+  ['mother!', 2017],
+  ['Southland Tales', 2006],
+  ['Dogtooth', 2009],
+  ['Poor Things', 2023],
+  ['Titane', 2021],
+  ['Angel Heart', 1987],
+  ['Brazil', 1985],
+  ['Bugonia', 2025],
+  ['Delicatessen', 1991],
+  ['Dogville', 2003],
+  ['Donkey Skin', 1970],
+  ['Everything Everywhere All at Once', 2022],
+  ['I Saw the TV Glow', 2024],
+  ['Kinds of Kindness', 2024],
+  ['Love Lies Bleeding', 2024],
+  ['Palombella rossa', 1989],
+  ['Paprika', 2006],
+  ['Santa Sangre', 1989],
+  ['Sick of Myself', 2022],
+  ['The Big Lebowski', 1998],
+  ['The Favourite', 2018],
+  ['The Fly', 1986],
+  ['The Lobster', 2015],
+  ['The Shining', 1980],
+  ['The Sweet East', 2023],
+  ['The Wizard of Oz', 1939],
+  ['Under the Silver Lake', 2018],
+  ['Videodrome', 1983],
+  ['Your Name.', 2016],
+  ['Beau Is Afraid', 2023],
+  ['Die My Love', 2025],
+  ['Easy Rider', 1969],
+  ['Eddington', 2025],
+  ['Enemy', 2013],
+  ['Filth', 2013],
+  ['I\'m Thinking of Ending Things', 2020],
+  ['Melancholia', 2011],
+  ['Mulholland Drive', 2001],
+  ['Rotting in the Sun', 2023],
+  ['Sorry to Bother You', 2018],
+  ['The Day of the Beast', 1995],
+  ['The Killing of a Sacred Deer', 2017],
+  ['A Nightmare on Elm Street', 1984],
+  ['Donnie Darko', 2001],
+  ['Heavenly Creatures', 1994],
+  ['Mandy', 2018],
+  ['Spencer', 2021],
+  ['The New Monsters', 1977],
+  ['Twin Peaks: Fire Walk with Me', 1992],
+  // Pending — not in the library yet; will qualify once added to movies.json:
+  ['The Triplets of Belleville', 2003],
+  ['The Secret of NIMH', 1982],
+]
+
 export const isCalm = makeCuratedMatcher(CALM_TITLES)
 export const isChaos = makeCuratedMatcher(CHAOS_TITLES)
 export const isDark = makeCuratedMatcher(DARK_TITLES)
+export const isStrange = makeCuratedMatcher(STRANGE_TITLES)

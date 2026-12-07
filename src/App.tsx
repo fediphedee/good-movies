@@ -7,7 +7,7 @@ import { HeroTitle, introClipUrls } from './components/HeroTitle'
 import { Loader } from './components/Loader'
 import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
-import { useMovieSearch } from './hooks/useMovieSearch'
+import { useMovieSearch, isCuratedVibeQuery } from './hooks/useMovieSearch'
 import type { Movie } from './hooks/useMovieSearch'
 import { useTheme } from './hooks/useDaylight'
 import { isChristmasSeasonOpen } from './lib/christmas'
@@ -15,10 +15,11 @@ import { asset } from './lib/asset'
 
 const PROMPTS = [
   'something slow and sad',
-  'a 70s thriller I haven\'t seen',
+  '70s vibes',
   'funny but not stupid',
   'I want to feel something',
   'late night, can\'t sleep',
+  'dreamcore',
   'something Italian',
   'under 90 minutes',
   'best film of the 80s',
@@ -144,11 +145,13 @@ export default function App() {
     const trimmed = q.trim()
     if (!trimmed) return
     setQuery(trimmed)
-    setResults(search(trimmed))
+    const res = search(trimmed)
+    const vibe = isCuratedVibeQuery(trimmed)
+    setResults(res)
     setHasSearched(true)
     setCardIndex(0)
-    setVisibleCount(5)
-    setCurated(false)
+    setVisibleCount(vibe ? res.length : 5)
+    setCurated(vibe)
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -157,11 +160,13 @@ export default function App() {
 
   function applyPrompt(p: string) {
     setQuery(p)
-    setResults(search(p))
+    const res = search(p)
+    const vibe = isCuratedVibeQuery(p)
+    setResults(res)
     setHasSearched(true)
     setCardIndex(0)
-    setVisibleCount(5)
-    setCurated(false)
+    setVisibleCount(vibe ? res.length : 5)
+    setCurated(vibe)
   }
 
   function clearSearch() {
@@ -369,7 +374,8 @@ export default function App() {
                 onNext={results.length > 1 ? nextMovie : undefined}
               />
             ) : curated ? (
-              // Curated list (Christmas): show every pick, no cap or nudge.
+              // Curated list (Christmas, or a hand-picked vibe like slow-and-sad):
+              // show every pick, no 15-cap or "load more"/"still searching" nudge.
               results.map((movie, i) => (
                 <MovieResult key={movie.id} movie={movie} index={i} />
               ))

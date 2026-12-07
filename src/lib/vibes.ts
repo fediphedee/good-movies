@@ -67,6 +67,7 @@ const CHAOS_TITLES: [string, number][] = [
   ['Paprika', 2006],
   ['Black Swan', 2010],
   ['Triangle of Sadness', 2022],
+  ['Sister Midnight', 2024],
 ]
 
 const DARK_TITLES: [string, number][] = [
@@ -153,7 +154,135 @@ const STRANGE_TITLES: [string, number][] = [
   ['The Secret of NIMH', 1982],
 ]
 
+// "slow and sad" / "sad" / "melancholy" (and friends) → this hand-curated list
+// instead of the broad `devastating`+`languid` mood net, which pulled in films
+// Federica didn't want here (La La Land, Whiplash, Blade Runner). A few picks
+// (Small Body, Honeyland, High Life) aren't tagged sad at all, so only a curated
+// list can surface them.
+const SLOW_SAD_TITLES: [string, number][] = [
+  ['Tully', 2018],
+  ['Inside Llewyn Davis', 2013],
+  ['Frances Ha', 2012],
+  ['Aftersun', 2022],
+  ['Portrait of a Lady on Fire', 2019],
+  ['The Brutalist', 2024],
+  ['All of Us Strangers', 2023],
+  ['Nomadland', 2020],
+  ['Columbus', 2017],
+  ['Eternal Sunshine of the Spotless Mind', 2004],
+  ['If Beale Street Could Talk', 2018],
+  ['Another Earth', 2011],
+  ['The Virgin Suicides', 1999],
+  ['Small Body', 2021],
+  ['Honeyland', 2019],
+  ['High Life', 2018],
+  ['Waves', 2019],
+  ['The Souvenir', 2019],
+  ['Never Rarely Sometimes Always', 2020],
+  ['The Assistant', 2019],
+  ['Lamb', 2021],
+]
+
+// "70s vibes" is NOT a closed list — it's the whole 1970s decade, but with these
+// six pinned to the top and the over-famous ones (both Godfathers, Jaws) hidden.
+// The rest of the decade still shows below the pins.
+const SEVENTIES_PIN_TITLES: [string, number][] = [
+  ['All That Jazz', 1979],
+  ['A Woman Under the Influence', 1974],
+  ['Nosferatu the Vampyre', 1979],
+  ['Love and Death', 1975],
+  ['Dersu Uzala', 1975],
+  ['Donkey Skin', 1970],
+]
+const SEVENTIES_BLOCK_TITLES: [string, number][] = [
+  ['The Godfather', 1972],
+  ['The Godfather Part II', 1974],
+  ['Jaws', 1975],
+]
+
+// "I want to feel something" / "feel something" → this hand-curated list of
+// emotionally resonant films, not the broad `devastating` mood net. Several
+// picks (Drinking Buddies, Stranger Than Fiction, Asteroid City, the animated
+// ones) aren't tagged devastating, so only a curated list surfaces them.
+const FEEL_SOMETHING_TITLES: [string, number][] = [
+  ['Dogville', 2003],
+  ['Lost in Translation', 2003],
+  ['La La Land', 2016],
+  ['Casablanca', 1942],
+  ['Nope', 2022],
+  ['Aftersun', 2022],
+  ['Moulin Rouge!', 2001],
+  ['Whiplash', 2014],
+  ['Come and See', 1985],
+  ['All That Jazz', 1979],
+  ['Sentimental Value', 2025],
+  ['Sorry, Baby', 2025],
+  ['Drinking Buddies', 2013],
+  ['Blue Valentine', 2010],
+  ['Take This Waltz', 2011],
+  ['Stranger Than Fiction', 2006],
+  ['Romeo + Juliet', 1996],
+  ['I Saw the TV Glow', 2024],
+  ['The Zone of Interest', 2023],
+  ['The Boy and the Heron', 2023],
+  ['Asteroid City', 2023],
+  ['Eighth Grade', 2018],
+  ['The Banshees of Inisherin', 2022],
+  ['West Side Story', 2021],
+  ["Guillermo del Toro's Pinocchio", 2022],
+  ['The Fabelmans', 2022],
+  ['The Worst Person in the World', 2021],
+  ['Another Round', 2020],
+]
+
+// "late night, can't sleep" → this hand-curated quiet/nocturnal-drift list. The
+// chip's words ("late night", "can't sleep") matched NO mood before, so it
+// returned random top-rated films; and the auto `late-night` mood is noisy
+// (90 films: La La Land, Soul, Howl's leak in). This is the real 3am vibe.
+const LATE_NIGHT_TITLES: [string, number][] = [
+  ['Drive', 2011],
+  ['Mulholland Drive', 2001],
+  ['Perfect Blue', 1997],
+  ['Only Lovers Left Alive', 2013],
+  ['Blade Runner', 1982],
+  ['Insomnia', 2002],
+  ['Before Sunrise', 1995],
+  ['Columbus', 2017],
+  ['I Saw the TV Glow', 2024],
+  ['Mogwai: If the Stars Had a Sound', 2024],
+  ['The Green Knight', 2021],
+  ['Evangelion: 3.0+1.0 Thrice Upon a Time', 2021],
+  ['All of Us Strangers', 2023],
+  ['Locke', 2013],
+  ['25th Hour', 2002],
+  ['Coherence', 2013],
+  ['Eyes Wide Shut', 1999],
+]
+
+// "dreamcore" → this hand-curated list of dream-logic / liminal / unreal films.
+const DREAMCORE_TITLES: [string, number][] = [
+  ['Perfect Blue', 1997],
+  ['Scavengers Reign', 2023],
+  ['Under the Silver Lake', 2018],
+  ['eXistenZ', 1999],
+  ['The Boy and the Heron', 2023],
+  ["Rosemary's Baby", 1968],
+  ['High Life', 2018],
+  ['Twin Peaks: Fire Walk with Me', 1992],
+  ['Vertigo', 1958],
+  ['Mulholland Drive', 2001],
+  ['Eyes Wide Shut', 1999],
+  ['Come and See', 1985],
+  ['The Killing of a Sacred Deer', 2017],
+]
+
 export const isCalm = makeCuratedMatcher(CALM_TITLES)
 export const isChaos = makeCuratedMatcher(CHAOS_TITLES)
 export const isDark = makeCuratedMatcher(DARK_TITLES)
 export const isStrange = makeCuratedMatcher(STRANGE_TITLES)
+export const isSlowSad = makeCuratedMatcher(SLOW_SAD_TITLES)
+export const isFeelSomething = makeCuratedMatcher(FEEL_SOMETHING_TITLES)
+export const isLateNight = makeCuratedMatcher(LATE_NIGHT_TITLES)
+export const isDreamcore = makeCuratedMatcher(DREAMCORE_TITLES)
+export const isSeventiesPin = makeCuratedMatcher(SEVENTIES_PIN_TITLES)
+export const isSeventiesBlock = makeCuratedMatcher(SEVENTIES_BLOCK_TITLES)

@@ -37,6 +37,11 @@ const ADDITIONS = [
   { title: 'Brazil', year: 1985, slug: 'brazil', rating: 4 },
   { title: 'Killer Joe', year: 2011, slug: 'killer-joe', rating: 4 },
   { title: 'Se7en', year: 1995, slug: 'se7en', rating: 4 },
+  // batch 8 (2026-12-07) — fill-ins for curated chip lists (late-night,
+  // feel-something, best-of-80s). tmdbId pinned to avoid common-title mis-matches.
+  { title: 'After Hours', year: 1985, slug: 'after-hours', tmdbId: 10843 }, // Scorsese
+  { title: 'A Fantastic Woman', year: 2017, slug: 'a-fantastic-woman', tmdbId: 429191 }, // Lelio
+  { title: 'The Secret of NIMH', year: 1982, slug: 'the-secret-of-nimh', tmdbId: 11704 }, // Don Bluth
 ]
 const DEFAULT_RATING = 4
 const WATCHED_DATE = '2026-07-08'

@@ -8832,6 +8832,61 @@
       ]
     },
     {
+      "id": "a-fantastic-woman",
+      "title": "A Fantastic Woman",
+      "year": 2017,
+      "rating": 4,
+      "watchedDate": "2026-07-08",
+      "letterboxdUri": "https://letterboxd.com/film/a-fantastic-woman",
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 104,
+      "synopsis": "Marina's life is thrown into turmoil following the death of her partner. Mourning the loss of the man she loved, she finds herself under intense scrutiny from those with no regard for her privacy.",
+      "posterPath": "/x2yNruMR8bAJOIQ3wd7HR9qWjW3.jpg",
+      "director": "Sebastián Lelio",
+      "moodTags": [
+        "2000s",
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 429191,
+      "moods": [
+        "devastating"
+      ],
+      "keywords": [
+        "waitress",
+        "loss",
+        "chile",
+        "singer",
+        "death of lover",
+        "south america",
+        "hard",
+        "transgender"
+      ],
+      "voteCount": 768,
+      "popularity": 1.9581,
+      "actors": [
+        "Daniela Vega",
+        "Francisco Reyes",
+        "Luis Gnecco",
+        "Aline Küppenheim",
+        "Nicolás Saavedra",
+        "Amparo Noguera",
+        "Néstor Cantillana",
+        "Alejandro Goic",
+        "Antonia Zegers",
+        "Marcial Tagle"
+      ],
+      "originalLanguage": "es",
+      "countries": [
+        "CL",
+        "DE",
+        "ES",
+        "US"
+      ]
+    },
+    {
       "id": "1vlg",
       "title": "A Place in the Sun",
       "year": 1951,
@@ -9061,6 +9116,77 @@
         "US",
         "FR",
         "DE"
+      ]
+    },
+    {
+      "id": "after-hours",
+      "title": "After Hours",
+      "year": 1985,
+      "rating": 4,
+      "watchedDate": "2026-07-08",
+      "letterboxdUri": "https://letterboxd.com/film/after-hours",
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Drama"
+      ],
+      "runtime": 97,
+      "synopsis": "Desperate to escape his mind-numbing routine, uptown Manhattan office worker Paul Hackett ventures downtown for a hookup with a mystery woman.",
+      "posterPath": "/8upjM945SVY99tu2Z8OG27Jd4m6.jpg",
+      "director": "Martin Scorsese",
+      "moodTags": [
+        "seventies",
+        "new hollywood",
+        "gritty",
+        "eighties",
+        "blockbuster era"
+      ],
+      "tmdbId": 10843,
+      "moods": [
+        "mumblecore",
+        "languid",
+        "devastating",
+        "strange"
+      ],
+      "keywords": [
+        "new york city",
+        "suicide",
+        "date",
+        "subway",
+        "nightclub",
+        "overdose",
+        "artist",
+        "surreal",
+        "punk rock",
+        "surrealism",
+        "coincidence",
+        "thief",
+        "murder",
+        "mobster",
+        "one night",
+        "vigilantism",
+        "soho",
+        "district",
+        "circumstance",
+        "paper mache"
+      ],
+      "voteCount": 1900,
+      "popularity": 5.659,
+      "actors": [
+        "Griffin Dunne",
+        "Rosanna Arquette",
+        "Verna Bloom",
+        "Tommy Chong",
+        "Linda Fiorentino",
+        "Teri Garr",
+        "John Heard",
+        "Cheech Marin",
+        "Catherine O'Hara",
+        "Dick Miller"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "US"
       ]
     },
     {
@@ -25992,6 +26118,69 @@
       "originalLanguage": "en",
       "countries": [
         "GB"
+      ]
+    },
+    {
+      "id": "the-secret-of-nimh",
+      "title": "The Secret of NIMH",
+      "year": 1982,
+      "rating": 4,
+      "watchedDate": "2026-07-08",
+      "letterboxdUri": "https://letterboxd.com/film/the-secret-of-nimh",
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Mystery",
+        "Science Fiction"
+      ],
+      "runtime": 83,
+      "synopsis": "A widowed field mouse must move her family -- including an ailing son -- to escape a farmer's plow. Aided by a crow and a pack of superintelligent, escaped lab rats, the brave mother struggles to transplant her home to firmer ground.",
+      "posterPath": "/bqH0pbnt92C8WJ3lwLhllQZndeY.jpg",
+      "director": "Don Bluth",
+      "moodTags": [
+        "seventies",
+        "new hollywood",
+        "gritty",
+        "eighties",
+        "blockbuster era"
+      ],
+      "tmdbId": 11704,
+      "moods": [
+        "electric",
+        "breezy",
+        "warm",
+        "strange",
+        "tense"
+      ],
+      "keywords": [
+        "widow",
+        "mouse",
+        "villain",
+        "crow",
+        "illness",
+        "playful",
+        "good versus evil",
+        "admiring"
+      ],
+      "voteCount": 1001,
+      "popularity": 5.02,
+      "actors": [
+        "Elizabeth Hartman",
+        "Derek Jacobi",
+        "Arthur Malet",
+        "Dom DeLuise",
+        "Hermione Baddeley",
+        "Shannen Doherty",
+        "Wil Wheaton",
+        "Jodi Hicks",
+        "Ina Fried",
+        "John Carradine"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "US"
       ]
     },
     {
@@ -98644,6 +98833,6 @@
       ]
     }
   ],
-  "total": 1636,
-  "generated": "2026-12-06T11:20:36.143Z"
+  "total": 1639,
+  "generated": "2026-12-07T12:07:17.412Z"
 }

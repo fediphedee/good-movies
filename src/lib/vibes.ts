@@ -149,9 +149,9 @@ const STRANGE_TITLES: [string, number][] = [
   ['Spencer', 2021],
   ['The New Monsters', 1977],
   ['Twin Peaks: Fire Walk with Me', 1992],
+  ['The Secret of NIMH', 1982],
   // Pending — not in the library yet; will qualify once added to movies.json:
   ['The Triplets of Belleville', 2003],
-  ['The Secret of NIMH', 1982],
 ]
 
 // "slow and sad" / "sad" / "melancholy" (and friends) → this hand-curated list
@@ -227,6 +227,7 @@ const FEEL_SOMETHING_TITLES: [string, number][] = [
   ['The Boy and the Heron', 2023],
   ['Asteroid City', 2023],
   ['Eighth Grade', 2018],
+  ['A Fantastic Woman', 2017],
   ['The Banshees of Inisherin', 2022],
   ['West Side Story', 2021],
   ["Guillermo del Toro's Pinocchio", 2022],
@@ -248,6 +249,7 @@ const LATE_NIGHT_TITLES: [string, number][] = [
   ['Insomnia', 2002],
   ['Before Sunrise', 1995],
   ['Columbus', 2017],
+  ['After Hours', 1985],
   ['I Saw the TV Glow', 2024],
   ['Mogwai: If the Stars Had a Sound', 2024],
   ['The Green Knight', 2021],
@@ -277,7 +279,7 @@ const DREAMCORE_TITLES: [string, number][] = [
 ]
 
 // "best films of the 80s" → this hand-curated list instead of the raw
-// decade-by-rating sort. (The Secret of NIMH is pending — not in the library yet.)
+// decade-by-rating sort.
 const EIGHTIES_TITLES: [string, number][] = [
   ['The Goonies', 1985],
   ['Coming to America', 1988],
@@ -287,6 +289,7 @@ const EIGHTIES_TITLES: [string, number][] = [
   ['Do the Right Thing', 1989],
   ['Blade Runner', 1982],
   ['Raiders of the Lost Ark', 1981],
+  ['The Secret of NIMH', 1982],
   ['Come and See', 1985],
   ['Once Upon a Time in America', 1984],
   ['The Princess Bride', 1987],

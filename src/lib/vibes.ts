@@ -276,6 +276,64 @@ const DREAMCORE_TITLES: [string, number][] = [
   ['The Killing of a Sacred Deer', 2017],
 ]
 
+// "best films of the 80s" → this hand-curated list instead of the raw
+// decade-by-rating sort. (The Secret of NIMH is pending — not in the library yet.)
+const EIGHTIES_TITLES: [string, number][] = [
+  ['The Goonies', 1985],
+  ['Coming to America', 1988],
+  ['Indiana Jones and the Last Crusade', 1989],
+  ['Big Trouble in Little China', 1986],
+  ['The Empire Strikes Back', 1980],
+  ['Do the Right Thing', 1989],
+  ['Blade Runner', 1982],
+  ['Raiders of the Lost Ark', 1981],
+  ['Come and See', 1985],
+  ['Once Upon a Time in America', 1984],
+  ['The Princess Bride', 1987],
+  ['E.T. the Extra-Terrestrial', 1982],
+  ['When Harry Met Sally...', 1989],
+  ['Bianca', 1984],
+  ['Palombella rossa', 1989],
+  ['Who Framed Roger Rabbit', 1988],
+  ['Amadeus', 1984],
+  ['The Terminator', 1984],
+  ['Hannah and Her Sisters', 1986],
+  ['Educating Rita', 1983],
+  ['The Witches of Eastwick', 1987],
+  ['Radio Days', 1987],
+  ['Angel Heart', 1987],
+  ['Poltergeist', 1982],
+]
+
+// "a hidden gem" → this hand-curated list instead of the dynamic bottom-15%
+// vote-count filter. The fame filter is disabled when this is active (see
+// useMovieSearch), so higher-profile picks (Decision to Leave, First Cow) stay.
+const HIDDEN_GEMS_TITLES: [string, number][] = [
+  ['Take This Waltz', 2011],
+  ["I Don't Expect Anyone to Believe Me", 2023],
+  ['The Curse', 2023],
+  ['Come from Away', 2021],
+  ['Love and Anarchy', 1973],
+  ["40 Years of Fuckin' Up", 2026],
+  ['Cyrano', 2021],
+  ['Her Smell', 2018],
+  ['Woman of the Year', 1942],
+  ['The Secret Life of Brian', 2007],
+  ['Bonjour Tristesse', 1958],
+  ['Decision to Leave', 2022],
+  ['Sorry, Baby', 2025],
+  ['The Voices', 2014],
+  ['Drinking Buddies', 2013],
+  ['I Saw the TV Glow', 2024],
+  ['Border', 2018],
+  ['Eighth Grade', 2018],
+  ['Shiva Baby', 2020],
+  ['The Sparks Brothers', 2021],
+  ['First Cow', 2019],
+  ['The Death of Dick Long', 2019],
+  ['Dick Johnson Is Dead', 2020],
+]
+
 export const isCalm = makeCuratedMatcher(CALM_TITLES)
 export const isChaos = makeCuratedMatcher(CHAOS_TITLES)
 export const isDark = makeCuratedMatcher(DARK_TITLES)
@@ -284,5 +342,7 @@ export const isSlowSad = makeCuratedMatcher(SLOW_SAD_TITLES)
 export const isFeelSomething = makeCuratedMatcher(FEEL_SOMETHING_TITLES)
 export const isLateNight = makeCuratedMatcher(LATE_NIGHT_TITLES)
 export const isDreamcore = makeCuratedMatcher(DREAMCORE_TITLES)
+export const isEighties = makeCuratedMatcher(EIGHTIES_TITLES)
+export const isHiddenGems = makeCuratedMatcher(HIDDEN_GEMS_TITLES)
 export const isSeventiesPin = makeCuratedMatcher(SEVENTIES_PIN_TITLES)
 export const isSeventiesBlock = makeCuratedMatcher(SEVENTIES_BLOCK_TITLES)

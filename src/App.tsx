@@ -21,8 +21,7 @@ const PROMPTS = [
   'late night, can\'t sleep',
   'dreamcore',
   'something Italian',
-  'under 90 minutes',
-  'best film of the 80s',
+  'best films of the 80s',
   'a hidden gem',
   'a famous classic',
 ]

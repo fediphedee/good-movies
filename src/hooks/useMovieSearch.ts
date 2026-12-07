@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isSeventiesPin, isSeventiesBlock } from '../lib/vibes'
+import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isSeventiesPin, isSeventiesBlock } from '../lib/vibes'
 import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
@@ -140,7 +140,7 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
 export function isCuratedVibeQuery(query: string): boolean {
   const q = query.toLowerCase()
   return wantsSlowSad(q) || wantsFeelSomething(q) || wantsLateNight(q) || wantsDreamcore(q) ||
-    wantsCalm(q) || wantsChaos(q) || wantsDark(q) || wantsStrange(q) || wantsMumblecore(q)
+    wantsEighties(q) || wantsHiddenGems(q) || wantsCalm(q) || wantsChaos(q) || wantsDark(q) || wantsStrange(q) || wantsMumblecore(q)
 }
 
 function tokenize(text: string): string[] {
@@ -244,6 +244,16 @@ const wantsDark = (q: string) =>
 
 // "dreamcore" → only films on the manual dream-logic / liminal list (vibes.ts).
 const wantsDreamcore = (q: string) => /\bdream\s?core\b/.test(q)
+
+// "best films of the 80s" → the hand-curated 80s list, not the raw decade sort.
+// Only fires when "best" accompanies the decade, so plain "80s" / "80s horror"
+// still run the normal decade search.
+const wantsEighties = (q: string) => /\bbest\b[\s\S]*\b(80s|eighties|1980s)\b/.test(q)
+
+// "a hidden gem" → the hand-curated gems list (vibes.ts), not the dynamic
+// bottom-15%-votes filter. Only "hidden gem(s)"; other obscure cues
+// ("obscure", "underrated", "cult") still use the dynamic fame filter.
+const wantsHiddenGems = (q: string) => /\bhidden gems?\b/.test(q)
 
 // "late night, can't sleep" / "insomnia" / "3am" → only films on the manual
 // quiet-nocturnal-drift list (lib/vibes.ts), hand-curated by Federica.
@@ -472,6 +482,8 @@ export function useMovieSearch() {
     const feelSomething = wantsFeelSomething(fullQuery)
     const lateNight = wantsLateNight(fullQuery)
     const dreamcore = wantsDreamcore(fullQuery)
+    const eighties = wantsEighties(fullQuery)
+    const hiddenGems = wantsHiddenGems(fullQuery)
     const seventies = wantsSeventiesVibes(fullQuery)
     // "…I haven't seen" → surface obscure picks first (ascending popularity)
     const obscureFirst = /haven'?t\s+(seen|watched|heard)|never\s+seen|unseen|underseen/.test(fullQuery)
@@ -501,7 +513,7 @@ export function useMovieSearch() {
           m.countries.some(c => countries.has(c))
       })
       .filter(m => {
-        if (!wantFame || !fame) return true
+        if (hiddenGems || !wantFame || !fame) return true
         if (typeof m.voteCount !== 'number') return false
         return wantFame === 'obscure'
           ? m.voteCount <= fame.obscureMax
@@ -513,7 +525,7 @@ export function useMovieSearch() {
       // christmas films only surface for festive queries; hidden otherwise —
       // except explicit curated vibe picks (The Green Knight has a "christmas"
       // keyword but belongs to the chaos list)
-      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || slowSad || feelSomething || lateNight || dreamcore || !isChristmasFilm(m)))
+      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || !isChristmasFilm(m)))
       // "musical" → real musicals only
       .filter(m => !musical || isMusical(m))
       // "laugh" → comedies only
@@ -535,6 +547,8 @@ export function useMovieSearch() {
       .filter(m => !feelSomething || isFeelSomething(m.title, m.year))
       .filter(m => !lateNight || isLateNight(m.title, m.year))
       .filter(m => !dreamcore || isDreamcore(m.title, m.year))
+      .filter(m => !eighties || isEighties(m.title, m.year))
+      .filter(m => !hiddenGems || isHiddenGems(m.title, m.year))
       // "70s vibes" hides the over-famous titles (both Godfathers, Jaws)
       .filter(m => !seventies || !isSeventiesBlock(m.title, m.year))
       .filter(m => {
@@ -547,7 +561,7 @@ export function useMovieSearch() {
       // A curated slow-and-sad pick stays in even if it lacks the sad/languid
       // moods (Small Body, Honeyland, High Life aren't mood-tagged) — the list
       // itself is the filter, so don't let targetMoods prune it further.
-      .filter(m => slowSad || feelSomething || lateNight || dreamcore || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
+      .filter(m => slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
       // Small random jitter (< the 0.4 half-star step) so tied films — e.g. all
       // the 5★ ones when nothing in the query is recognised — shuffle instead of
       // always resolving to alphabetical order.

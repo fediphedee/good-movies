@@ -62,7 +62,7 @@ function heroClipUrls(dark: boolean): string[] {
 // playback already works after a light/dark switch. Frames chosen from the
 // watching clip: light @1.5s, dark @0.5s.
 const MOBILE_POSTER = {
-  light: '/videos/watching-light-poster.jpg',
+  light: '/movies-stills/watching-placeholder.png',
   dark: '/videos/watching-dark-poster.jpg',
 }
 function mobilePosterUrl(dark: boolean): string {

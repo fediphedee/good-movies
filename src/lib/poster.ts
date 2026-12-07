@@ -22,6 +22,8 @@ const OVERRIDES: Record<string, string> = {
   'lXFe': 'fanny-and-alexander.jpg',    // Fanny and Alexander (1982)
   'kIky': 'the-farewell.jpg',           // The Farewell (2019)
   'IWYq': 'the-curse.jpg',              // The Curse (2023, mini-series)
+  '5RFA': 'birdman.jpg',                // Birdman or (The Unexpected Virtue of Ignorance) (2014)
+  '1ZNE': 'il_divo.jpg',                // Il Divo (2008)
 }
 
 

@@ -188,6 +188,10 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
       width: 'min(988px, 92vw)',
       transform: 'translateX(-50%)',
       color: 'var(--fg)',
+      // Paint the page colour inside the title so the active word's
+      // difference-blend has a backdrop everywhere — over the clip AND over the
+      // bare edges that hang off it. Seamless: it's the same colour as the page.
+      background: 'var(--bg)',
     }}>
       {/* One clip layer, behind the whole title (every line sits on top of it),
           centred on whichever word is active. */}
@@ -283,6 +287,14 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
                 outline: 'none',
                 WebkitTapHighlightColor: 'transparent',
                 zIndex: 1,
+                // While a clip plays behind a word, invert the word against it so
+                // it stays legible over any frame: white text + difference blend
+                // reads dark over light film / light over dark film, and dark
+                // over the plain bg at the edges. Light mode only — that's where
+                // the pale clips wash the black text out; dark mode reads fine.
+                ...(isActive && hasVideo && !dark
+                  ? { color: '#fff', mixBlendMode: 'difference' as const }
+                  : {}),
               }}
             >
               {label}

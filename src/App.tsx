@@ -13,15 +13,12 @@ import { useTheme } from './hooks/useDaylight'
 import { isChristmasSeasonOpen } from './lib/christmas'
 import { asset } from './lib/asset'
 
+// Trimmed to four to keep the start screen uncluttered. Parked for later:
+// '70s vibes', 'funny but not stupid', 'I want to feel something',
+// 'late night, can\'t sleep', 'something Italian', 'best films of the 80s'.
 const PROMPTS = [
   'something slow and sad',
-  '70s vibes',
-  'funny but not stupid',
-  'I want to feel something',
-  'late night, can\'t sleep',
   'dreamcore',
-  'something Italian',
-  'best films of the 80s',
   'a hidden gem',
   'a famous classic',
 ]
@@ -41,7 +38,9 @@ const PLACEHOLDER_MOODS = [
 export default function App() {
   const { search, random, christmas, loading } = useMovieSearch()
   // Seasonal "Christmas Movies" button; auto-retires on 5 Jan 2027.
-  const christmasOpen = isChristmasSeasonOpen()
+  // Hidden for now to unclutter the start screen: flip SHOW_CHRISTMAS to bring it back.
+  const SHOW_CHRISTMAS = false
+  const christmasOpen = SHOW_CHRISTMAS && isChristmasSeasonOpen()
   // Theme opens on local daylight (dark from sunset to sunrise); the sun chip
   // toggles it by hand from there.
   const { dark, toggle: toggleTheme } = useTheme()

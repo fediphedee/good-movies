@@ -49,6 +49,11 @@ export function SunCountdown({ dark, onToggle }: { dark: boolean; onToggle: () =
         fontSize: '12px',
         letterSpacing: '0.08em',
         whiteSpace: 'nowrap',
+        // Underline at rest so it reads as clickable without a hover (mobile has
+        // none). Offset a little so the descenders/counter stay legible.
+        textDecoration: 'underline',
+        textUnderlineOffset: '3px',
+        textDecorationThickness: '1px',
         transition: 'color 0.15s ease',
       }}
     >

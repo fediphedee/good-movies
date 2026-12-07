@@ -48,7 +48,7 @@ const ADDITIONS = [
   { title: 'Santa Maradona', year: 2001, slug: 'santa-maradona', tmdbId: 56899 }, // Marco Ponti
   { title: 'Ovosodo', year: 1997, slug: 'ovosodo', tmdbId: 48254 }, // Paolo Virzì
   { title: "Ferie d'agosto", year: 1996, slug: 'ferie-dagosto', tmdbId: 56399 }, // Paolo Virzì
-  { title: 'La meglio gioventù', year: 2003, slug: 'la-meglio-gioventu', tmdbId: 11659 }, // Marco Tullio Giordana
+  { title: 'La meglio gioventù', year: 2003, slug: 'the-best-of-youth', tmdbId: 11659 }, // Marco Tullio Giordana (Letterboxd slug is the English title)
   { title: 'Texas', year: 2005, slug: 'texas-2005', tmdbId: 82824 }, // Fausto Paravidino
   { title: 'Anche libero va bene', year: 2006, slug: 'anche-libero-va-bene', tmdbId: 30535 }, // Kim Rossi Stuart
 ]

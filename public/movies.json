@@ -17330,6 +17330,53 @@
       ]
     },
     {
+      "id": "the-last-one-for-the-road",
+      "title": "Le città di pianura",
+      "year": 2025,
+      "rating": 4,
+      "watchedDate": "2026-07-08",
+      "letterboxdUri": "https://letterboxd.com/film/the-last-one-for-the-road",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "runtime": 100,
+      "synopsis": "Two broke, bar-hopping fiftysomethings meet a shy and aimless architecture student. Together, the three men embark on a chaotic road trip through the Venetian plains where bad advice, hangovers, and unexpected friendship shake up the young man's future plans for life and love.",
+      "posterPath": "/47RDKaRioCui7HUfzp0ddx9Wrom.jpg",
+      "director": "Francesco Sossai",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1462322,
+      "moods": [
+        "late-night",
+        "breezy"
+      ],
+      "keywords": [
+        "road movie"
+      ],
+      "voteCount": 315,
+      "popularity": 3.2346,
+      "actors": [
+        "Filippo Scotti",
+        "Sergio Romano",
+        "Pierpaolo Capovilla",
+        "Andrea Pennacchi",
+        "Roberto Citran",
+        "Giuseppe Messina",
+        "Denis Fasolo",
+        "Tommaso Gianesini",
+        "Lorena De March",
+        "Gianni Da Re"
+      ],
+      "originalLanguage": "it",
+      "countries": [
+        "IT",
+        "DE"
+      ]
+    },
+    {
       "id": "lenny",
       "title": "Lenny",
       "year": 1974,
@@ -28421,6 +28468,56 @@
       "originalLanguage": "it",
       "countries": [
         "IT"
+      ]
+    },
+    {
+      "id": "a-year-of-school",
+      "title": "Un anno di scuola",
+      "year": 2025,
+      "rating": 4,
+      "watchedDate": "2026-07-08",
+      "letterboxdUri": "https://letterboxd.com/film/a-year-of-school",
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 102,
+      "synopsis": "2007. Fred, a 17-year-old girl who just moved from Sweden to Northeast Italy, enrolls for her high school senior year—finding herself the only female student in an all-male class. Lively and good-looking, she quickly becomes the center of attention, especially for three classmates: Antero, charming and reserved; Pasini, a cocky womanizer; Mitis, gruff and sagacious. The three have been best friends for as long as they can remember, but Fred's arrival puts their longstanding bond to the test. As each of the guys secretly desires Fred for himself, she yearns to be accepted into the group and be considered 'one of them', but is asked to sacrifice more and more in order to belong.",
+      "posterPath": "/6Oha80OEhmtnDwlRYrdvLXP0mmo.jpg",
+      "director": "Laura Samani",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1442922,
+      "moods": [
+        "warm",
+        "y2k"
+      ],
+      "keywords": [
+        "high school",
+        "nostalgia",
+        "coming of age",
+        "growing up",
+        "man and woman"
+      ],
+      "voteCount": 38,
+      "popularity": 1.1409,
+      "actors": [
+        "Stella Wendick",
+        "Giacomo Covi",
+        "Pietro Giustolisi",
+        "Samuel Volturno",
+        "Magnus Krepper",
+        "Silvia Gallerano",
+        "Maurizio Zacchigna",
+        "Paolo Fagiolo",
+        "Sofia Mercandel",
+        "Luna Isabel Perosa Perez"
+      ],
+      "originalLanguage": "it",
+      "countries": [
+        "IT",
+        "FR"
       ]
     },
     {
@@ -99138,6 +99235,6 @@
       ]
     }
   ],
-  "total": 1645,
-  "generated": "2026-12-07T13:03:37.378Z"
+  "total": 1647,
+  "generated": "2026-12-07T13:13:56.513Z"
 }

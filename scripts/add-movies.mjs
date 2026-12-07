@@ -51,6 +51,10 @@ const ADDITIONS = [
   { title: 'La meglio gioventù', year: 2003, slug: 'the-best-of-youth', tmdbId: 11659 }, // Marco Tullio Giordana (Letterboxd slug is the English title)
   { title: 'Texas', year: 2005, slug: 'texas-2005', tmdbId: 82824 }, // Fausto Paravidino
   { title: 'Anche libero va bene', year: 2006, slug: 'anche-libero-va-bene', tmdbId: 30535 }, // Kim Rossi Stuart
+  // batch 10 (2026-12-07) — more Italian pins. Italian titles displayed,
+  // English Letterboxd slugs (same as La meglio gioventù → the-best-of-youth).
+  { title: 'Un anno di scuola', year: 2025, slug: 'a-year-of-school', tmdbId: 1442922 }, // Laura Samani
+  { title: 'Le città di pianura', year: 2025, slug: 'the-last-one-for-the-road', tmdbId: 1462322 }, // Francesco Sossai
 ]
 const DEFAULT_RATING = 4
 const WATCHED_DATE = '2026-07-08'

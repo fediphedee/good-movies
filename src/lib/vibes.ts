@@ -212,7 +212,8 @@ const ITALIAN_PIN_TITLES: [string, number][] = [
   ['Palombella rossa', 1989],
   ['La meglio gioventù', 2003],
   ['Texas', 2005],
-  ['Anche libero va bene', 2006],
+  ['Un anno di scuola', 2025],
+  ['Le città di pianura', 2025],
 ]
 const ITALIAN_BLOCK_TITLES: [string, number][] = [
   ['Doctor Zhivago', 1965],

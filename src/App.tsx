@@ -238,7 +238,11 @@ export default function App() {
               onFocus={() => setInputFocused(true)}
               onBlur={() => setInputFocused(false)}
               placeholder={placeholder}
-              className="w-full shadow-none! ring-0! bg-transparent! text-base tracking-wide rounded-none! border-[1px]! border-solid! border-(--divider)! focus:border-(--focus)! focus:placeholder:text-transparent! pl-(--space-8)! pr-(--space-40)! py-(--space-8)!"
+              /* Keep the input's own text at 16px (prevents iOS zoom-on-focus),
+                 but size the animated placeholder to match the paragraph (13px)
+                 on mobile so long example phrases fit instead of being clipped;
+                 back to 16px from sm up, where the input is wide enough. */
+              className="w-full shadow-none! ring-0! bg-transparent! text-base tracking-wide placeholder:text-[13px]! sm:placeholder:text-base! rounded-none! border-[1px]! border-solid! border-(--divider)! focus:border-(--focus)! focus:placeholder:text-transparent! pl-(--space-8)! pr-(--space-40)! py-(--space-8)!"
             />
             {query !== '' && (
               <button

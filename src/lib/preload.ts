@@ -24,10 +24,26 @@ const cache = new Map<string, Promise<void>>()
 
 const PER_CLIP_TIMEOUT = 6000 // a single slow clip never traps the warm
 
+const isImage = (url: string) => /\.(jpe?g|png|webp|avif|gif)(\?|#|$)/i.test(url)
+
+// Poster frames (the mobile hero) are images — warm them with Image()/decode()
+// so they're ready to paint. A <video> warm can't load an image.
+function warmImage(url: string): Promise<void> {
+  return new Promise<void>(resolve => {
+    if (typeof Image === 'undefined') { resolve(); return }
+    const img = new Image()
+    let settled = false
+    const done = () => { if (!settled) { settled = true; resolve() } }
+    img.onload = () => { (img.decode?.() ?? Promise.resolve()).then(done, done) }
+    img.onerror = done
+    img.src = url
+  })
+}
+
 function warmOne(url: string): Promise<void> {
   let p = cache.get(url)
   if (!p) {
-    p = new Promise<void>(resolve => {
+    p = isImage(url) ? warmImage(url) : new Promise<void>(resolve => {
       if (typeof document === 'undefined') { resolve(); return }
       const v = document.createElement('video')
       v.muted = true

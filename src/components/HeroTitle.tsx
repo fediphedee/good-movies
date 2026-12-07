@@ -55,13 +55,26 @@ function heroClipUrls(dark: boolean): string[] {
     .map(asset)
 }
 
-// The clip(s) the intro needs to preload, per device. On mobile we play only
-// the 'watching' clip on a loop (see the sequence effect), so there's a single
-// clip to warm — lighter and faster over cellular. Desktop warms all four.
+// Mobile shows a static poster frame behind "watching" rather than autoplaying
+// film: iOS can't be relied on to autoplay inline (Low Power Mode blocks it
+// outright), so the poster fills the first-land gap and the clip plays on the
+// first gesture — tapping a word, or the theme toggle, which is exactly why
+// playback already works after a light/dark switch. Frames chosen from the
+// watching clip: light @1.5s, dark @0.5s.
+const MOBILE_POSTER = {
+  light: '/videos/watching-light-poster.jpg',
+  dark: '/videos/watching-dark-poster.jpg',
+}
+function mobilePosterUrl(dark: boolean): string {
+  return asset(dark ? MOBILE_POSTER.dark : MOBILE_POSTER.light)
+}
+
+// What the Loader warms, per device. Desktop warms all four clips (the intro
+// flashes them). Mobile warms only the tiny poster image — fast, and it never
+// stalls the loader the way warming a non-playing <video> does on iOS.
 export function introClipUrls(dark: boolean, mobile: boolean): string[] {
   if (!mobile) return heroClipUrls(dark)
-  const url = clipFor(WORDS.find(w => w.word === 'watching'), dark)
-  return url ? [asset(url)] : []
+  return [mobilePosterUrl(dark)]
 }
 
 export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; revealed?: boolean; mobile?: boolean }) {
@@ -98,19 +111,20 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
   // it's loaded — a single clip, no swapping.
   useEffect(() => {
     if (!revealed) return
+
+    // Mobile: no autoplay flourish. Light "watching" so its poster frame shows
+    // at once (the <video poster> renders with no playback needed); the clip
+    // itself plays on the first gesture — a tap, or the theme toggle — which is
+    // why it already plays after a light/dark switch. Static, so it's also
+    // reduced-motion friendly, and nothing here waits on a download.
+    if (mobile) { setActive('watching'); return () => setActive(null) }
+
     const reduce =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) { setActive(null); return }
 
     let cancelled = false
-
-    if (mobile) {
-      preloadVideos(introClipUrls(dark, true), { timeout: 5000 }).then(() => {
-        if (!cancelled) setActive('watching')
-      })
-      return () => { cancelled = true; setActive(null) }
-    }
 
     const timers: number[] = []
     preloadVideos(introClipUrls(dark, false), { timeout: 4000 }).then(() => {
@@ -166,7 +180,7 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
       letterSpacing: '-0.03em',
       lineHeight: 1.05,
       marginTop: '40px',
-      marginBottom: '80px',
+      marginBottom: '40px',
       textAlign: 'center',
       isolation: 'isolate',
       position: 'relative',
@@ -215,6 +229,10 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
           tabIndex={-1}
           disableRemotePlayback
           controls={false}
+          // Mobile only: the chosen still frame, shown until the clip actually
+          // plays (i.e. until the first gesture). Desktop autoplays, so no
+          // poster there — a 'watching' still behind other words would be wrong.
+          poster={mobile ? mobilePosterUrl(dark) : undefined}
           preload="none"
           style={{
             width: '100%',

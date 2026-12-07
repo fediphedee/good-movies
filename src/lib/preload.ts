@@ -2,29 +2,67 @@
 //
 // The hero sequence flashes each clip for only a fraction of a second, so a
 // clip that hasn't downloaded yet shows nothing — the word lights with no film
-// behind it. That's the "first load shows no clips, but works after a couple of
-// theme switches" bug: the switch is what finally warms the cache. To fix it we
-// pull each clip into the browser's HTTP cache up front, before the sequence —
-// and the Loader waits on this, so the opening counter reflects real loading.
+// behind it. That's the "first load shows no clips, but works after a theme
+// switch" bug: the switch is what finally warms the cache.
 //
-// We warm with fetch() rather than an off-screen <video>: mobile Safari won't
-// fetch or decode a video that isn't playing (it defers the network until a
-// real play()), so a <video>-based preload never "completes" on iOS — the
-// loader then waits out its whole timeout and still reveals with cold clips.
-// A plain byte fetch is honoured on every platform and, for these small
-// single-request files, is exactly what the <video> reads back from cache.
-// Results are memoised per URL, so the Loader and the title don't fetch twice.
+// We used to warm with fetch(), but a <video> element requests clips with a
+// `Range: bytes=0-` header and the browser serves those from a *separate* media
+// cache — it will NOT reuse the plain 200 response a fetch() leaves in the HTTP
+// cache. The network tab proved it: every clip was downloaded twice, once by the
+// fetch (200) and again by the <video> (206), so the preload warmed a cache the
+// player never read and the first run still flashed cold clips.
+//
+// So we warm with a real (detached) <video> instead: it issues the same ranged
+// request the player will, lands in the same media cache, and decodes the first
+// frame — so the on-screen element plays from cache, instantly, on the first
+// run. We resolve on `loadeddata` (first frame ready). The historical reason for
+// avoiding <video> was iOS deferring the network for a non-playing element; a
+// muted play() nudge (immediately paused) forces the fetch and is harmless on
+// desktop. Memoised per URL so the Loader and the title warm each clip once.
 
 const cache = new Map<string, Promise<void>>()
+
+const PER_CLIP_TIMEOUT = 6000 // a single slow clip never traps the warm
 
 function warmOne(url: string): Promise<void> {
   let p = cache.get(url)
   if (!p) {
-    // Read the whole body so the response is fully cached, not just started.
-    p = fetch(url)
-      .then(r => r.blob())
-      .then(() => undefined)
-      .catch(() => undefined)
+    p = new Promise<void>(resolve => {
+      if (typeof document === 'undefined') { resolve(); return }
+      const v = document.createElement('video')
+      v.muted = true
+      v.defaultMuted = true
+      v.preload = 'auto'
+      v.setAttribute('playsinline', '')
+      // Keep it out of the layout/network-priority of the visible page.
+      v.setAttribute('aria-hidden', 'true')
+
+      let settled = false
+      const finish = () => {
+        if (settled) return
+        settled = true
+        window.clearTimeout(timer)
+        v.removeEventListener('loadeddata', finish)
+        v.removeEventListener('error', finish)
+        // Release the element; the bytes stay in the browser's media cache.
+        try { v.pause() } catch { /* ignore */ }
+        v.removeAttribute('src')
+        try { v.load() } catch { /* ignore */ }
+        resolve()
+      }
+
+      const timer = window.setTimeout(finish, PER_CLIP_TIMEOUT)
+      v.addEventListener('loadeddata', finish) // first frame decoded → cached
+      v.addEventListener('error', finish)      // don't let one bad clip stall
+
+      v.src = url
+      v.load()
+      // iOS won't fetch a non-playing <video>; nudge it with a muted play and
+      // pause the moment it starts. Rejected autoplay (desktop policy) is fine —
+      // load() alone already warms the cache there.
+      const pr = v.play?.()
+      if (pr && typeof pr.then === 'function') pr.then(() => v.pause()).catch(() => {})
+    })
     cache.set(url, p)
   }
   return p

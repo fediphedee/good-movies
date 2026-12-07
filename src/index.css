@@ -82,6 +82,16 @@
   .rgm-btn-ghost:hover:not(:disabled) { border-color: transparent !important; background: transparent !important; }
   .rgm-btn-link:hover:not(:disabled) { color: var(--accent) !important; text-decoration: underline; }
 }
+/* Pressed state — tap/click feedback, 20% darker than each button's default
+   colour (color-mix 80% colour + 20% black). Deliberately NOT inside
+   (hover: hover): :active must fire on touch too, and since it only holds while
+   the finger/pointer is down it can't get stuck the way :hover would. For the
+   fill-less ghost and link, the "button colour" is the border/text, so those
+   darken instead. */
+.rgm-btn-primary:active:not(:disabled) { background-color: color-mix(in srgb, var(--accent) 80%, black) !important; }
+.rgm-btn-christmas:active:not(:disabled) { background-color: color-mix(in srgb, #be2740 80%, black) !important; }
+.rgm-btn-ghost:active:not(:disabled) { border-color: color-mix(in srgb, var(--fg) 80%, black) !important; color: color-mix(in srgb, var(--fg) 80%, black) !important; }
+.rgm-btn-link:active:not(:disabled) { color: color-mix(in srgb, var(--fg) 80%, black) !important; }
 
 /* Desktop result cards: no dividers at rest; the whole card is one link. On
    hover an outline appears, the poster zooms within its frame, and a link cue

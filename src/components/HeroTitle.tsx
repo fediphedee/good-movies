@@ -197,11 +197,24 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
         <video
           ref={videoRef}
           muted
+          // autoPlay is the attribute iOS Safari actually trusts: a muted,
+          // playsInline, looping video with the declarative autoplay flag plays
+          // inline as chrome-less background film. Without it, playback relies on
+          // a scripted v.play() that WebKit often refuses (Low Power Mode, no
+          // user gesture) — and a paused <video> with no poster is exactly what
+          // makes iOS paint its native play-button overlay. The src is only ever
+          // set while a word is active, so autoPlay can't start anything early.
+          autoPlay
           // The clip loops for as long as its word is lit — the opening
           // sequence and hovers alike just toggle which word is active, and the
           // timers (or the pointer leaving) decide when the clip disappears.
           loop
           playsInline
+          // Decorative only: keep it out of the tab order and off remote/PiP
+          // controls so no player chrome can ever attach to it.
+          tabIndex={-1}
+          disableRemotePlayback
+          controls={false}
           preload="none"
           style={{
             width: '100%',

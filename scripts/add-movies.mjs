@@ -42,6 +42,15 @@ const ADDITIONS = [
   { title: 'After Hours', year: 1985, slug: 'after-hours', tmdbId: 10843 }, // Scorsese
   { title: 'A Fantastic Woman', year: 2017, slug: 'a-fantastic-woman', tmdbId: 429191 }, // Lelio
   { title: 'The Secret of NIMH', year: 1982, slug: 'the-secret-of-nimh', tmdbId: 11704 }, // Don Bluth
+  // batch 9 (2026-12-07) — Italian-vibe curated pins. All lang=it, verified by
+  // director. Stored with the Italian original titles (TMDB's English titles
+  // differ, e.g. "The Best of Youth", "Along the Ridge").
+  { title: 'Santa Maradona', year: 2001, slug: 'santa-maradona', tmdbId: 56899 }, // Marco Ponti
+  { title: 'Ovosodo', year: 1997, slug: 'ovosodo', tmdbId: 48254 }, // Paolo Virzì
+  { title: "Ferie d'agosto", year: 1996, slug: 'ferie-dagosto', tmdbId: 56399 }, // Paolo Virzì
+  { title: 'La meglio gioventù', year: 2003, slug: 'la-meglio-gioventu', tmdbId: 11659 }, // Marco Tullio Giordana
+  { title: 'Texas', year: 2005, slug: 'texas-2005', tmdbId: 82824 }, // Fausto Paravidino
+  { title: 'Anche libero va bene', year: 2006, slug: 'anche-libero-va-bene', tmdbId: 30535 }, // Kim Rossi Stuart
 ]
 const DEFAULT_RATING = 4
 const WATCHED_DATE = '2026-07-08'

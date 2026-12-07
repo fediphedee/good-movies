@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isSeventiesPin, isSeventiesBlock } from '../lib/vibes'
+import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
 import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
@@ -485,6 +485,9 @@ export function useMovieSearch() {
     const eighties = wantsEighties(fullQuery)
     const hiddenGems = wantsHiddenGems(fullQuery)
     const seventies = wantsSeventiesVibes(fullQuery)
+    // "something italian" → the Italian-language filter is active (langs has 'it');
+    // pin the curated picks to the top and block the Zhivago co-production leak.
+    const italian = langs.has('it')
     // "…I haven't seen" → surface obscure picks first (ascending popularity)
     const obscureFirst = /haven'?t\s+(seen|watched|heard)|never\s+seen|unseen|underseen/.test(fullQuery)
     const targetMoods = new Set<string>()
@@ -551,6 +554,8 @@ export function useMovieSearch() {
       .filter(m => !hiddenGems || isHiddenGems(m.title, m.year))
       // "70s vibes" hides the over-famous titles (both Godfathers, Jaws)
       .filter(m => !seventies || !isSeventiesBlock(m.title, m.year))
+      // "something italian" hides Doctor Zhivago (leaks in as an Italian co-production)
+      .filter(m => !italian || !isItalianBlock(m.title, m.year))
       .filter(m => {
         if (themes.size === 0) return true
         return m.keywords.some(k => {
@@ -578,6 +583,13 @@ export function useMovieSearch() {
     if (seventies) {
       const pins = ordered.filter(m => isSeventiesPin(m.title, m.year))
       const rest = ordered.filter(m => !isSeventiesPin(m.title, m.year))
+      return [...pins, ...rest]
+    }
+
+    // "something italian": same shape — pull the curated Italian picks to the front.
+    if (italian) {
+      const pins = ordered.filter(m => isItalianPin(m.title, m.year))
+      const rest = ordered.filter(m => !isItalianPin(m.title, m.year))
       return [...pins, ...rest]
     }
 

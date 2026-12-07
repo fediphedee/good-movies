@@ -200,6 +200,24 @@ const SEVENTIES_BLOCK_TITLES: [string, number][] = [
   ['Jaws', 1975],
 ]
 
+// "something italian" is NOT a closed list — it stays the Italian-language /
+// Italy-made filter, but with these pinned to the top and Doctor Zhivago (an
+// Italian co-production, so it leaks in via country=IT) hidden. The rest of the
+// Italian catalogue (Amarcord, 8½, Umberto D.…) still shows below the pins.
+const ITALIAN_PIN_TITLES: [string, number][] = [
+  ['Santa Maradona', 2001],
+  ['Ovosodo', 1997],
+  ["Ferie d'agosto", 1996],
+  ['Bianca', 1984],
+  ['Palombella rossa', 1989],
+  ['La meglio gioventù', 2003],
+  ['Texas', 2005],
+  ['Anche libero va bene', 2006],
+]
+const ITALIAN_BLOCK_TITLES: [string, number][] = [
+  ['Doctor Zhivago', 1965],
+]
+
 // "I want to feel something" / "feel something" → this hand-curated list of
 // emotionally resonant films, not the broad `devastating` mood net. Several
 // picks (Drinking Buddies, Stranger Than Fiction, Asteroid City, the animated
@@ -349,3 +367,5 @@ export const isEighties = makeCuratedMatcher(EIGHTIES_TITLES)
 export const isHiddenGems = makeCuratedMatcher(HIDDEN_GEMS_TITLES)
 export const isSeventiesPin = makeCuratedMatcher(SEVENTIES_PIN_TITLES)
 export const isSeventiesBlock = makeCuratedMatcher(SEVENTIES_BLOCK_TITLES)
+export const isItalianPin = makeCuratedMatcher(ITALIAN_PIN_TITLES)
+export const isItalianBlock = makeCuratedMatcher(ITALIAN_BLOCK_TITLES)

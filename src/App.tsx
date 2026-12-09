@@ -245,56 +245,27 @@ export default function App() {
                  but size the animated placeholder to match the paragraph (13px)
                  on mobile so long example phrases fit instead of being clipped;
                  back to 16px from sm up, where the input is wide enough. */
-              className="w-full shadow-none! ring-0! bg-transparent! text-base tracking-wide placeholder:text-[13px]! sm:placeholder:text-base! rounded-none! border-[1px]! border-solid! border-(--divider)! focus:border-(--focus)! focus:placeholder:text-transparent! pl-(--space-8)! pr-(--space-40)! py-(--space-8)!"
+              className="rgm-input w-full ring-0! text-base tracking-wide h-(--space-48)! placeholder:text-[13px]! sm:placeholder:text-base! focus:placeholder:text-transparent! pl-(--space-16)! pr-(--space-48)! py-0!"
             />
-            {query !== '' && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={clearSearch}
-                style={{
-                  position: 'absolute',
-                  right: '12px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '24px',
-                  height: '24px',
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  color: 'var(--muted)',
-                  lineHeight: 0,
-                  transition: 'color 0.15s ease',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.color = 'var(--fg)' }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)' }}
-              >
-                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M1 1l11 11M12 1L1 12" />
-                </svg>
-              </button>
-            )}
+            <button
+              type="button"
+              aria-label="Find a film"
+              onClick={() => handleSearch(query)}
+              disabled={loading || !query.trim()}
+              className={`rgm-submit${query.trim() ? ' is-active' : ''}`}
+            >
+              <svg width="12" height="12" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.65234 16.7333L16.6172 8.95444C16.6983 8.88412 16.7634 8.79719 16.8079 8.69953C16.8525 8.60188 16.8756 8.49578 16.8756 8.38842C16.8756 8.28107 16.8525 8.17497 16.8079 8.07731C16.7634 7.97965 16.6983 7.89272 16.6172 7.82241L7.65234 0.0458443C7.62532 0.0223451 7.59211 0.00710811 7.55667 0.00194865C7.52124 -0.00321081 7.48506 0.00192456 7.45246 0.016743C7.41986 0.0315614 7.39221 0.0554384 7.37279 0.0855299C7.35338 0.115621 7.34303 0.150659 7.34296 0.186469L7.34296 2.08491C7.34296 2.19272 7.38984 2.29584 7.47187 2.3685L13.3851 7.49897L0.187494 7.49897C0.0843693 7.49897 -6.05352e-06 7.58334 -6.05803e-06 7.68647L-6.1195e-06 9.09272C-6.12401e-06 9.19584 0.0843693 9.28022 0.187494 9.28022L13.3851 9.28022L7.47187 14.4107C7.38984 14.481 7.34296 14.5841 7.34296 14.6943L7.34296 16.5927C7.34296 16.7521 7.53046 16.8388 7.65234 16.7333Z" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
 
-          {/* Submit — "Find a film" is the primary action, then the seasonal
-              Christmas shortcut, then "Surprise me" as a quiet text link. */}
+          {/* Submit — the primary "find a film" action now lives as the arrow
+              inside the input above. Here: the seasonal Christmas shortcut,
+              then "Surprise me" as a quiet text link. */}
           <div style={isMobile
             ? { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', width: '100%' }
             : { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
-            <Button
-              variant="primary"
-              onClick={() => handleSearch(query)}
-              disabled={loading || !query.trim()}
-              className="rgm-btn-primary text-xs tracking-widest uppercase text-(--bg)! justify-center"
-              style={{ width: isMobile ? '100%' : undefined }}
-            >
-              Find a film
-            </Button>
-
             {/* Seasonal: a festive shortcut to the curated Christmas list.
                 Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
             {christmasOpen && (
@@ -311,16 +282,9 @@ export default function App() {
 
             <button
               type="button"
-              className="rgm-btn-link"
+              className="rgm-chip"
               onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5); setCurated(false) }}
               disabled={loading}
-              style={{
-                fontFamily: 'var(--font)',
-                fontSize: '12px',
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
-                transition: 'color 0.15s ease',
-              }}
             >
               Surprise me
             </button>
@@ -350,7 +314,7 @@ export default function App() {
                   key={p}
                   variant="outline"
                   onClick={() => applyPrompt(p)}
-                  className="text-xs tracking-wide text-(--muted) border-(--divider) hover:text-(--fg) px-(--space-8)! py-(--space-4)!"
+                  className="rounded-[4px]! text-xs tracking-wide text-(--muted) border-(--divider) hover:text-(--fg) px-(--space-8)! py-(--space-4)!"
                 >
                   {p}
                 </Button>

@@ -24,6 +24,18 @@
   --divider: rgba(15, 15, 15, 0.18);
   --accent:  #7796FF;
   --focus:   #0F0F0F;
+
+  /* Search field — a clearly recognisable input box.
+     Light: white fill + soft shadow so it reads as "type here".
+     Dark:  a lighter grey than the page so it lifts off the background. */
+  --field-bg:     #FFFFFF;
+  --field-border: #0F0F0F;
+  --field-radius: 4px;
+  --field-shadow: 0 1px 2px rgba(15, 15, 15, 0.06), 0 4px 16px rgba(15, 15, 15, 0.08);
+
+  /* One corner radius for the whole UI — field, buttons, cards. */
+  --radius: 4px;
+
   --font:         'Azeret Mono', ui-monospace, monospace;
   --font-display: 'Recoleta', Georgia, serif;
 
@@ -53,12 +65,63 @@
   --divider: rgba(245, 240, 232, 0.18);
   --accent:  #FF6F52;
   --focus:   #F5F0E8;
+
+  --field-bg:     #1E1E1E;
+  --field-border: rgba(245, 240, 232, 0.14);
+  --field-shadow: 0 0 #0000;
 }
+
+/* Search field chrome — shared across themes; colours come from the tokens
+   above so it switches automatically with the theme. */
+.rgm-input {
+  background:    var(--field-bg) !important;
+  border:        1px solid var(--field-border) !important;
+  border-radius: var(--field-radius) !important;
+  box-shadow:    var(--field-shadow) !important;
+  transition:    border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rgm-input:focus,
+.rgm-input:focus-visible {
+  border-color: var(--focus) !important;
+  outline:      none !important;
+}
+
+/* In-field submit — a rounded square that sits inside the input.
+   Muted + inert while the field is empty; lights up in the accent colour
+   (indigo in light, orange in dark) the moment the user types. */
+.rgm-submit {
+  position:        absolute;
+  right:           6px;
+  top:             50%;
+  transform:       translateY(-50%);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           36px;
+  height:          36px;
+  border:          none;
+  border-radius:   var(--radius);
+  background:      transparent;
+  color:           color-mix(in srgb, var(--fg) 50%, transparent);
+  padding:         0;
+  cursor:          default;
+  line-height:     0;
+  transition:      background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+/* Typed: the icon gets its accent box back, arrow white in both themes. */
+.rgm-submit.is-active {
+  color:      #fff;
+  background: var(--accent);
+  cursor:     pointer;
+}
+.rgm-submit.is-active:hover  { background: color-mix(in srgb, var(--accent) 88%, black); }
+.rgm-submit.is-active:active { transform: translateY(-50%) scale(0.94); }
 
 /* ── Buttons — states per the Figma Button component ─────────────
    primary: accent fill / bg label; hover → muted fill; disabled →
    muted fill at 40%. ghost: divider outline / fg label; hover →
    outline fades; disabled → muted label. */
+.rgm-btn-primary, .rgm-btn-ghost, .rgm-btn-christmas { border-radius: var(--radius) !important; }
 .rgm-btn-primary, .rgm-btn-ghost { padding: 12px 28px !important; }
 .rgm-btn-primary { background-color: var(--accent) !important; background-image: none !important; box-shadow: none !important; }
 .rgm-btn-primary:disabled { background-color: var(--muted) !important; opacity: 0.4 !important; }
@@ -74,6 +137,23 @@
 /* link: bare text — fg label; hover → accent + underline; disabled → muted */
 .rgm-btn-link { padding: 12px 28px !important; background: none !important; border: none !important; color: var(--fg) !important; cursor: pointer; }
 .rgm-btn-link:disabled { color: var(--muted) !important; }
+/* chip: an outlined pill matching the "Try asking" button group — used by
+   "Surprise me" and the Lights up/down toggle so they read as the same family */
+.rgm-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  padding: 7px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.rgm-chip:disabled { opacity: 0.4; cursor: default; }
 /* Hover styles only where hovering exists — on touch, a tap would otherwise
    leave the button stuck in its hover state after the card re-renders */
 @media (hover: hover) {
@@ -81,6 +161,7 @@
   .rgm-btn-christmas:hover:not(:disabled) { background-color: #8f2740 !important; }
   .rgm-btn-ghost:hover:not(:disabled) { border-color: transparent !important; background: transparent !important; }
   .rgm-btn-link:hover:not(:disabled) { color: var(--accent) !important; text-decoration: underline; }
+  .rgm-chip:hover:not(:disabled) { color: var(--fg); border-color: var(--fg); }
 }
 /* Pressed state — tap/click feedback, 20% darker than each button's default
    colour (color-mix 80% colour + 20% black). Deliberately NOT inside
@@ -96,7 +177,8 @@
 /* Desktop result cards: no dividers at rest; the whole card is one link. On
    hover an outline appears, the poster zooms within its frame, and a link cue
    fades in. */
-.rgm-card { border: 1px solid transparent; transition: border-color 0.2s ease; }
+.rgm-card { border: 1px solid transparent; border-radius: var(--radius); transition: border-color 0.2s ease; }
+.rgm-poster { border-radius: var(--radius); }
 .rgm-poster-img { transition: transform 0.45s ease; }
 .rgm-card-link { opacity: 0; transition: opacity 0.2s ease; }
 @media (hover: hover) {

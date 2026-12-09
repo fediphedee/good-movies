@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import type { Movie } from '../hooks/useMovieSearch'
 import { posterUrl } from '../lib/poster'
 
@@ -7,16 +7,101 @@ import { posterUrl } from '../lib/poster'
 // Tapping the poster flips it over to reveal the synopsis and a link out to
 // Letterboxd. The "next movie" CTA sits between the credits and the poster so
 // only title length (not synopsis length) can shift the touch point.
+//
+// Touch: a Tinder-style swipe in EITHER direction flings the card off-screen
+// and loads the next film (same action as the button). The card follows the
+// finger; a swipe shorter than the threshold springs back, and a horizontal
+// swipe suppresses the tap-to-flip so the two gestures don't collide. A tap
+// flips the whole card (poster + title + credits) to its synopsis side.
+const SWIPE_THRESHOLD = 80 // px of horizontal travel (either way) that commits to "next"
+
 export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void }) {
   const src = posterUrl(movie, 'w500')
   // Flip state resets whenever the film changes (e.g. "Next movie").
   const [flipped, setFlipped] = useState(false)
   useEffect(() => { setFlipped(false) }, [movie.id])
 
+  // ── Swipe-right-to-advance ──────────────────────────────────────
+  // The drag is tracked on `window`, not on the element, so the release is
+  // always caught even if the pointer leaves the card or a re-render lands
+  // mid-gesture — otherwise the card can freeze off-centre.
+  const canSwipe = !!onNext
+  const [dx, setDx] = useState(0)          // live horizontal offset of the card
+  const [animate, setAnimate] = useState(false) // ease transform (fling / spring-back)
+  const startRef = useRef<{ x: number; y: number } | null>(null)
+  const dxRef = useRef(0)                   // latest offset, read on release
+  const swipedRef = useRef(false)           // this gesture became a horizontal swipe
+  const suppressClick = useRef(false)       // ...so tap-to-flip doesn't also fire
+  const busyRef = useRef(false)             // mid-fling: ignore new input
+  // onNext can change between renders; read the latest via a ref so the drag
+  // handlers can stay stable (added/removed from window by identity).
+  const onNextRef = useRef(onNext)
+  useEffect(() => { onNextRef.current = onNext })
+
+  const setOffset = useCallback((v: number) => { dxRef.current = v; setDx(v) }, [])
+
+  const moveDrag = useCallback((e: PointerEvent) => {
+    if (!startRef.current) return
+    const mx = e.clientX - startRef.current.x
+    const my = e.clientY - startRef.current.y
+    // Lock into a horizontal swipe only once it clearly beats vertical travel,
+    // so an up/down scroll is never stolen.
+    if (!swipedRef.current && Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my)) {
+      swipedRef.current = true
+    }
+    if (swipedRef.current) { e.preventDefault(); setOffset(mx) }
+  }, [setOffset])
+
+  const endDrag = useCallback(() => {
+    window.removeEventListener('pointermove', moveDrag)
+    window.removeEventListener('pointerup', endDrag)
+    window.removeEventListener('pointercancel', endDrag)
+    if (!startRef.current) return
+    startRef.current = null
+    const committed = swipedRef.current && Math.abs(dxRef.current) > SWIPE_THRESHOLD
+    if (swipedRef.current) suppressClick.current = true
+    setAnimate(true)
+    if (committed) {
+      busyRef.current = true
+      // Fling off the side the user swiped toward (left or right both advance).
+      setOffset(Math.sign(dxRef.current) * window.innerWidth)
+      window.setTimeout(() => {
+        onNextRef.current?.()
+        setAnimate(false)
+        setOffset(0)                // drop the next card in, centred
+        busyRef.current = false
+      }, 260)
+    } else {
+      setOffset(0)                  // spring back
+    }
+    swipedRef.current = false
+  }, [moveDrag, setOffset])
+
+  function startDrag(e: ReactPointerEvent) {
+    if (busyRef.current) return
+    // Clear any stale suppress flag: a committed fling moves too far to emit a
+    // click, so without this the next genuine tap would be swallowed.
+    suppressClick.current = false
+    startRef.current = { x: e.clientX, y: e.clientY }
+    swipedRef.current = false
+    setAnimate(false)
+    window.addEventListener('pointermove', moveDrag, { passive: false })
+    window.addEventListener('pointerup', endDrag)
+    window.addEventListener('pointercancel', endDrag)
+  }
+
+  // Remove any lingering window listeners if we unmount mid-drag.
+  useEffect(() => () => {
+    window.removeEventListener('pointermove', moveDrag)
+    window.removeEventListener('pointerup', endDrag)
+    window.removeEventListener('pointercancel', endDrag)
+  }, [moveDrag, endDrag])
+
   const poster = src ? (
     <img
       src={src}
       alt={movie.title}
+      draggable={false}
       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
     />
   ) : (
@@ -25,6 +110,17 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
 
   // Flippable only when there's something to show on the back.
   const canFlip = !!(movie.synopsis || movie.letterboxdUri)
+
+  function toggleFlip() {
+    // A swipe just ended → swallow the click it generated rather than flipping.
+    if (suppressClick.current) { suppressClick.current = false; return }
+    setFlipped(f => !f)
+  }
+
+  // Card tilts a touch as it travels and fades slightly as it leaves — the
+  // familiar Tinder physics, clamped so it stays subtle.
+  const rot = Math.max(-10, Math.min(10, dx * 0.04))
+  const fade = 1 - Math.min(Math.abs(dx) / 700, 0.35)
 
   return (
     <article
@@ -39,21 +135,34 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
         animation: 'fadeIn 0.3s ease forwards',
       }}
     >
-      {/* Poster → tap to flip to the synopsis side */}
-      <div style={{ width: '100%', maxWidth: '300px', aspectRatio: '2 / 3', perspective: '1400px' }}>
+      {/* Swipeable + perspective wrapper: the whole card translates with the
+          finger, and gives the flip its 3D depth. */}
+      <div
+        onPointerDown={canSwipe ? startDrag : undefined}
+        style={{
+          width: '100%',
+          maxWidth: '300px',
+          perspective: '1400px',
+          transform: `translateX(${dx}px) rotate(${rot}deg)`,
+          opacity: fade,
+          transition: animate ? 'transform 0.26s ease, opacity 0.26s ease' : 'none',
+          // Let the page scroll vertically; we own horizontal gestures.
+          touchAction: 'pan-y',
+        }}
+      >
+        {/* Flip card — tap anywhere to turn the whole thing over. Both faces
+            are stacked in one grid cell so the card sizes to the taller side. */}
         <div
           role={canFlip ? 'button' : undefined}
           tabIndex={canFlip ? 0 : undefined}
           aria-pressed={canFlip ? flipped : undefined}
           aria-label={canFlip ? (flipped ? 'Show poster' : 'Show description') : undefined}
-          onClick={canFlip ? () => setFlipped(f => !f) : undefined}
+          onClick={canFlip ? toggleFlip : undefined}
           onKeyDown={canFlip ? (e: ReactKeyboardEvent) => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) }
           } : undefined}
           style={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
+            display: 'grid',
             transformStyle: 'preserve-3d',
             WebkitTransformStyle: 'preserve-3d',
             transition: 'transform 0.6s ease',
@@ -62,41 +171,61 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
             WebkitTapHighlightColor: 'transparent',
           }}
         >
-          {/* Front — poster */}
+          {/* Front — poster + title + credits, framed by the card outline */}
           <div
             style={{
-              position: 'absolute',
-              inset: 0,
+              gridArea: '1 / 1',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
-              background: 'var(--divider)',
-              overflow: 'hidden',
+              pointerEvents: flipped ? 'none' : 'auto',
+              border: '1px solid var(--card-outline)',
               borderRadius: 'var(--radius)',
+              padding: '16px',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'center',
+              gap: '16px',
             }}
           >
-            {poster}
+            <div
+              style={{
+                width: '100%',
+                aspectRatio: '2 / 3',
+                background: 'var(--divider)',
+                overflow: 'hidden',
+                borderRadius: 'var(--radius)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {poster}
+            </div>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, paddingTop: '8px' }}>
+              {movie.title}
+            </h2>
+            <div style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.06em', display: 'flex', gap: '10px', justifyContent: 'center' }}>
+              <span>{movie.year}</span>
+              {movie.director && <span>{movie.director}</span>}
+            </div>
           </div>
 
           {/* Back — synopsis + "see what people say" */}
           <div
             style={{
-              position: 'absolute',
-              inset: 0,
+              gridArea: '1 / 1',
+              transform: 'rotateY(180deg)',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
+              pointerEvents: flipped ? 'auto' : 'none',
               background: 'var(--bg)',
-              border: '1px solid var(--divider)',
+              border: '1px solid var(--card-outline)',
               borderRadius: 'var(--radius)',
               padding: '22px 20px',
               display: 'flex',
               flexDirection: 'column',
               gap: '16px',
               textAlign: 'left',
-              overflowY: 'auto',
             }}
           >
             {movie.synopsis && (
@@ -131,15 +260,6 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
             )}
           </div>
         </div>
-      </div>
-
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, paddingTop: '16px' }}>
-        {movie.title}
-      </h2>
-
-      <div style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.06em', display: 'flex', gap: '10px', justifyContent: 'center' }}>
-        <span>{movie.year}</span>
-        {movie.director && <span>{movie.director}</span>}
       </div>
 
       {onNext && (

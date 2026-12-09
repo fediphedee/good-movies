@@ -36,6 +36,9 @@
   /* One corner radius for the whole UI — field, buttons, cards. */
   --radius: 4px;
 
+  /* Outline around the mobile movie card (both faces): black in light. */
+  --card-outline: #0F0F0F;
+
   --font:         'Azeret Mono', ui-monospace, monospace;
   --font-display: 'Recoleta', Georgia, serif;
 
@@ -69,6 +72,9 @@
   --field-bg:     #1E1E1E;
   --field-border: rgba(245, 240, 232, 0.14);
   --field-shadow: 0 0 #0000;
+
+  /* 50% white in dark. */
+  --card-outline: rgba(255, 255, 255, 0.5);
 }
 
 /* Search field chrome — shared across themes; colours come from the tokens

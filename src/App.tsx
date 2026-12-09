@@ -167,16 +167,6 @@ export default function App() {
     setCurated(vibe)
   }
 
-  function clearSearch() {
-    setQuery('')
-    setResults([])
-    setHasSearched(false)
-    setCardIndex(0)
-    setVisibleCount(5)
-    setCurated(false)
-    inputRef.current?.focus()
-  }
-
   // Seasonal "Christmas Movies" button → the curated holiday list, shown like a
   // search result. Bypasses search, so it surfaces the festive titles that are
   // otherwise hidden from ordinary queries.

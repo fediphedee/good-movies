@@ -40,6 +40,21 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
 
   const setOffset = useCallback((v: number) => { dxRef.current = v; setDx(v) }, [])
 
+  // Fling the card off one side, then drop the next one in centred. Shared by
+  // swipe-release and the "Next movie" button so the button teaches the gesture.
+  const fling = useCallback((dir: number) => {
+    if (busyRef.current) return
+    busyRef.current = true
+    setAnimate(true)
+    setOffset(dir * window.innerWidth)
+    window.setTimeout(() => {
+      onNextRef.current?.()
+      setAnimate(false)
+      setOffset(0)
+      busyRef.current = false
+    }, 260)
+  }, [setOffset])
+
   const moveDrag = useCallback((e: PointerEvent) => {
     if (!startRef.current) return
     const mx = e.clientX - startRef.current.x
@@ -60,22 +75,15 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
     startRef.current = null
     const committed = swipedRef.current && Math.abs(dxRef.current) > SWIPE_THRESHOLD
     if (swipedRef.current) suppressClick.current = true
-    setAnimate(true)
     if (committed) {
-      busyRef.current = true
       // Fling off the side the user swiped toward (left or right both advance).
-      setOffset(Math.sign(dxRef.current) * window.innerWidth)
-      window.setTimeout(() => {
-        onNextRef.current?.()
-        setAnimate(false)
-        setOffset(0)                // drop the next card in, centred
-        busyRef.current = false
-      }, 260)
+      fling(Math.sign(dxRef.current))
     } else {
+      setAnimate(true)
       setOffset(0)                  // spring back
     }
     swipedRef.current = false
-  }, [moveDrag, setOffset])
+  }, [moveDrag, setOffset, fling])
 
   function startDrag(e: ReactPointerEvent) {
     if (busyRef.current) return
@@ -140,8 +148,8 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
       <div
         onPointerDown={canSwipe ? startDrag : undefined}
         style={{
+          // Fill the content column (main already leaves 24px each side).
           width: '100%',
-          maxWidth: '300px',
           perspective: '1400px',
           transform: `translateX(${dx}px) rotate(${rot}deg)`,
           opacity: fade,
@@ -189,7 +197,8 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
           >
             <div
               style={{
-                width: '100%',
+                // 20% smaller than the card so the whole thing fits one screen.
+                width: '80%',
                 aspectRatio: '2 / 3',
                 background: 'var(--divider)',
                 overflow: 'hidden',
@@ -264,9 +273,10 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
 
       {onNext && (
         <button
-          onClick={onNext}
+          onClick={() => fling(1)}
           className="rgm-btn-primary"
           style={{
+            width: '100%',
             minHeight: '48px',
             color: 'var(--bg)',
             border: 'none',

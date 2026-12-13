@@ -69,18 +69,6 @@ export default function App() {
     pointerEvents: introDone ? 'auto' : 'none',
   } as const
   const inputRef = useRef<HTMLInputElement>(null)
-  const floatInputRef = useRef<HTMLInputElement>(null)
-  const inlineSearchRef = useRef<HTMLDivElement>(null)
-  // Floating search: after the first search, once the inline field has scrolled
-  // out of view, a copy docks to the bottom of the screen. Never both at once.
-  const [inlineSearchVisible, setInlineSearchVisible] = useState(true)
-  useEffect(() => {
-    const el = inlineSearchRef.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setInlineSearchVisible(e.isIntersecting))
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
   const resultsRef = useRef<HTMLDivElement>(null)
 
   // Animated placeholder: type a mood out, pause, delete it, move to the next —
@@ -164,6 +152,10 @@ export default function App() {
     setCurated(vibe)
   }
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') handleSearch(e.currentTarget.value)
+  }
+
   function applyPrompt(p: string) {
     setQuery(p)
     const res = search(p)
@@ -187,61 +179,6 @@ export default function App() {
     setCardIndex(0)
     setVisibleCount(picks.length)
     setCurated(true)
-  }
-
-  // The search field (input + clear × + submit), rendered twice: inline under
-  // the title, and as the floating bar once you've searched and scrolled past it.
-  // Both copies share `query`, so typing in either one updates the other.
-  function renderSearchField(ref: React.RefObject<HTMLInputElement | null>, ph: string, trackFocus: boolean) {
-    const submit = () => {
-      // From the floating bar, drop focus so the mobile keyboard closes and the
-      // new results (scrolled into view by the effect above) can be seen.
-      if (!trackFocus) ref.current?.blur()
-      handleSearch(query)
-    }
-    return (
-      <div style={{ position: 'relative' }}>
-        <Input
-          ref={ref}
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          onKeyDown={e => { if (e.key === 'Enter') submit() }}
-          onFocus={trackFocus ? () => setInputFocused(true) : undefined}
-          onBlur={trackFocus ? () => setInputFocused(false) : undefined}
-          placeholder={ph}
-          aria-label="Search for a film by mood or vibe"
-          /* Keep the input's own text at 16px (prevents iOS zoom-on-focus),
-             but size the animated placeholder to match the paragraph (13px)
-             on mobile so long example phrases fit instead of being clipped;
-             back to 16px from sm up, where the input is wide enough. */
-          className="rgm-input w-full ring-0! text-base tracking-wide h-(--space-48)! placeholder:text-[13px]! sm:placeholder:text-base! focus:placeholder:text-transparent! pl-(--space-16)! pr-[84px]! py-0!"
-        />
-        {query && (
-          <button
-            type="button"
-            aria-label="Clear search"
-            onClick={() => { setQuery(''); ref.current?.focus() }}
-            className="rgm-clear"
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        )}
-        <button
-          type="button"
-          aria-label="Find a film"
-          onClick={submit}
-          disabled={loading || !query.trim()}
-          className={`rgm-submit${query.trim() ? ' is-active' : ''}`}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M11 11L14.5 14.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-    )
   }
 
   // "Try something else" — bring the search field back into view and focus it
@@ -284,10 +221,46 @@ export default function App() {
             </Text>
           </div>
 
-          {/* Search input — the observer watches this wrapper to decide when the
-              floating copy at the bottom of the screen should appear. */}
-          <div ref={inlineSearchRef} style={{ marginBottom: '24px' }}>
-            {renderSearchField(inputRef, placeholder, true)}
+          {/* Search input */}
+          <div style={{ marginBottom: '24px', position: 'relative' }}>
+            <Input
+              ref={inputRef}
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
+              placeholder={placeholder}
+              /* Keep the input's own text at 16px (prevents iOS zoom-on-focus),
+                 but size the animated placeholder to match the paragraph (13px)
+                 on mobile so long example phrases fit instead of being clipped;
+                 back to 16px from sm up, where the input is wide enough. */
+              className="rgm-input w-full ring-0! text-base tracking-wide h-(--space-48)! placeholder:text-[13px]! sm:placeholder:text-base! focus:placeholder:text-transparent! pl-(--space-16)! pr-[84px]! py-0!"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => { setQuery(''); inputRef.current?.focus() }}
+                className="rgm-clear"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label="Find a film"
+              onClick={() => handleSearch(query)}
+              disabled={loading || !query.trim()}
+              className={`rgm-submit${query.trim() ? ' is-active' : ''}`}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M11 11L14.5 14.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
           </div>
 
           {/* Submit — the primary "find a film" action now lives as the search icon
@@ -422,22 +395,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating search — docks to the bottom once you've searched and the
-          inline field is off-screen. Stays mounted (hidden) so it can animate. */}
-      {hasSearched && (
-        <div
-          role="search"
-          aria-hidden={inlineSearchVisible}
-          inert={inlineSearchVisible}
-          className={`rgm-float-search${inlineSearchVisible ? '' : ' is-visible'}`}
-        >
-          <div className="rgm-float-search__inner">
-            {renderSearchField(floatInputRef, 'Search another mood…', false)}
-          </div>
-        </div>
-      )}
-
-      <footer style={{ ...reveal, borderTop: '1px solid var(--divider)', padding: '32px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '64px', textAlign: 'center', paddingBottom: hasSearched ? 'calc(32px + var(--float-search-space))' : undefined }}>
+      <footer style={{ ...reveal, borderTop: '1px solid var(--divider)', padding: '32px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '64px', textAlign: 'center' }}>
         <p style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.04em' }}>
           These are the movies I think are pretty good. Powered by my{' '}
           <a

@@ -16928,48 +16928,6 @@
       ]
     },
     {
-      "id": "kmvE",
-      "title": "Hamilton",
-      "year": 2020,
-      "rating": 4,
-      "watchedDate": "2020-07-04",
-      "letterboxdUri": "https://boxd.it/kmvE",
-      "genres": [
-        "Documentary"
-      ],
-      "runtime": 46,
-      "synopsis": "An intimate discussion about the groundbreaking musical that has become a global phenomenon featuring Hamilton's creator, its director, and cast members of the original Broadway production.  A Harvard Historian also shares insight on the historical relevance and accuracy of the production.",
-      "posterPath": "/khGZJ70XgR9lU8LvnBvUOaw8lZk.jpg",
-      "director": "Thomas Kail",
-      "moodTags": [
-        "documentary"
-      ],
-      "tmdbId": 723212,
-      "moods": [
-        "cerebral",
-        "sharp"
-      ],
-      "keywords": [],
-      "voteCount": 5,
-      "popularity": 0.3703,
-      "actors": [
-        "Robin Roberts",
-        "Lin-Manuel Miranda",
-        "Thomas Kail",
-        "Christopher Jackson",
-        "Leslie Odom Jr.",
-        "Phillipa Soo",
-        "Renée Elise Goldsberry",
-        "Daveed Diggs",
-        "Annette Gordon-Reed",
-        "Anthony Ramos"
-      ],
-      "originalLanguage": "en",
-      "countries": [
-        "US"
-      ]
-    },
-    {
       "id": "23jy",
       "title": "Hannah and Her Sisters",
       "year": 1986,
@@ -108272,6 +108230,6 @@
       ]
     }
   ],
-  "total": 1792,
+  "total": 1791,
   "generated": "2026-12-13T21:27:35.698Z"
 }

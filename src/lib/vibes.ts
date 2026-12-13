@@ -499,6 +499,17 @@ const HORROR_EXTRA_TITLES: [string, number][] = [
   ['Watership Down', 1978],
 ]
 
+// Documentary searches: hide these (they stay in the catalogue and other lists),
+// and slot Lost Soul (the Dr. Moreau doc) in at #2.
+const DOCUMENTARY_BLOCK_TITLES: [string, number][] = [
+  ['Imagine: John Lennon', 1988],
+  ['My Mom Jayne', 2025],
+  ['The Secret Life of Brian', 2007],
+]
+const DOCUMENTARY_SECOND_TITLES: [string, number][] = [
+  ['Lost Soul: The Doomed Journey of Richard Stanley\'s Island of Dr. Moreau', 2014],
+]
+
 export const isCalm = makeCuratedMatcher(CALM_TITLES)
 export const isChaos = makeCuratedMatcher(CHAOS_TITLES)
 export const isDark = makeCuratedMatcher(DARK_TITLES)
@@ -512,6 +523,8 @@ export const isHiddenGems = makeCuratedMatcher(HIDDEN_GEMS_TITLES)
 export const isUnseenClassic = makeCuratedMatcher(UNSEEN_CLASSICS_TITLES)
 export const isGirlhood = makeCuratedMatcher(GIRLHOOD_TITLES)
 export const isHorrorExtra = makeCuratedMatcher(HORROR_EXTRA_TITLES)
+export const isDocumentaryBlock = makeCuratedMatcher(DOCUMENTARY_BLOCK_TITLES)
+export const isDocumentarySecond = makeCuratedMatcher(DOCUMENTARY_SECOND_TITLES)
 export const isSeventiesPin = makeCuratedMatcher(SEVENTIES_PIN_TITLES)
 export const isSeventiesBlock = makeCuratedMatcher(SEVENTIES_BLOCK_TITLES)
 export const isItalianPin = makeCuratedMatcher(ITALIAN_PIN_TITLES)

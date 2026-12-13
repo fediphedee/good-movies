@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isUnseenClassic, isGirlhood, isHorrorExtra, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
+import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isUnseenClassic, isGirlhood, isHorrorExtra, isDocumentaryBlock, isDocumentarySecond, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
 import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
@@ -553,7 +553,7 @@ export function useMovieSearch() {
       .filter(m => !bw || m.keywords.some(k => k.toLowerCase().includes('black and white')))
       // classic = 1980 or earlier
       .filter(m => !classic || m.year <= CLASSIC_MAX_YEAR)
-      .filter(m => !documentary || m.genres.includes('Documentary'))
+      .filter(m => !documentary || (m.genres.includes('Documentary') && !isDocumentaryBlock(m.title, m.year)))
       // christmas films only surface for festive queries; hidden otherwise —
       // except explicit curated vibe picks (The Green Knight has a "christmas"
       // keyword but belongs to the chaos list)
@@ -610,6 +610,13 @@ export function useMovieSearch() {
         : b.score - a.score)
 
     const ordered = scored.map(({ movie }) => movie)
+
+    // Documentaries: the pinned doc always sits second.
+    if (documentary) {
+      const pin = ordered.filter(m => isDocumentarySecond(m.title, m.year))
+      const rest = ordered.filter(m => !isDocumentarySecond(m.title, m.year))
+      if (pin.length && rest.length) return [rest[0], ...pin, ...rest.slice(1)]
+    }
 
     // "70s vibes": pull the six pinned picks to the front, keeping the scored
     // order among them and among the rest of the decade.

@@ -9609,6 +9609,68 @@
       ]
     },
     {
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "year": 2026,
+      "rating": 4.5,
+      "watchedDate": "2026-12-10",
+      "letterboxdUri": "https://letterboxd.com/film/you-can-see-everything",
+      "genres": [
+        "Documentary"
+      ],
+      "runtime": 175,
+      "synopsis": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "posterPath": "/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+      "director": "Nathan Fielder",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1765072,
+      "moods": [
+        "cerebral",
+        "funny-dark"
+      ],
+      "keywords": [
+        "prison",
+        "california",
+        "husband wife relationship",
+        "texas",
+        "manipulation",
+        "silicon valley",
+        "business woman",
+        "scandal",
+        "reenactment",
+        "voyeurism",
+        "disgraced",
+        "meta",
+        "independent film",
+        "crime documentary",
+        "suspenseful",
+        "fraudster",
+        "intense",
+        "biographical documentary"
+      ],
+      "voteCount": 518,
+      "popularity": 80.1494,
+      "actors": [
+        "Elizabeth Holmes",
+        "Nathan Fielder",
+        "Billy Evans",
+        "Amanda Seyfried",
+        "Christopher Abbott",
+        "Lance Oppenheim",
+        "Christian Rasmus Holmes IV",
+        "Noel Anne Holmes",
+        "Gary Wilmes",
+        "Phillip Andre Botello"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "US"
+      ]
+    },
+    {
       "id": "1EmM",
       "title": "(500) Days of Summer",
       "year": 2009,
@@ -32295,6 +32357,71 @@
       ]
     },
     {
+      "id": "wildwood-2026",
+      "title": "Wildwood",
+      "year": 2026,
+      "rating": 4,
+      "watchedDate": "2026-12-13",
+      "letterboxdUri": "https://letterboxd.com/film/wildwood-2026",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": 132,
+      "synopsis": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+      "posterPath": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+      "director": "Travis Knight",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 791523,
+      "moods": [
+        "warm",
+        "breezy",
+        "electric",
+        "strange"
+      ],
+      "keywords": [
+        "based on novel or book",
+        "portland, oregon",
+        "horse",
+        "rescue mission",
+        "forest",
+        "oregon, usa",
+        "stop motion",
+        "coyote",
+        "owl",
+        "3d animation",
+        "enchanted forest",
+        "incredulous",
+        "intense",
+        "bewildered",
+        "fairytale",
+        "kidnapped baby",
+        "epic adventure"
+      ],
+      "voteCount": 438,
+      "popularity": 114.349,
+      "actors": [
+        "Peyton Elizabeth Lee",
+        "Jacob Tremblay",
+        "Carey Mulligan",
+        "Mahershala Ali",
+        "Richard E. Grant",
+        "Angela Bassett",
+        "Awkwafina",
+        "Amandla Stenberg",
+        "Tom Waits",
+        "Charlie Day"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "US"
+      ]
+    },
+    {
       "id": "1D8Y",
       "title": "Woman of the Year",
       "year": 1942,
@@ -53208,6 +53335,67 @@
       ]
     },
     {
+      "id": "the-history-of-concrete",
+      "title": "The History of Concrete",
+      "year": 2026,
+      "rating": 3.5,
+      "watchedDate": "2026-12-06",
+      "letterboxdUri": "https://letterboxd.com/film/the-history-of-concrete",
+      "genres": [
+        "Documentary",
+        "Comedy"
+      ],
+      "runtime": 101,
+      "synopsis": "After attending a workshop on how to write and sell a Hallmark movie, filmmaker John Wilson tries to use the same formula to sell a documentary about concrete.",
+      "posterPath": "/2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg",
+      "director": "John Wilson",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1596296,
+      "moods": [
+        "mumblecore",
+        "languid",
+        "strange",
+        "funny-dark"
+      ],
+      "keywords": [
+        "new york city",
+        "rome, italy",
+        "musician",
+        "ohio",
+        "long island, new york",
+        "los angeles, california",
+        "brooklyn, new york city",
+        "convention",
+        "concrete",
+        "absurd",
+        "intense",
+        "hopeful",
+        "queens,  new york",
+        "alt comedy"
+      ],
+      "voteCount": 36,
+      "popularity": 3.7773,
+      "actors": [
+        "John Wilson",
+        "Michael Imperioli",
+        "Jack Macco",
+        "Nathan Fielder",
+        "Timothée Chalamet",
+        "Josh Safdie",
+        "Ronald Bronstein",
+        "Tom Ford",
+        "Kim Kardashian",
+        "Jacob Elordi"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "US"
+      ]
+    },
+    {
       "id": "1VZQ",
       "title": "The Hunchback of Notre Dame",
       "year": 1996,
@@ -58299,6 +58487,72 @@
       "originalLanguage": "ja",
       "countries": [
         "JP"
+      ]
+    },
+    {
+      "id": "wild-horse-nine",
+      "title": "Wild Horse Nine",
+      "year": 2026,
+      "rating": 3.5,
+      "watchedDate": "2026-12-06",
+      "letterboxdUri": "https://letterboxd.com/film/wild-horse-nine",
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Thriller"
+      ],
+      "runtime": 117,
+      "synopsis": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+      "posterPath": "/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+      "director": "Martin McDonagh",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 891621,
+      "moods": [
+        "warm",
+        "breezy",
+        "tense",
+        "electric"
+      ],
+      "keywords": [
+        "friendship",
+        "central intelligence agency (cia)",
+        "1970s",
+        "fascism",
+        "coup d'etat",
+        "dictatorship",
+        "chile",
+        "cynical",
+        "easter island",
+        "unassuming",
+        "satirical",
+        "joyous",
+        "witty",
+        "amused",
+        "cia coup d'etat",
+        "us intervention",
+        "cia"
+      ],
+      "voteCount": 413,
+      "popularity": 21.3801,
+      "actors": [
+        "John Malkovich",
+        "Sam Rockwell",
+        "Steve Buscemi",
+        "Mariana di Girolamo",
+        "Ailín Salas",
+        "Parker Posey",
+        "Tom Waits",
+        "Paola Giannini",
+        "Bastián Bodenhöfer",
+        "Sofía Chacón"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "GB",
+        "US"
       ]
     },
     {
@@ -107958,6 +108212,6 @@
       ]
     }
   ],
-  "total": 1787,
-  "generated": "2026-12-13T20:50:08.043Z"
+  "total": 1791,
+  "generated": "2026-12-13T20:57:03.632Z"
 }

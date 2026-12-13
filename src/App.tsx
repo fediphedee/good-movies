@@ -109,9 +109,9 @@ export default function App() {
   // Mobile shows one movie at a time (a "deck" we walk through); desktop lists.
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 640px)').matches)
   const [cardIndex, setCardIndex] = useState(0)
-  // Desktop: reveal 5 at a time, up to a hard cap of 15 (two "load more"s)
+  // Desktop: reveal 5 at a time, up to a hard cap of 30 (five "load more"s)
   const [visibleCount, setVisibleCount] = useState(5)
-  // A curated, finite list (e.g. the Christmas picks) shows in full — no 15-cap
+  // A curated, finite list (e.g. the Christmas picks) shows in full — no 30-cap
   // or "load more"/"still searching" nudge, which are for open-ended searches.
   const [curated, setCurated] = useState(false)
   useEffect(() => {
@@ -217,7 +217,7 @@ export default function App() {
           <div style={reveal}>
           <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto 32px' }}>
             <Text variant="body" size="xs">
-              Just a tight list of pretty good movies.<br /> Type in your mood or the vibe you're looking for, and we'll do the rest.
+              Just a tight list of pretty good movies curated by humans.
             </Text>
           </div>
 
@@ -327,7 +327,7 @@ export default function App() {
               />
             ) : curated ? (
               // Curated list (Christmas, or a hand-picked vibe like slow-and-sad):
-              // show every pick, no 15-cap or "load more"/"still searching" nudge.
+              // show every pick, no 30-cap or "load more"/"still searching" nudge.
               results.map((movie, i) => (
                 <MovieResult key={movie.id} movie={movie} index={i} />
               ))
@@ -337,11 +337,11 @@ export default function App() {
                   <MovieResult key={movie.id} movie={movie} index={i} />
                 ))}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', margin: '60px 0' }}>
-                  {visibleCount < Math.min(15, results.length) ? (
+                  {visibleCount < Math.min(30, results.length) ? (
                     <button
                       type="button"
                       className="rgm-btn-ghost"
-                      onClick={() => setVisibleCount(v => Math.min(v + 5, 15))}
+                      onClick={() => setVisibleCount(v => Math.min(v + 5, 30))}
                       style={{
                         background: 'transparent',
                         fontFamily: 'var(--font)',

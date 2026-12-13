@@ -29,6 +29,12 @@ const CALM_TITLES: [string, number][] = [
   ['Perfect Days', 2023],
   ['Nomadland', 2020],
   ['Big Fish', 2003],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Porco Rosso', 1992],
+  ['The Secret World of Arrietty', 2010],
+  ['The Wind Rises', 2013],
+  ['Babette\'s Feast', 1987],
+  ['Meet Me in St. Louis', 1944],
 ]
 
 const CHAOS_TITLES: [string, number][] = [
@@ -68,6 +74,12 @@ const CHAOS_TITLES: [string, number][] = [
   ['Black Swan', 2010],
   ['Triangle of Sadness', 2022],
   ['Sister Midnight', 2024],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['The Cell', 2000],
+  ['Sucker Punch', 2011],
+  ['Nothing But Trouble', 1991],
+  ['Evil Dead II', 1987],
+  ['Titus', 1999],
 ]
 
 const DARK_TITLES: [string, number][] = [
@@ -94,6 +106,11 @@ const DARK_TITLES: [string, number][] = [
   ['Twin Peaks: Fire Walk with Me', 1992],
   ['Videodrome', 1983],
   ['Wuthering Heights', 2011],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['The Thing', 1982],
+  ['Compliance', 2012],
+  ['Shame', 2011],
+  ['Birth', 2004],
 ]
 
 // "strange"/"surreal"/"weird"/"bizarre" → this hand-curated list instead of the
@@ -152,6 +169,13 @@ const STRANGE_TITLES: [string, number][] = [
   ['The Secret of NIMH', 1982],
   // Pending — not in the library yet; will qualify once added to movies.json:
   ['The Triplets of Belleville', 2003],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['The Cell', 2000],
+  ['Titus', 1999],
+  ['The Duke of Burgundy', 2014],
+  ['Gummo', 1997],
+  ['Nothing But Trouble', 1991],
+  ['A Scanner Darkly', 2006],
 ]
 
 // "slow and sad" / "sad" / "melancholy" (and friends) → this hand-curated list
@@ -181,6 +205,10 @@ const SLOW_SAD_TITLES: [string, number][] = [
   ['Never Rarely Sometimes Always', 2020],
   ['The Assistant', 2019],
   ['Lamb', 2021],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Grave of the Fireflies', 1988],
+  ['Interiors', 1978],
+  ['Moonlight Mile', 2002],
 ]
 
 // "70s vibes" is NOT a closed list — it's the whole 1970s decade, but with these
@@ -193,6 +221,10 @@ const SEVENTIES_PIN_TITLES: [string, number][] = [
   ['Love and Death', 1975],
   ['Dersu Uzala', 1975],
   ['Donkey Skin', 1970],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Watership Down', 1978],
+  ['Network', 1976],
+  ['Interiors', 1978],
 ]
 const SEVENTIES_BLOCK_TITLES: [string, number][] = [
   ['The Godfather', 1972],
@@ -207,13 +239,17 @@ const SEVENTIES_BLOCK_TITLES: [string, number][] = [
 const ITALIAN_PIN_TITLES: [string, number][] = [
   ['Santa Maradona', 2001],
   ['Ovosodo', 1997],
-  ["Ferie d'agosto", 1996],
+  ['Ferie d\'agosto', 1996],
   ['Bianca', 1984],
   ['Palombella rossa', 1989],
   ['La meglio gioventù', 2003],
   ['Texas', 2005],
   ['Un anno di scuola', 2025],
   ['Le città di pianura', 2025],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Nirvana', 1997],
+  ['La scuola', 1995],
+  ['Compagni di scuola', 1988],
 ]
 const ITALIAN_BLOCK_TITLES: [string, number][] = [
   ['Doctor Zhivago', 1965],
@@ -249,10 +285,16 @@ const FEEL_SOMETHING_TITLES: [string, number][] = [
   ['A Fantastic Woman', 2017],
   ['The Banshees of Inisherin', 2022],
   ['West Side Story', 2021],
-  ["Guillermo del Toro's Pinocchio", 2022],
+  ['Guillermo del Toro\'s Pinocchio', 2022],
   ['The Fabelmans', 2022],
   ['The Worst Person in the World', 2021],
   ['Another Round', 2020],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Watership Down', 1978],
+  ['Fanny and Alexander', 1984],
+  ['The Big Chill', 1983],
+  ['High Fidelity', 2000],
+  ['(500) Days of Summer', 2009],
 ]
 
 // "late night, can't sleep" → this hand-curated quiet/nocturnal-drift list. The
@@ -278,6 +320,10 @@ const LATE_NIGHT_TITLES: [string, number][] = [
   ['25th Hour', 2002],
   ['Coherence', 2013],
   ['Eyes Wide Shut', 1999],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Collateral', 2004],
+  ['A Scanner Darkly', 2006],
+  ['Vanilla Sky', 2001],
 ]
 
 // "dreamcore" → this hand-curated list of dream-logic / liminal / unreal films.
@@ -287,7 +333,7 @@ const DREAMCORE_TITLES: [string, number][] = [
   ['Under the Silver Lake', 2018],
   ['eXistenZ', 1999],
   ['The Boy and the Heron', 2023],
-  ["Rosemary's Baby", 1968],
+  ['Rosemary\'s Baby', 1968],
   ['High Life', 2018],
   ['Twin Peaks: Fire Walk with Me', 1992],
   ['Vertigo', 1958],
@@ -295,6 +341,12 @@ const DREAMCORE_TITLES: [string, number][] = [
   ['Eyes Wide Shut', 1999],
   ['Come and See', 1985],
   ['The Killing of a Sacred Deer', 2017],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['The Cell', 2000],
+  ['Neon Genesis Evangelion: The End of Evangelion', 1997],
+  ['Over the Garden Wall', 2014],
+  ['Birth', 2004],
+  ['The Duke of Burgundy', 2014],
 ]
 
 // "best films of the 80s" → this hand-curated list instead of the raw
@@ -325,6 +377,14 @@ const EIGHTIES_TITLES: [string, number][] = [
   ['Radio Days', 1987],
   ['Angel Heart', 1987],
   ['Poltergeist', 1982],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['The Thing', 1982],
+  ['Ghostbusters', 1984],
+  ['Back to the Future Part II', 1989],
+  ['Indiana Jones and the Temple of Doom', 1984],
+  ['A Fish Called Wanda', 1988],
+  ['Grave of the Fireflies', 1988],
+  ['Fanny and Alexander', 1984],
 ]
 
 // "a hidden gem" → this hand-curated list instead of the dynamic bottom-15%
@@ -332,11 +392,11 @@ const EIGHTIES_TITLES: [string, number][] = [
 // useMovieSearch), so higher-profile picks (Decision to Leave, First Cow) stay.
 const HIDDEN_GEMS_TITLES: [string, number][] = [
   ['Take This Waltz', 2011],
-  ["I Don't Expect Anyone to Believe Me", 2023],
+  ['I Don\'t Expect Anyone to Believe Me', 2023],
   ['The Curse', 2023],
   ['Come from Away', 2021],
   ['Love and Anarchy', 1973],
-  ["40 Years of Fuckin' Up", 2026],
+  ['40 Years of Fuckin\' Up', 2026],
   ['Cyrano', 2021],
   ['Her Smell', 2018],
   ['Woman of the Year', 1942],
@@ -354,6 +414,13 @@ const HIDDEN_GEMS_TITLES: [string, number][] = [
   ['First Cow', 2019],
   ['The Death of Dick Long', 2019],
   ['Dick Johnson Is Dead', 2020],
+  // added 2026-12-13 from the watched-but-unrated triage
+  ['Compliance', 2012],
+  ['The Duke of Burgundy', 2014],
+  ['Titus', 1999],
+  ['Nirvana', 1997],
+  ['Jerrod Carmichael: Rothaniel', 2022],
+  ['Monsters', 2010],
 ]
 
 export const isCalm = makeCuratedMatcher(CALM_TITLES)

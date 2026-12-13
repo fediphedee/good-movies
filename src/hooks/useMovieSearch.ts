@@ -136,7 +136,7 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
 // A query hits a curated vibe when it maps to one of the hand-picked lists
 // (slow-and-sad, calm, chaos, dark, strange, mumblecore). Those are finite,
 // intentional lists, so the UI shows them in full instead of applying the
-// open-ended-search 15-cap. Defined after the wants* detectors below.
+// open-ended-search 30-cap. Defined after the wants* detectors below.
 export function isCuratedVibeQuery(query: string): boolean {
   const q = query.toLowerCase()
   return wantsSlowSad(q) || wantsFeelSomething(q) || wantsLateNight(q) || wantsDreamcore(q) ||

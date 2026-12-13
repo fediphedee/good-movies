@@ -110,9 +110,11 @@ export default function App() {
   const [cardIndex, setCardIndex] = useState(0)
   // Desktop: reveal 5 at a time, up to a hard cap of 30 (five "load more"s)
   const [visibleCount, setVisibleCount] = useState(5)
-  // A curated, finite list (e.g. the Christmas picks) shows in full — no 30-cap
-  // or "load more"/"still searching" nudge, which are for open-ended searches.
+  // A curated, finite list (e.g. the Christmas picks) also reveals 5 at a time
+  // with "load more", like any search, but isn't capped at 30: it runs to the
+  // end of the list.
   const [curated, setCurated] = useState(false)
+  const cap = curated ? results.length : 30
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)')
     const on = () => setIsMobile(mq.matches)
@@ -147,7 +149,7 @@ export default function App() {
     setResults(res)
     setHasSearched(true)
     setCardIndex(0)
-    setVisibleCount(vibe ? res.length : 5)
+    setVisibleCount(5)
     setCurated(vibe)
   }
 
@@ -162,7 +164,7 @@ export default function App() {
     setResults(res)
     setHasSearched(true)
     setCardIndex(0)
-    setVisibleCount(vibe ? res.length : 5)
+    setVisibleCount(5)
     setCurated(vibe)
   }
 
@@ -176,7 +178,7 @@ export default function App() {
     setResults(picks)
     setHasSearched(true)
     setCardIndex(0)
-    setVisibleCount(picks.length)
+    setVisibleCount(5)
     setCurated(true)
   }
 
@@ -337,23 +339,17 @@ export default function App() {
                 movie={results[Math.min(cardIndex, results.length - 1)]}
                 onNext={results.length > 1 ? nextMovie : undefined}
               />
-            ) : curated ? (
-              // Curated list (Christmas, or a hand-picked vibe like slow-and-sad):
-              // show every pick, no 30-cap or "load more"/"still searching" nudge.
-              results.map((movie, i) => (
-                <MovieResult key={movie.id} movie={movie} index={i} />
-              ))
             ) : (
               <>
                 {results.slice(0, visibleCount).map((movie, i) => (
                   <MovieResult key={movie.id} movie={movie} index={i} />
                 ))}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', margin: '60px 0' }}>
-                  {visibleCount < Math.min(30, results.length) ? (
+                  {visibleCount < Math.min(cap, results.length) ? (
                     <button
                       type="button"
                       className="rgm-btn-ghost"
-                      onClick={() => setVisibleCount(v => Math.min(v + 5, 30))}
+                      onClick={() => setVisibleCount(v => Math.min(v + 5, cap))}
                       style={{
                         background: 'transparent',
                         fontFamily: 'var(--font)',

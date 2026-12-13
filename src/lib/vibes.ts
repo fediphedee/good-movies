@@ -209,6 +209,7 @@ const SLOW_SAD_TITLES: [string, number][] = [
   ['Grave of the Fireflies', 1988],
   ['Interiors', 1978],
   ['Moonlight Mile', 2002],
+  ['Watership Down', 1978],
 ]
 
 // "70s vibes" is NOT a closed list — it's the whole 1970s decade, but with these
@@ -329,7 +330,6 @@ const LATE_NIGHT_TITLES: [string, number][] = [
 // "dreamcore" → this hand-curated list of dream-logic / liminal / unreal films.
 const DREAMCORE_TITLES: [string, number][] = [
   ['Perfect Blue', 1997],
-  ['Scavengers Reign', 2023],
   ['Under the Silver Lake', 2018],
   ['eXistenZ', 1999],
   ['The Boy and the Heron', 2023],
@@ -343,10 +343,12 @@ const DREAMCORE_TITLES: [string, number][] = [
   ['The Killing of a Sacred Deer', 2017],
   // added 2026-12-13 from the watched-but-unrated triage
   ['The Cell', 2000],
-  ['Neon Genesis Evangelion: The End of Evangelion', 1997],
-  ['Over the Garden Wall', 2014],
   ['Birth', 2004],
   ['The Duke of Burgundy', 2014],
+  ['You Can See Everything', 2026],
+  ['Eternal Sunshine of the Spotless Mind', 2004],
+  ['Brazil', 1985],
+  ['2001: A Space Odyssey', 1968],
 ]
 
 // "best films of the 80s" → this hand-curated list instead of the raw
@@ -394,12 +396,9 @@ const HIDDEN_GEMS_TITLES: [string, number][] = [
   ['Take This Waltz', 2011],
   ['I Don\'t Expect Anyone to Believe Me', 2023],
   ['The Curse', 2023],
-  ['Come from Away', 2021],
   ['Love and Anarchy', 1973],
-  ['40 Years of Fuckin\' Up', 2026],
   ['Cyrano', 2021],
   ['Her Smell', 2018],
-  ['Woman of the Year', 1942],
   ['The Secret Life of Brian', 2007],
   ['Bonjour Tristesse', 1958],
   ['Decision to Leave', 2022],
@@ -421,6 +420,83 @@ const HIDDEN_GEMS_TITLES: [string, number][] = [
   ['Nirvana', 1997],
   ['Jerrod Carmichael: Rothaniel', 2022],
   ['Monsters', 2010],
+  ['Am I OK?', 2022],
+  ['The Souvenir', 2019],
+  ['A Fantastic Woman', 2017],
+  ['Byzantium', 2012],
+  ['Smashed', 2012],
+  ['Killer Joe', 2011],
+]
+
+// "a classic I haven't seen" → this hand-curated list of older films, replacing
+// the old "a famous classic" chip (which leaned on vote counts and kept
+// surfacing the same over-famous titles).
+const UNSEEN_CLASSICS_TITLES: [string, number][] = [
+  ['Chinatown', 1974],
+  ['The Umbrellas of Cherbourg', 1964],
+  ['The Red Shoes', 1948],
+  ['On the Town', 1949],
+  ['The Leopard', 1963], // Visconti
+  ['It Happened One Night', 1934],
+  ['Rebecca', 1940], // Hitchcock, not the 2020 remake
+  ['The Philadelphia Story', 1940],
+  ['Rope', 1948],
+  ['A Place in the Sun', 1951],
+  ['The African Queen', 1951],
+  ['On the Waterfront', 1954],
+  ['The Seven Year Itch', 1955],
+  ['Forbidden Planet', 1956],
+  ['Throne of Blood', 1957],
+  ['Bonjour Tristesse', 1958],
+  ['Imitation of Life', 1959],
+  ['La Notte', 1961],
+  ['The Misfits', 1961],
+  ['Splendor in the Grass', 1961],
+  ['Irma la Douce', 1963],
+  ['Reflections in a Golden Eye', 1967],
+]
+
+// "girlhood is a spectrum" → hand-curated list of films about being a girl /
+// a woman, from coming-of-age to romcom to revenge. Years pin the right versions.
+const GIRLHOOD_TITLES: [string, number][] = [
+  ['A Star Is Born', 1954], // Cukor, not the remakes
+  ['Moulin Rouge!', 2001],
+  ['Notting Hill', 1999],
+  ['Portrait of a Lady on Fire', 2019],
+  ['Lady Vengeance', 2005],
+  ['The Handmaiden', 2016], // Park Chan-wook
+  ['mother!', 2017],
+  ['La La Land', 2016],
+  ['Mustang', 2015],
+  ['The Sweet East', 2023],
+  ['Only Yesterday', 1991],
+  ['The Worst Person in the World', 2021],
+  ['Poor Things', 2023],
+  ['Little Women', 2019], // Gerwig, not the 1994 one
+  ['Lost in Translation', 2003],
+  ['Eighth Grade', 2018],
+  ['Sister Midnight', 2024],
+  ['Romeo + Juliet', 1996],
+  ['Amélie', 2001],
+  ['The Virgin Suicides', 1999],
+  ['Mean Girls', 2004], // not the 2024 musical
+  ['When Harry Met Sally...', 1989],
+  ['Shiva Baby', 2020],
+  ['Ema', 2019],
+  ['Tully', 2018],
+  ['Anna Karenina', 2012], // Joe Wright / Keira Knightley
+  ['Marie Antoinette', 2006],
+  ['My Best Friend\'s Wedding', 1997],
+  ['Pride & Prejudice', 2005],
+  ['Uptown Girls', 2003],
+  ['Vermiglio', 2024],
+  ['She-Devil', 1989],
+  ['Mermaids', 1990],
+]
+
+// Not tagged Horror on TMDB, but belong in "scary"/"horror"/"terrified" results.
+const HORROR_EXTRA_TITLES: [string, number][] = [
+  ['Watership Down', 1978],
 ]
 
 export const isCalm = makeCuratedMatcher(CALM_TITLES)
@@ -433,6 +509,9 @@ export const isLateNight = makeCuratedMatcher(LATE_NIGHT_TITLES)
 export const isDreamcore = makeCuratedMatcher(DREAMCORE_TITLES)
 export const isEighties = makeCuratedMatcher(EIGHTIES_TITLES)
 export const isHiddenGems = makeCuratedMatcher(HIDDEN_GEMS_TITLES)
+export const isUnseenClassic = makeCuratedMatcher(UNSEEN_CLASSICS_TITLES)
+export const isGirlhood = makeCuratedMatcher(GIRLHOOD_TITLES)
+export const isHorrorExtra = makeCuratedMatcher(HORROR_EXTRA_TITLES)
 export const isSeventiesPin = makeCuratedMatcher(SEVENTIES_PIN_TITLES)
 export const isSeventiesBlock = makeCuratedMatcher(SEVENTIES_BLOCK_TITLES)
 export const isItalianPin = makeCuratedMatcher(ITALIAN_PIN_TITLES)

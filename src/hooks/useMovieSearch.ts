@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { asset } from '../lib/asset'
 import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
+import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isUnseenClassic, isGirlhood, isHorrorExtra, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
 import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
@@ -127,7 +127,6 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
   action: ['electric'],
   scifi: ['cerebral'],
   'sci-fi': ['cerebral'],
-  documentary: ['cerebral'],
   animation: ['warm', 'breezy'],
   western: ['epic'],
   mystery: ['tense', 'twisted'],
@@ -140,7 +139,7 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
 export function isCuratedVibeQuery(query: string): boolean {
   const q = query.toLowerCase()
   return wantsSlowSad(q) || wantsFeelSomething(q) || wantsLateNight(q) || wantsDreamcore(q) ||
-    wantsEighties(q) || wantsHiddenGems(q) || wantsCalm(q) || wantsChaos(q) || wantsDark(q) || wantsStrange(q) || wantsMumblecore(q)
+    wantsEighties(q) || wantsHiddenGems(q) || wantsUnseenClassic(q) || wantsGirlhood(q) || wantsCalm(q) || wantsChaos(q) || wantsDark(q) || wantsStrange(q) || wantsMumblecore(q)
 }
 
 function tokenize(text: string): string[] {
@@ -194,6 +193,11 @@ const wantsClassic = (q: string) => /\b(classics?|old|vintage)\b/.test(q)
 
 // "musical" → real musicals only (Music genre or a "musical" keyword), so
 // non-musical animated/Disney films don't leak in via mood.
+// "documentary" / "documentaries" / "docs" / "non-fiction" → documentaries only.
+// A format, not a mood: it hard-filters, and combines with whatever else is
+// asked ("a music documentary", "a funny doc").
+const wantsDocumentary = (q: string) => /\b(documentar(y|ies)|docs?|docu-?series|non-?fiction)\b/.test(q)
+
 const wantsMusical = (q: string) => /\bmusicals?\b/.test(q)
 const isMusical = (m: Movie) =>
   m.genres.includes('Music') || m.keywords.some(k => k.toLowerCase().includes('musical'))
@@ -201,20 +205,25 @@ const isMusical = (m: Movie) =>
 // "laugh" → comedies only (hard genre filter).
 const wantsComedy = (q: string) => /\blaugh(s|ing)?\b/.test(q)
 
-// "fun" / "funny" / "light" / "feel-good" → genuinely light films only:
-// Comedy / Family / Animation / Music. Without this, the `breezy` mood (which
-// Adventure, Action and even Documentary genres auto-tag) drags in epics and
-// docs — 8½, Jaws, Jurassic Park, The Hidden Fortress, Blue Planet II — that
-// nobody means by "fun". Documentaries are excluded even when tagged Family.
-const FUN_LIGHT_GENRES = new Set(['Comedy', 'Family', 'Animation', 'Music'])
+// "fun" / "funny" / "light" / "feel-good" → genuinely light films only: must be
+// Comedy / Family / Music, and must NOT carry Drama, Horror or Thriller (a
+// comedy-drama like The Worst Person in the World or Elizabethtown isn't "fun").
+// Animation is out entirely (Watership Down, Dumbo, Song of the Sea, Nausicaä
+// kept leaking in), and so are documentaries unless a doc is asked for.
+const FUN_LIGHT_GENRES = new Set(['Comedy', 'Family', 'Music'])
+const NOT_FUN_GENRES = new Set(['Drama', 'Horror', 'Thriller', 'Animation'])
 const wantsFun = (q: string) =>
   /\b(fun|funny|light|light-?hearted|feel-?good|feelgood|easygoing)\b/.test(q)
-const isFun = (m: Movie) =>
-  m.genres.some(g => FUN_LIGHT_GENRES.has(g)) && !m.genres.includes('Documentary')
+const isFun = (m: Movie, allowDocs = false) =>
+  m.genres.some(g => FUN_LIGHT_GENRES.has(g)) &&
+  !m.genres.some(g => NOT_FUN_GENRES.has(g)) &&
+  (allowDocs || !m.genres.includes('Documentary'))
 
-// "scary" / "creepy" / "halloween" (and friends) → Horror genre only.
+// "horror" / "scary" / "terrified" / "creepy" / "halloween" (and friends) →
+// Horror genre only, plus a few hand-picked non-Horror films (HORROR_EXTRA in
+// vibes.ts, e.g. Watership Down).
 const wantsHorror = (q: string) =>
-  /\b(scary|scarier|scariest|scared|frighten(ing|ed)?|horrif(ying|ic)|terror|terrify(ing)?|creepy|bloody|spook(y|ie|ier)?|halloween)\b/.test(q)
+  /\b(horrors?|scary|scarier|scariest|scared|frighten(ing|ed)?|horrif(ying|ic)|terror|terrif(y|ying|ied)|creepy|bloody|spook(y|ie|ier)?|halloween)\b/.test(q)
 
 // "happy" / "joy" / "merry" → pure comedies only: Comedy genre without Drama,
 // so bittersweet dramedies don't leak into upbeat queries. Films that pass the
@@ -225,7 +234,11 @@ const isPureComedy = (m: Movie) =>
   m.genres.includes('Comedy') && !m.genres.includes('Drama') && !PURE_COMEDY_EXCLUDE.has(m.title)
 
 // "mumblecore" (and close cousins) → only films on the manual curated list.
-const wantsMumblecore = (q: string) => /\b(mumblecore|indie|lo-?fi|naturalistic)\b/.test(q)
+// Cousins: the genre's hallmarks (improvised/conversational dialogue, everyday
+// relationship struggles among young adults), how it's made (DIY, low budget,
+// indie) and its era/scene (early 2000s, indie sleaze).
+const wantsMumblecore = (q: string) =>
+  /\b(mumblecore|indies?|lo-?fi|naturalistic|improv(ised|isation|ization)?|conversational|diy|low[\s-]?budget|everyday relationships?|relationship struggles?|young adults?|early (2000s|two thousands|noughties|aughts)|indie sleaze)\b/.test(q)
 
 // "calm" / "relaxed" (and friends) → only films on the manual calm list
 // (lib/vibes.ts).
@@ -243,7 +256,8 @@ const wantsDark = (q: string) =>
   /\b(dark|bleak|sinister|ominous|cold|miserable|hopeless|feel bad)\b/.test(q)
 
 // "dreamcore" → only films on the manual dream-logic / liminal list (vibes.ts).
-const wantsDreamcore = (q: string) => /\bdream\s?core\b/.test(q)
+const wantsDreamcore = (q: string) =>
+  /\bdream\s?core\b|\bfeels? like (a|being in a) dream\b/.test(q)
 
 // "best films of the 80s" → the hand-curated 80s list, not the raw decade sort.
 // Only fires when "best" accompanies the decade, so plain "80s" / "80s horror"
@@ -255,6 +269,17 @@ const wantsEighties = (q: string) => /\bbest\b[\s\S]*\b(80s|eighties|1980s)\b/.t
 // ("obscure", "underrated", "cult") still use the dynamic fame filter.
 const wantsHiddenGems = (q: string) => /\bhidden gems?\b/.test(q)
 
+// "a classic I haven't seen" → the hand-curated classics list (vibes.ts).
+// Needs "classic" plus a not-seen cue, so a plain "classic" still runs the
+// open ≤1980 search. Also "unseen classic(s)".
+const wantsUnseenClassic = (q: string) =>
+  /\bclassics?\b[\s\S]*\b(haven['’]?t|have not|never|not)\s+(seen|watched)\b/.test(q) ||
+  /\bunseen classics?\b/.test(q)
+
+// "something for the girls" (the landing prompt), "girlhood" → the
+// hand-curated girlhood list.
+const wantsGirlhood = (q: string) => /\bgirlhood\b|\bfor the girls\b/.test(q)
+
 // "late night, can't sleep" / "insomnia" / "3am" → only films on the manual
 // quiet-nocturnal-drift list (lib/vibes.ts), hand-curated by Federica.
 const wantsLateNight = (q: string) =>
@@ -263,7 +288,7 @@ const wantsLateNight = (q: string) =>
 // "I want to feel something" / "feel something" → only films on the manual
 // feel-something list (lib/vibes.ts), hand-curated by Federica.
 const wantsFeelSomething = (q: string) =>
-  /\b(feel something|want to feel|feel alive|feel things|make me feel|move me)\b/.test(q)
+  /\b(feel something|want to feel|feel alive|feel things|make me feel|move me|make me (cry|sob|weep)|something to cry to|want to cry|need a (good )?cry)\b/.test(q)
 
 // "slow and sad" / "sad" / "melancholy" (and friends) → only films on the
 // manual slow-and-sad list (lib/vibes.ts), hand-curated by Federica.
@@ -467,6 +492,7 @@ export function useMovieSearch() {
     const bw = wantsBlackAndWhite(fullQuery)
     const themes = detectThemes(fullQuery)
     const classic = wantsClassic(fullQuery)
+    const documentary = wantsDocumentary(fullQuery)
     const festive = wantsChristmas(fullQuery)
     const musical = wantsMusical(fullQuery)
     const comedy = wantsComedy(fullQuery)
@@ -484,6 +510,8 @@ export function useMovieSearch() {
     const dreamcore = wantsDreamcore(fullQuery)
     const eighties = wantsEighties(fullQuery)
     const hiddenGems = wantsHiddenGems(fullQuery)
+    const unseenClassic = wantsUnseenClassic(fullQuery)
+    const girlhood = wantsGirlhood(fullQuery)
     const seventies = wantsSeventiesVibes(fullQuery)
     // "something italian" → the Italian-language filter is active (langs has 'it');
     // pin the curated picks to the top and block the Zhivago co-production leak.
@@ -516,7 +544,7 @@ export function useMovieSearch() {
           m.countries.some(c => countries.has(c))
       })
       .filter(m => {
-        if (hiddenGems || !wantFame || !fame) return true
+        if (hiddenGems || unseenClassic || girlhood || !wantFame || !fame) return true
         if (typeof m.voteCount !== 'number') return false
         return wantFame === 'obscure'
           ? m.voteCount <= fame.obscureMax
@@ -525,18 +553,21 @@ export function useMovieSearch() {
       .filter(m => !bw || m.keywords.some(k => k.toLowerCase().includes('black and white')))
       // classic = 1980 or earlier
       .filter(m => !classic || m.year <= CLASSIC_MAX_YEAR)
+      .filter(m => !documentary || m.genres.includes('Documentary'))
       // christmas films only surface for festive queries; hidden otherwise —
       // except explicit curated vibe picks (The Green Knight has a "christmas"
       // keyword but belongs to the chaos list)
-      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || !isChristmasFilm(m)))
+      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || unseenClassic || girlhood || !isChristmasFilm(m)))
       // "musical" → real musicals only
       .filter(m => !musical || isMusical(m))
       // "laugh" → comedies only
       .filter(m => !comedy || m.genres.includes('Comedy'))
       // "fun" / "funny" / "light" → light genres only (no epics, docs, etc.)
-      .filter(m => !fun || isFun(m))
+      // "a funny documentary": docs are normally excluded from fun; let them in
+      // when a documentary is what's asked for (same genre rules otherwise).
+      .filter(m => !fun || isFun(m, documentary))
       // "scary" / "creepy" / "halloween" → horror only
-      .filter(m => !horror || m.genres.includes('Horror'))
+      .filter(m => !horror || m.genres.includes('Horror') || isHorrorExtra(m.title, m.year))
       // "happy" / "joy" / "merry" → pure comedies only (no Drama)
       .filter(m => !pureComedy || isPureComedy(m))
       // "mumblecore" → manual curated list only
@@ -552,6 +583,8 @@ export function useMovieSearch() {
       .filter(m => !dreamcore || isDreamcore(m.title, m.year))
       .filter(m => !eighties || isEighties(m.title, m.year))
       .filter(m => !hiddenGems || isHiddenGems(m.title, m.year))
+      .filter(m => !unseenClassic || isUnseenClassic(m.title, m.year))
+      .filter(m => !girlhood || isGirlhood(m.title, m.year))
       // "70s vibes" hides the over-famous titles (both Godfathers, Jaws)
       .filter(m => !seventies || !isSeventiesBlock(m.title, m.year))
       // "something italian" hides Doctor Zhivago (leaks in as an Italian co-production)
@@ -566,7 +599,7 @@ export function useMovieSearch() {
       // A curated slow-and-sad pick stays in even if it lacks the sad/languid
       // moods (Small Body, Honeyland, High Life aren't mood-tagged) — the list
       // itself is the filter, so don't let targetMoods prune it further.
-      .filter(m => slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
+      .filter(m => slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || unseenClassic || girlhood || mumblecore || (horror && isHorrorExtra(m.title, m.year)) || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
       // Small random jitter (< the 0.4 half-star step) so tied films — e.g. all
       // the 5★ ones when nothing in the query is recognised — shuffle instead of
       // always resolving to alphabetical order.

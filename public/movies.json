@@ -30902,6 +30902,66 @@
       ]
     },
     {
+      "id": "251w",
+      "title": "Throne of Blood",
+      "year": 1957,
+      "rating": 4,
+      "watchedDate": "2023-08-31",
+      "letterboxdUri": "https://boxd.it/251w",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "runtime": 108,
+      "synopsis": "Returning to their lord's castle, samurai warriors Washizu and Miki are waylaid by a spirit who predicts their futures. When the first part of the spirit's prophecy comes true, Washizu's scheming wife, Asaji, presses him to speed up the rest of the spirit's prophecy by murdering his lord and usurping his place. Director Akira Kurosawa's resetting of William Shakespeare's \"Macbeth\" in feudal Japan is one of his most acclaimed films.",
+      "posterPath": "/zaZFMNxJST0TtPd68yF7fNt1he8.jpg",
+      "director": "Akira Kurosawa",
+      "moodTags": [
+        "classic",
+        "old hollywood",
+        "black and white"
+      ],
+      "tmdbId": 3777,
+      "moods": [
+        "twisted",
+        "tense"
+      ],
+      "keywords": [
+        "japan",
+        "samurai",
+        "based on novel or book",
+        "prophecy",
+        "castle",
+        "siege",
+        "ambition",
+        "betrayal",
+        "black and white",
+        "ghost",
+        "jidaigeki",
+        "sengoku period",
+        "feudal lord",
+        "feudal japan"
+      ],
+      "voteCount": 1059,
+      "popularity": 5.249,
+      "actors": [
+        "Toshirō Mifune",
+        "Isuzu Yamada",
+        "Takashi Shimura",
+        "Akira Kubo",
+        "Hiroshi Tachikawa",
+        "Minoru Chiaki",
+        "Takamaru Sasaki",
+        "Gen Shimizu",
+        "Kokuten Kōdō",
+        "Kichijirō Ueda"
+      ],
+      "originalLanguage": "ja",
+      "countries": [
+        "JP"
+      ]
+    },
+    {
       "id": "FRY",
       "title": "Tinker Tailor Soldier Spy",
       "year": 2011,
@@ -108212,6 +108272,6 @@
       ]
     }
   ],
-  "total": 1791,
-  "generated": "2026-12-13T20:57:03.632Z"
+  "total": 1792,
+  "generated": "2026-12-13T21:27:35.698Z"
 }

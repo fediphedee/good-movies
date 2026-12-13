@@ -16,11 +16,13 @@ import { asset } from './lib/asset'
 // Trimmed to four to keep the start screen uncluttered. Parked for later:
 // '70s vibes', 'funny but not stupid', 'I want to feel something',
 // 'late night, can\'t sleep', 'something Italian', 'best films of the 80s'.
+// Each prompt answers the hero question ("What do you feel like watching
+// tonight?") in the viewer's words; the curated list lives behind it.
 const PROMPTS = [
-  'something slow and sad',
-  'dreamcore',
+  'something that feels like a dream',
   'a hidden gem',
-  'a famous classic',
+  'something for the girls',
+  'a classic I haven\'t seen',
 ]
 
 // Short mood examples the search placeholder types out, one after another, to
@@ -29,10 +31,7 @@ const PLACEHOLDER_MOODS = [
   'something relaxing',
   'slow and beautiful',
   'a feel-good rewatch',
-  'funny but not stupid',
-  "late night, can't sleep",
-  'something to cry to',
-  'a 70s thriller',
+  'make me cry',
 ]
 
 export default function App() {

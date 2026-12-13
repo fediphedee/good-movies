@@ -60,6 +60,7 @@ const MUMBLECORE_TITLES: [string, number][] = [
   ['Mumblecore', 2011],
   ['The Zone', 2011],
   ['Another Earth', 2011],
+  ['Like Crazy', 2011], // Drake Doremus — the year keeps Virzì's 2016 film out
   ['Memory Lane', 2012],
   ['The Do-Deca-Pentathlon', 2012],
   ['The Color Wheel', 2012],
@@ -83,6 +84,7 @@ const MUMBLECORE_TITLES: [string, number][] = [
   ['Sulemani Keeda', 2014],
   ['The Overnight', 2015],
   ['A Wonderful Cloud', 2015],
+  ['Mistress America', 2015],
   ['Midnight Delight', 2016],
   ['Blue Jay', 2016],
   ['Joshy', 2016],

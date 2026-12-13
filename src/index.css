@@ -114,12 +114,34 @@
   line-height:     0;
   transition:      background 0.15s ease, color 0.15s ease, transform 0.08s ease;
 }
+/* Clear (×): sits just left of the submit icon, only once something is typed. */
+.rgm-clear {
+  position:        absolute;
+  right:           44px;
+  top:             50%;
+  transform:       translateY(-50%);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           32px;
+  height:          32px;
+  border:          none;
+  border-radius:   var(--radius);
+  background:      transparent;
+  color:           color-mix(in srgb, var(--fg) 50%, transparent);
+  padding:         0;
+  cursor:          pointer;
+  line-height:     0;
+  transition:      color 0.15s ease;
+}
+.rgm-clear:hover { color: var(--fg); }
 /* Typed: the icon gets its accent box back, arrow white in both themes. */
 .rgm-submit.is-active {
   color:      #fff;
   background: var(--accent);
   cursor:     pointer;
 }
+:root[data-theme='dark'] .rgm-submit.is-active { color: #000; }
 .rgm-submit.is-active:hover  { background: color-mix(in srgb, var(--accent) 88%, black); }
 .rgm-submit.is-active:active { transform: translateY(-50%) scale(0.94); }
 

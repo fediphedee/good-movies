@@ -11099,10 +11099,19 @@
         "gay theme",
         "political drama"
       ],
-      "voteCount": 257,
-      "popularity": 3.7266,
+      "voteCount": 275,
+      "popularity": 4.8076,
       "actors": [
-        "Julia Migenes"
+        "Al Pacino",
+        "Justin Kirk",
+        "Ben Shenkman",
+        "Mary-Louise Parker",
+        "Meryl Streep",
+        "Jeffrey Wright",
+        "Patrick Wilson",
+        "Emma Thompson",
+        "Brian Markinson",
+        "James Cromwell"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -11554,56 +11563,6 @@
         "FR",
         "GB",
         "US"
-      ]
-    },
-    {
-      "id": "august-vacation",
-      "title": "August Vacation",
-      "year": 1996,
-      "rating": 4,
-      "watchedDate": "2026-08-16",
-      "letterboxdUri": "https://letterboxd.com/film/august-vacation",
-      "genres": [
-        "Comedy",
-        "Drama"
-      ],
-      "runtime": 106,
-      "synopsis": "Like every August, journalist Sandro, his family and acquaintances vacation on the island of Ventotene. This time, however, they find out the house next door has been rented to a lower middle class family, whose crass nature and values soon clash with their own intellectual and progressive background.",
-      "posterPath": "/6tOhTuwoK46tQPtzW9tHSQT944b.jpg",
-      "director": "Paolo Virzì",
-      "moodTags": [
-        "eighties",
-        "blockbuster era",
-        "nineties",
-        "indie boom"
-      ],
-      "tmdbId": 56399,
-      "moods": [
-        "breezy"
-      ],
-      "keywords": [
-        "new neighbor",
-        "neighbor neighbor relationship",
-        "political humor",
-        "neighbor feud"
-      ],
-      "voteCount": 143,
-      "popularity": 0.4778,
-      "actors": [
-        "Silvio Orlando",
-        "Sabrina Ferilli",
-        "Ennio Fantastichini",
-        "Laura Morante",
-        "Antonella Ponziani",
-        "Piero Natoli",
-        "Paola Tiziana Cruciani",
-        "Gigio Alberti",
-        "Silvio Vannucci",
-        "Rocco Papaleo"
-      ],
-      "originalLanguage": "it",
-      "countries": [
-        "IT"
       ]
     },
     {
@@ -15445,7 +15404,7 @@
       "title": "Ferie d'agosto",
       "year": 1996,
       "rating": 4,
-      "watchedDate": "2026-07-08",
+      "watchedDate": "2026-08-16",
       "letterboxdUri": "https://letterboxd.com/film/ferie-dagosto",
       "genres": [
         "Comedy",
@@ -19130,7 +19089,7 @@
       "title": "La meglio gioventù",
       "year": 2003,
       "rating": 4,
-      "watchedDate": "2026-07-08",
+      "watchedDate": "2026-04-09",
       "letterboxdUri": "https://letterboxd.com/film/the-best-of-youth",
       "genres": [
         "Drama",
@@ -19422,7 +19381,7 @@
       "title": "Le città di pianura",
       "year": 2025,
       "rating": 4,
-      "watchedDate": "2026-07-08",
+      "watchedDate": "2026-01-20",
       "letterboxdUri": "https://letterboxd.com/film/the-last-one-for-the-road",
       "genres": [
         "Drama",
@@ -21018,55 +20977,60 @@
       "watchedDate": "2020-01-10",
       "letterboxdUri": "https://boxd.it/1IGQ",
       "genres": [
-        "Adventure",
-        "Fantasy",
-        "Drama",
-        "Romance"
+        "Science Fiction",
+        "Drama"
       ],
-      "runtime": 131,
-      "synopsis": "Forks, Washington resident Bella Swan is reeling from the departure of her vampire love, Edward Cullen, and finds comfort in her friendship with Jacob Black, a werewolf. But before she knows it, she's thrust into a centuries-old conflict, and her desire to be with Edward at any cost leads her to take greater and greater risks.",
-      "posterPath": "/k2qTooPlHffgNABNWxeJdGMglPK.jpg",
-      "director": "Chris Weitz",
+      "runtime": 97,
+      "synopsis": "With only three weeks left in his three-year contract, Sam Bell is eager to return to Earth. Stationed alone at a Moon-based facility with his computer assistant GERTY, an unexpected accident sets off a series of unsettling events that shake his isolation.",
+      "posterPath": "/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg",
+      "director": "Duncan Jones",
       "moodTags": [
         "adventure",
         "fantasy",
         "drama",
         "romance"
       ],
-      "tmdbId": 18239,
+      "tmdbId": 17431,
       "moods": [
-        "gothic",
-        "strange"
+        "cerebral",
+        "late-night",
+        "devastating",
+        "tense"
       ],
       "keywords": [
+        "future",
         "moon",
-        "based on novel or book",
-        "vampire",
-        "sequel",
-        "teen movie",
-        "werewolf",
-        "interspecies romance",
-        "based on young adult novel",
-        "supernatural power",
-        "good versus evil",
-        "vampire human love"
+        "artificial intelligence (a.i.)",
+        "isolation",
+        "dystopia",
+        "melancholy",
+        "space",
+        "moon base",
+        "psychological thriller",
+        "thoughtful",
+        "human clone",
+        "lunar mission",
+        "corporate conspiracy",
+        "existential crisis",
+        "intense"
       ],
-      "voteCount": 9776,
-      "popularity": 14.6458,
+      "voteCount": 6750,
+      "popularity": 9.2805,
       "actors": [
-        "Kristen Stewart",
-        "Robert Pattinson",
-        "Taylor Lautner",
-        "Dakota Fanning",
-        "Michael Sheen",
-        "Ashley Greene",
-        "Rachelle Lefevre",
-        "Billy Burke",
-        "Peter Facinelli",
-        "Elizabeth Reaser"
+        "Sam Rockwell",
+        "Kevin Spacey",
+        "Dominique McElligott",
+        "Rosie Shaw",
+        "Adrienne Shaw",
+        "Kaya Scodelario",
+        "Benedict Wong",
+        "Matt Berry",
+        "Malcolm Stewart",
+        "Robin Chalk"
       ],
       "originalLanguage": "en",
       "countries": [
+        "GB",
         "US"
       ]
     },
@@ -21198,46 +21162,53 @@
       "genres": [
         "Drama"
       ],
-      "runtime": 134,
-      "synopsis": "The story of Oakland Athletics general manager Billy Beane's successful attempt to put together a baseball team on a budget, by employing computer-generated analysis to draft his players.",
-      "posterPath": "/4yIQq1e6iOcaZ5rLDG3lZBP3j7a.jpg",
-      "director": "Bennett Miller",
+      "runtime": 130,
+      "synopsis": "Two teenage boys find a fugitive hiding out on an island in the Mississippi River and help him reunite with his lover and escape an avenging family and their armed posse.",
+      "posterPath": "/o2jT5jQdKh1HAF0fMKuGwBOwOYB.jpg",
+      "director": "Jeff Nichols",
       "moodTags": [
         "drama"
       ],
-      "tmdbId": 60308,
+      "tmdbId": 103731,
       "moods": [
-        "y2k"
+        "warm",
+        "epic"
       ],
       "keywords": [
-        "underdog",
-        "california",
-        "sports",
-        "baseball",
-        "based on true story",
-        "oakland, california",
-        "job transfer",
-        "oakland athletics",
-        "talent manager",
-        "statistics",
-        "2000s",
-        "major league baseball (mlb)",
-        "inspirational",
-        "sports industry"
+        "sniper",
+        "friendship",
+        "bounty hunter",
+        "snake",
+        "mississippi river",
+        "river",
+        "killing",
+        "houseboat",
+        "motel",
+        "arkansas",
+        "coming of age",
+        "murder",
+        "fugitive",
+        "gun battle",
+        "teenage boy",
+        "snake bite",
+        "riverboat",
+        "marksman",
+        "wanted man",
+        "true love"
       ],
-      "voteCount": 5824,
-      "popularity": 6.5252,
+      "voteCount": 3246,
+      "popularity": 6.1233,
       "actors": [
-        "Brad Pitt",
-        "Jonah Hill",
-        "Philip Seymour Hoffman",
-        "Robin Wright",
-        "Chris Pratt",
-        "Stephen Bishop",
-        "Reed Diamond",
-        "Brent Jennings",
-        "Ken Medlock",
-        "Tammy Blanchard"
+        "Matthew McConaughey",
+        "Reese Witherspoon",
+        "Tye Sheridan",
+        "Jacob Lofland",
+        "Sam Shepard",
+        "Ray McKinnon",
+        "Sarah Paulson",
+        "Michael Shannon",
+        "Joe Don Baker",
+        "Paul Sparks"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -24126,52 +24097,49 @@
       "watchedDate": "2020-01-10",
       "letterboxdUri": "https://boxd.it/f69M",
       "genres": [
-        "Drama",
-        "Crime",
-        "Thriller"
+        "Drama"
       ],
-      "runtime": 122,
-      "synopsis": "Hard-nosed liberal lawyer Roman J. Israel has been fighting the good fight forever while others take the credit. When his partner – the firm's frontman – has a heart attack, Israel suddenly takes on that role. He soon discovers some unsettling truths about the firm – truths that conflict with his values of helping the poor and dispossessed – and finds himself in an existential crisis that leads to extreme actions.",
-      "posterPath": "/epTCHVcyLkT8Aqt08Ki3PWC2sUh.jpg",
-      "director": "Dan Gilroy",
+      "runtime": 135,
+      "synopsis": "In 1970s Mexico City, two domestic workers help a mother of four while her husband is away for an extended period of time.",
+      "posterPath": "/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
+      "director": "Alfonso Cuarón",
       "moodTags": [
         "drama",
         "crime",
         "thriller"
       ],
-      "tmdbId": 413362,
-      "moods": [
-        "tense",
-        "electric"
-      ],
+      "tmdbId": 426426,
+      "moods": [],
       "keywords": [
-        "briefcase",
-        "civil rights",
-        "murder",
-        "lawyer",
-        "los angeles, california",
-        "courtroom"
+        "mexico city, mexico",
+        "1970s",
+        "middle class",
+        "family relationships",
+        "black and white",
+        "maid",
+        "autobiographical",
+        "master servant relationship",
+        "domestic worker"
       ],
-      "voteCount": 1405,
-      "popularity": 3.1267,
+      "voteCount": 4271,
+      "popularity": 7.0592,
       "actors": [
-        "Denzel Washington",
-        "Colin Farrell",
-        "Carmen Ejogo",
-        "Lynda Gravatt",
-        "Amanda Warren",
-        "Hugo Armstrong",
-        "Sam Gilroy",
-        "Tony Plana",
-        "DeRon Horton",
-        "Amari Cheatom"
+        "Yalitza Aparicio",
+        "Marina de Tavira",
+        "Diego Cortina Autrey",
+        "Carlos Peralta",
+        "Marco Graf",
+        "Daniela Demesa",
+        "Nancy García García",
+        "Verónica García",
+        "Fernando Grediaga",
+        "Jorge Antonio Guerrero"
       ],
-      "originalLanguage": "en",
+      "originalLanguage": "es",
       "countries": [
-        "AE",
+        "GB",
         "US",
-        "CA",
-        "CN"
+        "MX"
       ]
     },
     {
@@ -26102,39 +26070,38 @@
       "watchedDate": "2025-10-03",
       "letterboxdUri": "https://boxd.it/Wdtg",
       "genres": [
-        "Documentary",
-        "Music"
+        "Drama",
+        "Comedy"
       ],
-      "runtime": 81,
-      "synopsis": "This documentary explores Yurena's meteoric rise to fame as Tamara, the media frenzy she faced in the 2000s and the present-day lives of her TV rivals.",
-      "posterPath": "/sb7JQgksW88sTeywHMGIvCz8JF4.jpg",
-      "director": "Marc Pujolar",
+      "runtime": null,
+      "synopsis": "Set deep in the chaos of the early 2000s, this series reimagines the life of pop icon Tamara — and her metamorphosis into Yurena — as never seen before.",
+      "posterPath": "/1OJsdTo8iXGsH9JPKt17ikDD9wt.jpg",
+      "director": "Nacho Vigalondo",
       "moodTags": [
         "documentary",
         "music"
       ],
-      "tmdbId": 1508562,
+      "tmdbId": 243456,
       "moods": [
-        "electric",
-        "cerebral",
-        "sharp"
+        "breezy"
       ],
       "keywords": [
-        "music documentary"
+        "biography",
+        "miniseries"
       ],
-      "voteCount": 17,
-      "popularity": 0.5478,
+      "voteCount": 19,
+      "popularity": 3.2766,
       "actors": [
-        "Yurena",
-        "Margarita Seisdedos",
-        "Loly Alvarez",
-        "Leonardo Dantés",
-        "Paco Porras",
-        "Tony Genil",
-        "Miguel Diego Ñiguez \"Arleuquin\"",
+        "Ingrid García Jonsson",
+        "Rocío Ibáñez",
+        "Secun de la Rosa",
+        "Carlos Areces",
+        "Pepón Nieto",
+        "Natalia de Molina",
+        "Julián Villagrán",
         "Nacho Vigalondo",
-        "Boris Izaguirre",
-        "Mario Vaquerizo"
+        "Javier Gurruchaga",
+        "Isabel Moreno"
       ],
       "originalLanguage": "es",
       "countries": [
@@ -26785,126 +26752,40 @@
       "watchedDate": "2023-07-06",
       "letterboxdUri": "https://boxd.it/w1L6",
       "genres": [
-        "Fantasy",
-        "Adventure"
+        "Thriller",
+        "Drama"
       ],
-      "runtime": 142,
-      "synopsis": "Professor Albus Dumbledore knows the powerful, dark wizard Gellert Grindelwald is moving to seize control of the wizarding world. Unable to stop him alone, he entrusts magizoologist Newt Scamander to lead an intrepid team of wizards and witches. They soon encounter an array of old and new beasts as they clash with Grindelwald's growing legion of followers.",
-      "posterPath": "/3c5GNLB4yRSLBby0trHoA1DSQxQ.jpg",
-      "director": "David Yates",
+      "runtime": 138,
+      "synopsis": "Antoine and Olga, a French couple, have been living in a small village in Galicia for a long time. They practice eco-responsible agriculture and restore abandoned houses to facilitate repopulation. Everything should be idyllic except for their opposition to a wind turbine project that creates a serious conflict with their neighbors. The tension will rise to the point of irreparability.",
+      "posterPath": "/ytWMRYLlusyzMFFjyuFRY1liteR.jpg",
+      "director": "Rodrigo Sorogoyen",
       "moodTags": [
         "fantasy",
         "adventure"
       ],
-      "tmdbId": 338953,
+      "tmdbId": 848685,
       "moods": [
-        "gothic",
-        "strange"
+        "tense"
       ],
-      "keywords": [
-        "prison",
-        "witch",
-        "berlin, germany",
-        "magic",
-        "election campaign",
-        "affectation",
-        "sequel",
-        "curse",
-        "bhutan",
-        "lgbt",
-        "fantasy world",
-        "wizard",
-        "magical creature",
-        "1930s",
-        "based on young adult novel",
-        "good versus evil",
-        "amused",
-        "powerful"
-      ],
-      "voteCount": 5128,
-      "popularity": 10.5688,
+      "keywords": [],
+      "voteCount": 1026,
+      "popularity": 2.9496,
       "actors": [
-        "Eddie Redmayne",
-        "Jude Law",
-        "Mads Mikkelsen",
-        "Ezra Miller",
-        "Dan Fogler",
-        "Alison Sudol",
-        "Callum Turner",
-        "Jessica Williams",
-        "Katherine Waterston",
-        "Oliver Masucci"
+        "Marina Foïs",
+        "Denis Ménochet",
+        "Luis Zahera",
+        "Diego Anido",
+        "Marie Colomb",
+        "Machi Salgado",
+        "David Menéndez",
+        "Luisa Merelas",
+        "José Manuel Fernández y Blanco",
+        "Federico Pérez Rey"
       ],
-      "originalLanguage": "en",
+      "originalLanguage": "fr",
       "countries": [
-        "GB",
-        "US"
-      ]
-    },
-    {
-      "id": "1Tje",
-      "title": "The Best of Youth",
-      "year": 2003,
-      "rating": 4,
-      "watchedDate": "2026-04-09",
-      "letterboxdUri": "https://boxd.it/1Tje",
-      "genres": [
-        "Drama",
-        "History",
-        "Romance"
-      ],
-      "runtime": 367,
-      "synopsis": "After a fateful encounter in the summer of 1966, the lifepaths of two brothers from a middle-class Roman family diverge, intersecting with some of the most significant events of postwar Italian history in the following decades.",
-      "posterPath": "/ltmcFRvTeAgBgMLUGa15KzDSQqs.jpg",
-      "director": "Marco Tullio Giordana",
-      "moodTags": [
-        "drama",
-        "history",
-        "romance"
-      ],
-      "tmdbId": 11659,
-      "moods": [
-        "devastating",
-        "epic",
-        "warm"
-      ],
-      "keywords": [
-        "society",
-        "loss of loved one",
-        "sicily, italy",
-        "political activism",
-        "cultural revolution",
-        "florence, italy",
-        "turin",
-        "brother against brother",
-        "family reunion",
-        "family conflict",
-        "post world war ii",
-        "years of lead",
-        "family saga",
-        "lost youth",
-        "may 68",
-        "spanning generations",
-        "anti-mafia",
-        "tangentopoli"
-      ],
-      "voteCount": 608,
-      "popularity": 2.8219,
-      "actors": [
-        "Luigi Lo Cascio",
-        "Alessio Boni",
-        "Adriana Asti",
-        "Sonia Bergamasco",
-        "Fabrizio Gifuni",
-        "Maya Sansa",
-        "Valentina Carnelutti",
-        "Jasmine Trinca",
-        "Andrea Tidona",
-        "Lidia Vitale"
-      ],
-      "originalLanguage": "it",
-      "countries": [
-        "IT"
+        "FR",
+        "ES"
       ]
     },
     {
@@ -28332,51 +28213,6 @@
       "actors": [],
       "originalLanguage": null,
       "countries": []
-    },
-    {
-      "id": "UbvU",
-      "title": "The Last One for the Road",
-      "year": 2025,
-      "rating": 4,
-      "watchedDate": "2026-01-20",
-      "letterboxdUri": "https://boxd.it/UbvU",
-      "genres": [
-        "Comedy"
-      ],
-      "runtime": 98,
-      "synopsis": "A couple of jovial life-long drunkards run into a shy architecture undergrad, whose way of seeing things will be transformed as the trio wanders from pub to pub in search of a buried treasure.",
-      "posterPath": "/b0oS5FReEJ3rhGzGKY16Qz0Q7w1.jpg",
-      "director": "Francesco Sossai",
-      "moodTags": [
-        "comedy"
-      ],
-      "tmdbId": 1462322,
-      "moods": [
-        "late-night",
-        "breezy"
-      ],
-      "keywords": [
-        "road movie"
-      ],
-      "voteCount": 246,
-      "popularity": 1.0798,
-      "actors": [
-        "Filippo Scotti",
-        "Sergio Romano",
-        "Pierpaolo Capovilla",
-        "Roberto Citran",
-        "Andrea Pennacchi",
-        "Giuseppe Messina",
-        "Denis Fasolo",
-        "Tommaso Gianesini",
-        "Lorena De March",
-        "Gianni Da Re"
-      ],
-      "originalLanguage": "it",
-      "countries": [
-        "IT",
-        "DE"
-      ]
     },
     {
       "id": "4pDO",
@@ -33961,61 +33797,53 @@
       "watchedDate": "2020-01-10",
       "letterboxdUri": "https://boxd.it/aSNU",
       "genres": [
-        "Comedy",
-        "Romance"
+        "Documentary",
+        "Music"
       ],
-      "runtime": 125,
-      "synopsis": "Ever since her father drilled into her head that monogamy isn't realistic, magazine writer Amy has made promiscuity her credo. As much as she enjoys an uninhibited life free of commitment, Amy is really in a rut. While writing a profile about charming and successful sports doctor Aaron Conners, she finds herself actually falling in love for the first time -- and what's more, Aaron seems to really like her too. Amy starts to wonder if it's time to clean up her act and face her fears.",
-      "posterPath": "/wrY629UTCUAKLJ4CxQXz6DCE7pr.jpg",
-      "director": "Judd Apatow",
+      "runtime": 128,
+      "synopsis": "A documentary on the life of Amy Winehouse, the immensely talented yet doomed songstress. We see her from her teen years, where she already showed her singing abilities, to her finding success and then her downward spiral into alcoholism and drugs.",
+      "posterPath": "/qL0RepWSNUuZoeDXfyhqowVYhrn.jpg",
+      "director": "Asif Kapadia",
       "moodTags": [
         "comedy",
         "romance"
       ],
-      "tmdbId": 271718,
+      "tmdbId": 331781,
       "moods": [
-        "breezy",
-        "warm"
+        "late-night",
+        "languid"
       ],
       "keywords": [
-        "alcohol",
-        "surgeon",
-        "interview",
-        "romcom",
-        "one-night stand",
-        "fear of commitment",
-        "doctor",
-        "falling in love",
-        "drinking",
-        "nursing home",
-        "multiple sclerosis",
-        "serial dating",
-        "party girl",
-        "sleeping around",
-        "sick father",
-        "sister sister relationship",
-        "free spirited",
-        "pattern",
-        "magazine writer",
-        "amused"
+        "jazz",
+        "drug addiction",
+        "rehabilitation",
+        "overdose",
+        "jazz singer or musician",
+        "biography",
+        "addiction",
+        "drug rehabilitation",
+        "drug overdose",
+        "addict",
+        "eating disorder",
+        "downward spiral"
       ],
-      "voteCount": 2729,
-      "popularity": 4.2248,
+      "voteCount": 1362,
+      "popularity": 3.5598,
       "actors": [
-        "Amy Schumer",
-        "Bill Hader",
-        "Brie Larson",
-        "LeBron James",
-        "Colin Quinn",
-        "Mike Birbiglia",
-        "Evan Brinkman",
-        "John Cena",
-        "Tilda Swinton",
-        "Vanessa Bayer"
+        "Amy Winehouse",
+        "Mark Ronson",
+        "Tony Bennett",
+        "Pete Doherty",
+        "Juliette Ashby",
+        "Yasiin Bey",
+        "Mitch Winehouse",
+        "Tyler James",
+        "Nick Shymansky",
+        "Salaam Remi"
       ],
       "originalLanguage": "en",
       "countries": [
-        "US"
+        "GB"
       ]
     },
     {
@@ -46482,42 +46310,61 @@
       "watchedDate": "2024-08-27",
       "letterboxdUri": "https://boxd.it/1BT4",
       "genres": [
-        "Thriller"
+        "Drama",
+        "Comedy"
       ],
-      "runtime": 86,
-      "synopsis": "Mark, a hitman haunted by his past as a corrupt Miami cop and the death of his wife and son,  prepares for his next killing. Gradually he becomes fascinated by the beautiful prostitute who lives in the next apartment and they embark on a passionate affair. Their dreams of a life together are complicated by her pimp being a drugs baron; before they can escape he must die, but things are never that simple...",
-      "posterPath": "/5nXdKIlB0G2Nv19Tx5ZUZU2fixI.jpg",
-      "director": "Sergio Martino",
+      "runtime": 131,
+      "synopsis": "An unemployed Brit vents his rage on unsuspecting strangers as he embarks on a nocturnal London odyssey.",
+      "posterPath": "/xMYP4uaNeyPmX4FQ2xxWk2eIN6K.jpg",
+      "director": "Mike Leigh",
       "moodTags": [
         "thriller"
       ],
-      "tmdbId": 108450,
+      "tmdbId": 21450,
       "moods": [
-        "tense",
-        "sharp"
+        "late-night",
+        "devastating",
+        "cerebral"
       ],
       "keywords": [
-        "romance",
-        "argentina",
-        "erotic",
-        "thriller"
+        "london, england",
+        "rape",
+        "nihilism",
+        "sadism",
+        "narcissism",
+        "mental breakdown",
+        "alienation",
+        "sexual violence",
+        "loneliness",
+        "urban",
+        "drifter",
+        "cruelty",
+        "desolate",
+        "humiliation",
+        "stranger",
+        "character study",
+        "misogynist",
+        "voyeurism",
+        "existentialism",
+        "manchester"
       ],
-      "voteCount": 61,
-      "popularity": 5.2076,
+      "voteCount": 740,
+      "popularity": 4.0458,
       "actors": [
-        "Debora Caprioglio",
-        "Steve Bond",
-        "Sharon Marino",
-        "Leonardo Treviglio",
-        "Pedro Loeb",
-        "Raffaella Offidani",
-        "Raffaele Mottola",
-        "Martín Coria",
-        "Roberto Ricci"
+        "David Thewlis",
+        "Lesley Sharp",
+        "Katrin Cartlidge",
+        "Greg Cruttwell",
+        "Claire Skinner",
+        "Peter Wight",
+        "Ewen Bremner",
+        "Susan Vidler",
+        "Deborah Maclaren",
+        "Gina McKee"
       ],
-      "originalLanguage": "it",
+      "originalLanguage": "en",
       "countries": [
-        "IT"
+        "GB"
       ]
     },
     {
@@ -55719,27 +55566,47 @@
       "watchedDate": "2021-06-05",
       "letterboxdUri": "https://boxd.it/u9M8",
       "genres": [
-        "Documentary"
+        "Drama",
+        "Sci-Fi & Fantasy"
       ],
-      "runtime": 95,
-      "synopsis": "The Underground Railroad was not really a railroad, nor was it always underground. It was an informal network of people and hiding places that helped slaves escape the American South. It extended from the South into the northern states, Canada, the western frontier, and even Cuba and the Caribbean. This documentary remembers the people, white and black, famous and almost-forgotten, who risked their fortunes and even their lives to resist the unjust institution of slavery.",
-      "posterPath": "/tPeLVSR4f4lC1HextabJkbE0E4T.jpg",
-      "director": "Jeff Lengyel",
+      "runtime": null,
+      "synopsis": "Follow young Cora’s journey as she makes a desperate bid for freedom in the antebellum South. After escaping her Georgia plantation for the rumored Underground Railroad, Cora discovers no mere metaphor, but an actual railroad full of engineers and conductors, and a secret network of tracks and tunnels beneath the Southern soil.",
+      "posterPath": "/CrrTqw7LHafnbdH9UcK60aOZSm.jpg",
+      "director": "Barry Jenkins",
       "moodTags": [
         "documentary"
       ],
-      "tmdbId": 683559,
+      "tmdbId": 80039,
       "moods": [
-        "cerebral"
+        "devastating",
+        "epic"
       ],
-      "keywords": [],
-      "voteCount": 1,
-      "popularity": 0.3357,
+      "keywords": [
+        "slavery",
+        "historical",
+        "atmospheric",
+        "underground railroad",
+        "escape from slavery",
+        "historical revisionism"
+      ],
+      "voteCount": 155,
+      "popularity": 5.3727,
       "actors": [
-        "Alfre Woodard"
+        "Thuso Mbedu",
+        "Chase W. Dillon",
+        "Joel Edgerton",
+        "Sheila Atim",
+        "Kylee D. Allen",
+        "Aaron Pierre",
+        "Ryan James",
+        "Lucius Baston",
+        "Jeff Pope",
+        "William Jackson Harper"
       ],
       "originalLanguage": "en",
-      "countries": []
+      "countries": [
+        "US"
+      ]
     },
     {
       "id": "kJyc",
@@ -56108,61 +55975,52 @@
       "watchedDate": "2020-01-14",
       "letterboxdUri": "https://boxd.it/3EiO",
       "genres": [
+        "Comedy",
         "Action",
-        "Comedy"
+        "Science Fiction"
       ],
-      "runtime": 106,
-      "synopsis": "While attending a party at James Franco's house, Seth Rogen, Jay Baruchel and many other celebrities are faced with the apocalypse.",
-      "posterPath": "/tNIW0NhX1hKvUsy6PQ80DOKUhkD.jpg",
-      "director": "Seth Rogen",
+      "runtime": 109,
+      "synopsis": "Five friends who reunite in an attempt to top their epic pub crawl from 20 years earlier unwittingly become humankind's only hope for survival.",
+      "posterPath": "/kpglnOBYmKn0AkkWDzGxzKHDbds.jpg",
+      "director": "Edgar Wright",
       "moodTags": [
         "action",
         "comedy"
       ],
-      "tmdbId": 109414,
+      "tmdbId": 107985,
       "moods": [
-        "warm",
-        "funny-dark",
+        "breezy",
+        "electric",
         "cerebral"
       ],
       "keywords": [
-        "friendship",
-        "monster",
-        "panic",
-        "painting",
-        "exorcism",
-        "dark comedy",
-        "possession",
-        "satire",
-        "celebrity",
-        "friends",
+        "addiction",
+        "alcoholism",
         "end of the world",
-        "house party",
         "apocalypse",
-        "hollywood",
-        "creature",
-        "drugs",
-        "demon",
-        "self-referential",
-        "macabre",
-        "end"
+        "homage",
+        "pub",
+        "hilarious",
+        "pub crawl",
+        "cornetto trilogy"
       ],
-      "voteCount": 6876,
-      "popularity": 5.4298,
+      "voteCount": 6252,
+      "popularity": 7.3041,
       "actors": [
-        "James Franco",
-        "Jonah Hill",
-        "Seth Rogen",
-        "Jay Baruchel",
-        "Danny McBride",
-        "Craig Robinson",
-        "Michael Cera",
-        "Emma Watson",
-        "Mindy Kaling",
-        "David Krumholtz"
+        "Simon Pegg",
+        "Nick Frost",
+        "Paddy Considine",
+        "Martin Freeman",
+        "Eddie Marsan",
+        "Rosamund Pike",
+        "David Bradley",
+        "Pierce Brosnan",
+        "Michael Smiley",
+        "Darren Boyd"
       ],
       "originalLanguage": "en",
       "countries": [
+        "GB",
         "US"
       ]
     },
@@ -57713,50 +57571,65 @@
       "watchedDate": "2020-04-30",
       "letterboxdUri": "https://boxd.it/2aQO",
       "genres": [
-        "Family",
-        "Adventure",
         "Comedy",
+        "Drama",
         "Romance"
       ],
-      "runtime": 95,
-      "synopsis": "The fledgling romance between Nick, a playboy bachelor, and Suzanne, a divorced mother of two, is threatened by a particularly harrowing New Years Eve. When Suzanne's work keeps her in Vancouver for the holiday, Nick offers to bring her kids to the city from Portland, Oregon. The kids, who have never liked any of the men their mom dates, are determined to turn the trip into a nightmare for Nick.",
-      "posterPath": "/guDkMD4wrZ1BGUO7DFFBVzaiGij.jpg",
-      "director": "Brian Levant",
+      "runtime": 121,
+      "synopsis": "Three generations of women deal with family secrets while surviving the east wind, fire, insanity, superstition, lies and even death.",
+      "posterPath": "/ljRPzuI1xybiFUGU1uCRdx68h0K.jpg",
+      "director": "Pedro Almodóvar",
       "moodTags": [
         "family",
         "adventure",
         "comedy",
         "romance"
       ],
-      "tmdbId": 11637,
+      "tmdbId": 219,
       "moods": [
+        "devastating",
         "breezy",
-        "warm",
-        "electric"
+        "warm"
       ],
       "keywords": [
-        "car journey",
-        "road trip",
-        "pretty woman",
-        "trouble"
+        "child abuse",
+        "fire",
+        "rape",
+        "sexual abuse",
+        "madrid, spain",
+        "staged death",
+        "superstition",
+        "return",
+        "solidarity",
+        "village",
+        "abusive father",
+        "death",
+        "ghost",
+        "return from dead",
+        "disposing of a dead body",
+        "eccentric woman",
+        "mother daughter relationship",
+        "sister sister relationship",
+        "la mancha, spain",
+        "three generations"
       ],
-      "voteCount": 1065,
-      "popularity": 3.718,
+      "voteCount": 2029,
+      "popularity": 4.3524,
       "actors": [
-        "Ice Cube",
-        "Nia Long",
-        "Aleisha Allen",
-        "Philip Bolden",
-        "Jay Mohr",
-        "M.C. Gainey",
-        "Henry Simmons",
-        "Ray Galletti",
-        "Viv Leacock",
-        "Sean Millington"
+        "Penélope Cruz",
+        "Carmen Maura",
+        "Lola Dueñas",
+        "Blanca Portillo",
+        "Yohana Cobo",
+        "Chus Lampreave",
+        "Antonio de la Torre",
+        "Carlos Blanco",
+        "María Isabel Díaz Lago",
+        "Neus Sanz"
       ],
-      "originalLanguage": "en",
+      "originalLanguage": "es",
       "countries": [
-        "US"
+        "ES"
       ]
     },
     {
@@ -58766,37 +58639,46 @@
       "watchedDate": "2025-01-29",
       "letterboxdUri": "https://boxd.it/MDaa",
       "genres": [
-        "Horror"
+        "Documentary"
       ],
-      "runtime": 95,
-      "synopsis": "A matriarchal witch passes on her sinister inheritance to her grand-daughter, triggering the most horrific curses.",
-      "posterPath": "/a6JHz23BOfbzWxL5JsrBWQHqMuh.jpg",
-      "director": "Pierre Tsigaridis",
+      "runtime": 90,
+      "synopsis": "A deeply personal documentary that examines the relationship between cinematic portrayals of witches and the all-too-real experiences of postpartum depression by utilising footage that spans the entirety of film history alongside heartrending personal testimony.",
+      "posterPath": "/zdQLz6TmexpUBVKY1cLdf9EZTYB.jpg",
+      "director": "Elizabeth Sankey",
       "moodTags": [
         "horror"
       ],
-      "tmdbId": 785759,
+      "tmdbId": 1276031,
       "moods": [
-        "gothic"
+        "gothic",
+        "strange"
       ],
-      "keywords": [],
-      "voteCount": 106,
-      "popularity": 0.8292,
+      "keywords": [
+        "witch",
+        "archive footage",
+        "mental health",
+        "woman director",
+        "post-partum psychosis",
+        "medical gaslighting",
+        "parallel narrative"
+      ],
+      "voteCount": 39,
+      "popularity": 1.307,
       "actors": [
-        "Rebekah Kennedy",
-        "Belle Adams",
-        "Jacob DeMonte-Finn",
-        "Tim Fox",
-        "Clint Glenn Hummel",
-        "Danielle Kennedy",
-        "Kristina Klebe",
-        "Ian Michaels",
-        "Lindsey Rose Naves",
-        "Julien Marlon Samani"
+        "Elizabeth Sankey",
+        "Sophia Di Martino",
+        "Catherine Cho",
+        "David Emson",
+        "Shema Tariq",
+        "Milli Richards",
+        "Lucy Warwick-Guasp",
+        "Krystal Wilkinson",
+        "Chrissy Jayarajah",
+        "Jude Barrington-Smuts"
       ],
       "originalLanguage": "en",
       "countries": [
-        "US"
+        "GB"
       ]
     },
     {
@@ -59142,47 +59024,48 @@
       "watchedDate": "2020-01-11",
       "letterboxdUri": "https://boxd.it/1a7i",
       "genres": [
+        "Adventure",
         "Action",
-        "Crime",
-        "Drama"
+        "Science Fiction"
       ],
-      "runtime": 101,
-      "synopsis": "Gang leader Tony pulls off a major diamond heist with his crew, but cop-turned-criminal Ling knows who has the loot and responds by kidnapping Tony's daughter and holding her for ransom. Unfortunately, Tony's lost the diamonds as well. As he frantically searches for his daughter and the jewels, Tony pairs with a high-kicking government agent who once worked with Ling and seeks revenge on him.",
-      "posterPath": "/8iXpVITXenqPG8gQ0lCFpUMtZIx.jpg",
-      "director": "Andrzej Bartkowiak",
+      "runtime": 133,
+      "synopsis": "Professor Charles Xavier and his team of genetically gifted superheroes face a rising tide of anti-mutant sentiment led by Col. William Stryker. Storm, Wolverine and Jean Grey must join Magneto and Mystique to unhinge Stryker's scheme to exterminate all mutants.",
+      "posterPath": "/bst4alFUXCxISwdRUKSMhhkrX1M.jpg",
+      "director": "Bryan Singer",
       "moodTags": [
         "action",
         "crime",
         "drama"
       ],
-      "tmdbId": 10623,
+      "tmdbId": 36658,
       "moods": [
         "electric",
-        "tense"
+        "breezy",
+        "cerebral"
       ],
       "keywords": [
-        "robbery",
-        "diamond",
-        "intelligence",
-        "bank robber",
-        "thief",
-        "bank robbery",
-        "financial transactions",
-        "hoodlum"
+        "superhero",
+        "mutant",
+        "based on comic",
+        "sequel",
+        "superhuman",
+        "super power",
+        "discrimination",
+        "excited"
       ],
-      "voteCount": 1039,
-      "popularity": 3.7089,
+      "voteCount": 11526,
+      "popularity": 1.0697,
       "actors": [
-        "Jet Li",
-        "DMX",
-        "Gabrielle Union",
-        "Anthony Anderson",
-        "Tom Arnold",
-        "Paige Hurd",
-        "Mark Dacascos",
-        "Kelly Hu",
-        "Sean Cory",
-        "Michael Jace"
+        "Patrick Stewart",
+        "Hugh Jackman",
+        "Ian McKellen",
+        "Halle Berry",
+        "Famke Janssen",
+        "James Marsden",
+        "Rebecca Romijn",
+        "Brian Cox",
+        "Alan Cumming",
+        "Bruce Davison"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -63407,60 +63290,57 @@
       "watchedDate": "2020-01-10",
       "letterboxdUri": "https://boxd.it/22IC",
       "genres": [
-        "Comedy",
         "Drama",
-        "Fantasy"
+        "Music"
       ],
-      "runtime": 107,
-      "synopsis": "A married workaholic, Michael Newman doesn't have time for his wife and children, not if he's to impress his ungrateful boss and earn a well-deserved promotion. So when he meets Morty, a loopy sales clerk, he gets the answer to his prayers: a magical remote that allows him to bypass life's little distractions with increasingly hysterical results.",
-      "posterPath": "/oL0k5JA53PyoHSZqKb3cNkhwBCE.jpg",
-      "director": "Frank Coraci",
+      "runtime": 122,
+      "synopsis": "The story of Joy Division’s lead singer Ian Curtis, from his schoolboy days in 1973 to his suicide on the eve of the band's first American tour in 1980.",
+      "posterPath": "/jOJiaOhwrDdwqTRZvZOhbndqHGp.jpg",
+      "director": "Anton Corbijn",
       "moodTags": [
         "comedy",
         "drama",
         "fantasy"
       ],
-      "tmdbId": 9339,
+      "tmdbId": 5708,
       "moods": [
-        "cerebral",
-        "breezy",
-        "strange"
+        "devastating",
+        "electric"
       ],
       "keywords": [
-        "dying and death",
-        "regret",
-        "workaholic",
-        "heart attack",
-        "architect",
-        "liposuction",
-        "time travel",
-        "remote control",
-        "obesity",
-        "hospital",
-        "wedding",
-        "dog",
-        "second chance",
-        "fatherhood",
-        "alternative reality",
-        "time jump"
+        "suicide",
+        "new love",
+        "rock 'n' roll",
+        "wife",
+        "epilepsy",
+        "medicine",
+        "punk rock",
+        "recording contract",
+        "record producer",
+        "record label",
+        "black and white",
+        "extramarital affair",
+        "joy division",
+        "tragic"
       ],
-      "voteCount": 7604,
-      "popularity": 7.375,
+      "voteCount": 1005,
+      "popularity": 2.3738,
       "actors": [
-        "Adam Sandler",
-        "Kate Beckinsale",
-        "Christopher Walken",
-        "David Hasselhoff",
-        "Henry Winkler",
-        "Julie Kavner",
-        "Sean Astin",
-        "Joseph Castanon",
-        "Jonah Hill",
-        "Jake Hoffman"
+        "Sam Riley",
+        "Samantha Morton",
+        "Alexandra Maria Lara",
+        "Joe Anderson",
+        "Toby Kebbell",
+        "Craig Parkinson",
+        "James Anthony Pearson",
+        "Harry Treadaway",
+        "Robert Shelly",
+        "Andrew Sheridan"
       ],
       "originalLanguage": "en",
       "countries": [
-        "US"
+        "GB",
+        "JP"
       ]
     },
     {
@@ -67692,60 +67572,47 @@
       "watchedDate": "2020-01-11",
       "letterboxdUri": "https://boxd.it/1VlG",
       "genres": [
-        "Action",
-        "Crime",
-        "Science Fiction"
+        "Comedy"
       ],
-      "runtime": 139,
-      "synopsis": "In order to foil a terrorist plot, an FBI agent undergoes facial transplant surgery and assumes the identity of a criminal mastermind. The plan turns sour when the criminal wakes up prematurely and seeks revenge.",
-      "posterPath": "/69Xzn8UdPbVnmqSChKz2RTpoNfB.jpg",
-      "director": "John Woo",
+      "runtime": 90,
+      "synopsis": "A midwestern teacher questions his sexuality after a former student makes a comment about him at the Academy Awards.",
+      "posterPath": "/jUTQp6cPgfOX4St2WfaeUvxZCts.jpg",
+      "director": "Frank Oz",
       "moodTags": [
         "action",
         "crime",
         "science fiction"
       ],
-      "tmdbId": 754,
+      "tmdbId": 10806,
       "moods": [
-        "electric",
-        "tense",
-        "devastating"
+        "warm",
+        "breezy"
       ],
       "keywords": [
-        "prison",
-        "biological weapon",
-        "prisoner",
-        "bomb",
-        "undercover",
-        "psychopath",
-        "fbi",
-        "mexican standoff",
-        "face transplant",
-        "prison escape",
-        "flashback",
-        "revenge",
-        "tragedy",
-        "organized crime",
-        "shootout",
-        "boat chase",
-        "los angeles, california",
-        "doctor",
-        "sibling",
-        "disguise"
+        "coming out",
+        "small town",
+        "indiana, usa",
+        "homophobia",
+        "teacher",
+        "wedding",
+        "high school teacher",
+        "lgbt",
+        "jilted woman",
+        "gay theme"
       ],
-      "voteCount": 5938,
-      "popularity": 9.2558,
+      "voteCount": 800,
+      "popularity": 3.0132,
       "actors": [
-        "John Travolta",
-        "Nicolas Cage",
-        "Joan Allen",
-        "Alessandro Nivola",
-        "Gina Gershon",
-        "Dominique Swain",
-        "Nick Cassavetes",
-        "Harve Presnell",
-        "Colm Feore",
-        "John Carroll Lynch"
+        "Kevin Kline",
+        "Joan Cusack",
+        "Tom Selleck",
+        "Matt Dillon",
+        "Debbie Reynolds",
+        "Wilford Brimley",
+        "Bob Newhart",
+        "Gregory Jbara",
+        "Shalom Harlow",
+        "Shawn Hatosy"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -68314,54 +68181,58 @@
       "watchedDate": "2020-08-29",
       "letterboxdUri": "https://boxd.it/d6bu",
       "genres": [
-        "Action",
-        "Adventure",
-        "Crime",
-        "Comedy"
+        "Drama"
       ],
-      "runtime": 107,
-      "synopsis": "A detective from Hong Kong teams up with an American gambler to battle against a notorious Chinese criminal.",
-      "posterPath": "/jki396PIIGja0NoFjUq1AdBbMGc.jpg",
-      "director": "Renny Harlin",
+      "runtime": 100,
+      "synopsis": "An account of the days of First Lady, Jacqueline Kennedy, in the immediate aftermath of John F. Kennedy's assassination in 1963.",
+      "posterPath": "/nF9N33PfhizMEzbfxHoxXBo2vx9.jpg",
+      "director": "Pablo Larraín",
       "moodTags": [
         "action",
         "adventure",
         "crime",
         "comedy"
       ],
-      "tmdbId": 270774,
+      "tmdbId": 376866,
       "moods": [
-        "tense",
-        "electric",
-        "breezy"
+        "devastating"
       ],
       "keywords": [
-        "detective",
-        "hong kong",
-        "chinese",
-        "american",
-        "criminal",
-        "gambler"
+        "assassination",
+        "usa president",
+        "widow",
+        "john f. kennedy",
+        "biography",
+        "dallas, texas",
+        "president",
+        "grief",
+        "first lady",
+        "kennedy family",
+        "john f. kennedy assassination",
+        "death of husband",
+        "usa history",
+        "1960s"
       ],
-      "voteCount": 770,
-      "popularity": 3.287,
+      "voteCount": 2506,
+      "popularity": 3.1877,
       "actors": [
-        "Jackie Chan",
-        "Johnny Knoxville",
-        "Fan Bingbing",
-        "Eric Tsang Chi-Wai",
-        "Eve Torres",
-        "Winston Chao",
-        "Yeon Jeong-hun",
-        "Shi Shi",
-        "Michael Wong",
-        "Dylan Kuo"
+        "Natalie Portman",
+        "Peter Sarsgaard",
+        "Greta Gerwig",
+        "Billy Crudup",
+        "John Hurt",
+        "Richard E. Grant",
+        "Caspar Phillipson",
+        "Beth Grant",
+        "John Carroll Lynch",
+        "Max Casella"
       ],
       "originalLanguage": "en",
       "countries": [
-        "CN",
-        "HK",
-        "US"
+        "US",
+        "FR",
+        "CL",
+        "CN"
       ]
     },
     {
@@ -71004,65 +70875,57 @@
       "watchedDate": "2020-01-15",
       "letterboxdUri": "https://boxd.it/7DiG",
       "genres": [
-        "Drama",
-        "Mystery"
+        "Drama"
       ],
-      "runtime": 124,
-      "synopsis": "The continuation of Joe's sexually dictated life delves into the darker aspects of her adult life and what led to her being in Seligman's care.",
-      "posterPath": "/iLUNqgNKuWn667kXCKztSxYbT3k.jpg",
+      "runtime": 118,
+      "synopsis": "A man named Seligman finds a fainted wounded woman in an alley and he brings her home. She tells him that her name is Joe and that she is nymphomaniac. Joe tells her life and sexual experiences with hundreds of men since she was a young teenager while Seligman tells about his hobbies, such as fly fishing, reading about Fibonacci numbers or listening to organ music.",
+      "posterPath": "/piikL8vRh3s1ysHGTIqaZpdjfNU.jpg",
       "director": "Lars von Trier",
       "moodTags": [
         "drama",
         "mystery"
       ],
-      "tmdbId": 249397,
+      "tmdbId": 258216,
       "moods": [
-        "devastating",
-        "late-night",
-        "cerebral",
-        "tense"
+        "devastating"
       ],
       "keywords": [
-        "bondage",
-        "whip",
-        "sexuality",
-        "masochism",
-        "sex therapy",
-        "chapter",
-        "sadomasochism",
-        "sequel",
-        "sexual violence",
-        "love",
-        "nymphomaniac",
-        "tragedy",
-        "loneliness",
-        "masturbation",
-        "therapy",
+        "uniform",
+        "virgin",
+        "sexual obsession",
+        "fly fishing",
+        "sex addiction",
+        "sin",
+        "beating",
+        "sexual promiscuity",
+        "promiscuity",
         "softcore",
-        "bdsm",
+        "promiscuous woman",
         "addict",
-        "sexual pleasure",
-        "sexually aggressive woman"
+        "experience",
+        "abuse",
+        "sex",
+        "unsimulated sex"
       ],
-      "voteCount": 3204,
-      "popularity": 22.2592,
+      "voteCount": 3844,
+      "popularity": 0.9036,
       "actors": [
         "Charlotte Gainsbourg",
         "Stellan Skarsgård",
         "Stacy Martin",
         "Shia LaBeouf",
-        "Willem Dafoe",
-        "Udo Kier",
-        "Jean-Marc Barr",
-        "Jamie Bell",
-        "Mia Goth",
-        "Michaël Pas"
+        "Christian Slater",
+        "Uma Thurman",
+        "Sophie Kennedy Clark",
+        "Connie Nielsen",
+        "Ananya Berg",
+        "Jens Albinus"
       ],
       "originalLanguage": "en",
       "countries": [
-        "DK",
         "DE",
         "BE",
+        "DK",
         "FR",
         "SE"
       ]
@@ -71309,52 +71172,52 @@
       "letterboxdUri": "https://boxd.it/cSTi",
       "genres": [
         "Comedy",
-        "Romance"
+        "Drama"
       ],
-      "runtime": 100,
-      "synopsis": "Can two serial cheaters get a second chance at love? After a one-night stand in college, New Yorkers Lainey and Jake meet by chance twelve years later and discover they each have the same problem: because of their monogamy-challenged ways, neither can maintain a relationship. Determined to stay friends despite their mutual attraction, they make a pact to keep it platonic, a deal that proves easier said than done.",
-      "posterPath": "/thYomS3wTYDTRZaM98ADMfBiDxm.jpg",
-      "director": "Leslye Headland",
+      "runtime": 97,
+      "synopsis": "David, a struggling comedy writer fresh off from breaking up with his boyfriend, moves from New York City to Sacramento to help his sick mother. Living with his conservative father and much-younger sisters for the first time in ten years, he feels like a stranger in his childhood home. As his mother’s health declines, David frantically tries to extract meaning from this horrible experience and convince everyone (including himself) that he's \"doing okay.”",
+      "posterPath": "/3JgG3p4FY0fNSgJneNWnVno7X9j.jpg",
+      "director": "Chris Kelly",
       "moodTags": [
         "comedy",
         "romance"
       ],
-      "tmdbId": 288036,
+      "tmdbId": 371449,
       "moods": [
-        "mumblecore",
-        "languid"
+        "late-night",
+        "devastating"
       ],
       "keywords": [
-        "new york city",
-        "cheating",
-        "loss of virginity",
-        "womanizer",
-        "love",
-        "relationship",
-        "gynecologist",
-        "entrepreneur",
-        "woman director",
-        "medical school",
-        "columbia university",
-        "college friends",
-        "commitment issues",
-        "elementary school teacher",
-        "friends to lovers",
-        "best friends"
+        "california",
+        "alienation",
+        "terminal illness",
+        "dysfunctional family",
+        "family relationships",
+        "misfit",
+        "cancer",
+        "death",
+        "dying",
+        "dying mother",
+        "lgbt",
+        "semi autobiographical",
+        "sacramento",
+        "return home",
+        "cancer treatment",
+        "gay theme"
       ],
-      "voteCount": 985,
-      "popularity": 2.415,
+      "voteCount": 231,
+      "popularity": 1.7941,
       "actors": [
-        "Jason Sudeikis",
-        "Alison Brie",
-        "Adam Scott",
-        "Jason Mantzoukas",
-        "Natasha Lyonne",
-        "Adam Brody",
-        "Amanda Peet",
-        "Katherine Waterston",
-        "Marc Blucas",
-        "Margarita Levieva"
+        "Jesse Plemons",
+        "Molly Shannon",
+        "Bradley Whitford",
+        "Maude Apatow",
+        "Madisen Beaty",
+        "John Early",
+        "Zach Woods",
+        "Josie Totah",
+        "June Squibb",
+        "Paul Dooley"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -77598,60 +77461,37 @@
       "watchedDate": "2022-05-19",
       "letterboxdUri": "https://boxd.it/jTqq",
       "genres": [
-        "Thriller",
-        "Mystery"
+        "Drama"
       ],
-      "runtime": 108,
-      "synopsis": "Three lighthouse keepers on an uninhabited island off the coast of Scotland discover something that isn't theirs to keep.",
-      "posterPath": "/owYLROHpJWbYWEHjaEvDsnoz4Ux.jpg",
-      "director": "Kristoffer Nyholm",
+      "runtime": 107,
+      "synopsis": "Rory is an ambitious entrepreneur who brings his American wife and kids to his native country, England, to explore new business opportunities. After abandoning the sanctuary of their safe American suburban surroundings, the family is plunged into the despair of an archaic '80s Britain and their unaffordable new life in an English manor house threatens to destroy the family.",
+      "posterPath": "/mSTrRgXGzu2t1jVhTexIqwSHlk7.jpg",
+      "director": "Sean Durkin",
       "moodTags": [
         "thriller",
         "mystery"
       ],
-      "tmdbId": 449459,
-      "moods": [
-        "tense",
-        "twisted"
-      ],
-      "keywords": [
-        "scotland",
-        "shipwreck",
-        "affectation",
-        "lighthouse",
-        "based on true story",
-        "lighthouse keeper   ",
-        "remote island",
-        "curious",
-        "vanished",
-        "1900s",
-        "complex",
-        "anxious",
-        "furious",
-        "adoring",
-        "ambiguous",
-        "antagonistic",
-        "audacious",
-        "complicated",
-        "dubious",
-        "euphoric"
-      ],
-      "voteCount": 790,
-      "popularity": 2.9043,
+      "tmdbId": 545237,
+      "moods": [],
+      "keywords": [],
+      "voteCount": 406,
+      "popularity": 2.5394,
       "actors": [
-        "Gerard Butler",
-        "Peter Mullan",
-        "Connor Swindells",
-        "Søren Malling",
-        "Ólafur Darri Ólafsson",
-        "Gary Lewis",
-        "Emma King",
-        "Ken Drury",
-        "Gary Kane",
-        "Roderick Gilkison"
+        "Jude Law",
+        "Carrie Coon",
+        "Charlie Shotwell",
+        "Oona Roche",
+        "Adeel Akhtar",
+        "Wendy Crewson",
+        "Anne Reid",
+        "Michael Culkin",
+        "Tanya Allen",
+        "Tattiawna Jones"
       ],
       "originalLanguage": "en",
       "countries": [
+        "CA",
+        "IE",
         "GB",
         "US"
       ]
@@ -82834,46 +82674,53 @@
       "watchedDate": "2025-07-24",
       "letterboxdUri": "https://boxd.it/RSFM",
       "genres": [
-        "Horror",
-        "Thriller",
-        "Drama"
+        "Documentary"
       ],
-      "runtime": 102,
-      "synopsis": "A woman’s search for a missing cryptzoologist leads to her own riveting cosmic quest for identity.",
-      "posterPath": "/tO4PLOx2Ey9PZunmwEAsGhc4Ah0.jpg",
-      "director": "Kourtney Roy",
+      "runtime": 94,
+      "synopsis": "Two legends contested their identities as women in the court of public opinion: April Ashley, who was immortalized as a trailblazer by embracing her transgender history; and Amanda Lear, who has consciously denied and obfuscated her history for decades. Their divergent paths reveal disparate but intertwined legacies.",
+      "posterPath": "/e8Bx05ElCUIrWcMrJ7wYgjEkFpg.jpg",
+      "director": "Zackary Drucker",
       "moodTags": [
         "horror",
         "thriller",
         "drama"
       ],
-      "tmdbId": 1229910,
+      "tmdbId": 1400768,
       "moods": [
-        "gothic",
-        "tense"
+        "cerebral"
       ],
       "keywords": [
-        "folk horror",
-        "embarrassed"
+        "celebrity interview",
+        "gender identification",
+        "life and career",
+        "transgender",
+        "testimony",
+        "trans women",
+        "gender documentary",
+        "documentary portrait",
+        "biographical documentary",
+        "gender expression",
+        "gender exploration",
+        "trans lifeline"
       ],
-      "voteCount": 28,
-      "popularity": 2.7649,
+      "voteCount": 15,
+      "popularity": 1.5639,
       "actors": [
-        "Chloe Pirrie",
-        "Jeff Gladstone",
-        "Jason Deline",
-        "Ali Rusu-Tahir",
-        "Kamantha Naidoo",
-        "Jenna Hill",
-        "Pam Kearns",
-        "Jane Stanton",
-        "Sara Southey",
-        "Jennifer Copping"
+        "April Ashley",
+        "Amanda Lear",
+        "Marie-Pierre Pruvot",
+        "Allanah Starr",
+        "Morgan M. Page",
+        "Dolly Van Doll",
+        "Rebecca Root",
+        "Salvador Dalí",
+        "David Bowie",
+        "Tina Turner"
       ],
       "originalLanguage": "en",
       "countries": [
-        "CA",
-        "GB"
+        "US",
+        "CH"
       ]
     },
     {
@@ -83211,41 +83058,64 @@
       "letterboxdUri": "https://boxd.it/2aLE",
       "genres": [
         "Fantasy",
-        "Drama",
-        "Horror"
+        "Romance",
+        "Thriller"
       ],
-      "runtime": 88,
-      "synopsis": "After one thousand years, three vixens transform into humans. They seduce a poor young scholar who soon finds himself in a horrifying situation.",
-      "posterPath": "/fTUCwsxVoLFuodAtlL6aITP1B45.jpg",
-      "director": "Lam Nai-Choi",
+      "runtime": 127,
+      "synopsis": "After a young man is murdered, his spirit stays behind to warn his lover of impending danger, with the help of a reluctant psychic.",
+      "posterPath": "/w9RaPHov8oM5cnzeE27isnFMsvS.jpg",
+      "director": "Jerry Zucker",
       "moodTags": [
         "fantasy",
         "drama",
         "horror"
       ],
-      "tmdbId": 60898,
+      "tmdbId": 251,
       "moods": [
+        "funny-dark",
         "strange",
-        "gothic",
-        "sharp"
+        "warm",
+        "tense"
       ],
-      "keywords": [],
-      "voteCount": 95,
-      "popularity": 13.4759,
+      "keywords": [
+        "fortune teller",
+        "corruption",
+        "soulmates",
+        "afterlife",
+        "money transfer",
+        "money laundering",
+        "pottery",
+        "hell",
+        "dark comedy",
+        "heaven",
+        "love",
+        "murder",
+        "death",
+        "ghost",
+        "burlesque",
+        "power of love",
+        "spiritism",
+        "dignified",
+        "joyful",
+        "everlasting love"
+      ],
+      "voteCount": 6386,
+      "popularity": 11.2569,
       "actors": [
-        "Amy Yip Chi-Mei",
-        "Man Siu",
-        "Hitomi Kudô",
-        "Pal Sinn Lap-Man",
-        "Susan Ha Chi-Chun",
-        "贝塚里美",
-        "Manfred Wong Man-Chun",
-        "Lam Chung",
-        "Sai Gwa-Pau"
+        "Patrick Swayze",
+        "Demi Moore",
+        "Whoopi Goldberg",
+        "Tony Goldwyn",
+        "Vincent Schiavelli",
+        "Rick Aviles",
+        "Martina Deignan",
+        "Rick Kleber",
+        "Phil Leeds",
+        "Armelia McQueen"
       ],
-      "originalLanguage": "cn",
+      "originalLanguage": "en",
       "countries": [
-        "HK"
+        "US"
       ]
     },
     {
@@ -83818,64 +83688,45 @@
       "watchedDate": "2025-04-16",
       "letterboxdUri": "https://boxd.it/zscS",
       "genres": [
-        "Drama",
-        "History"
+        "Drama"
       ],
-      "runtime": 138,
-      "synopsis": "A woman married to a former politician during the 1971 military dictatorship in Brazil is forced to reinvent herself and chart a new course for her family after a violent and arbitrary act.",
-      "posterPath": "/gZnsMbhCvhzAQlKaVpeFRHYjGyb.jpg",
-      "director": "Walter Salles",
+      "runtime": 104,
+      "synopsis": "An odyssey through time and memory, centered on a place in New Jersey where—from wilderness, and then, later, from a home—love, loss, struggle, hope and legacy play out between couples and families over generations.",
+      "posterPath": "/79euHUJJtfgeGU63ef38KtNjXEn.jpg",
+      "director": "Robert Zemeckis",
       "moodTags": [
         "drama",
         "history"
       ],
-      "tmdbId": 1000837,
+      "tmdbId": 940139,
       "moods": [
-        "devastating",
-        "tense",
-        "epic",
-        "y2k"
+        "cerebral",
+        "tense"
       ],
       "keywords": [
-        "mother",
-        "beach",
-        "husband wife relationship",
-        "based on novel or book",
-        "1970s",
-        "rio de janeiro",
-        "based on true story",
-        "anti-communism",
-        "sao paulo, brazil",
-        "grief",
-        "female protagonist",
-        "interrogation",
-        "seaside",
-        "missing person",
-        "military dictatorship",
-        "family photo",
-        "injustice",
-        "nostalgic",
-        "historical drama",
-        "humanity"
+        "based on graphic novel",
+        "thoughtful",
+        "introspective",
+        "psychological drama",
+        "dramatic"
       ],
-      "voteCount": 1077,
-      "popularity": 4.2901,
+      "voteCount": 766,
+      "popularity": 5.3494,
       "actors": [
-        "Fernanda Torres",
-        "Fernanda Montenegro",
-        "Selton Mello",
-        "Valentina Herszage",
-        "Maria Manoella",
-        "Bárbara Luz",
-        "Gabriela Carneiro da Cunha",
-        "Luiza Kosovski",
-        "Marjorie Estiano",
-        "Pri Helena"
+        "Tom Hanks",
+        "Robin Wright",
+        "Paul Bettany",
+        "Kelly Reilly",
+        "Finn Guegan",
+        "Callum Macreadie",
+        "Ellis Grunsell",
+        "Teddy Russell",
+        "Lauren McQueen",
+        "Billie Gadsdon"
       ],
-      "originalLanguage": "pt",
+      "originalLanguage": "en",
       "countries": [
-        "BR",
-        "FR"
+        "US"
       ]
     },
     {
@@ -84593,49 +84444,47 @@
       "watchedDate": "2020-01-10",
       "letterboxdUri": "https://boxd.it/8qZY",
       "genres": [
-        "Adventure",
-        "Animation",
-        "Family"
+        "Crime",
+        "Thriller"
       ],
-      "runtime": 77,
-      "synopsis": "An ancient myth of a massive creature sparks the curiosity of Tinker Bell and her good friend Fawn, an animal fairy who’s not afraid to break the rules to help an animal in need. But this creature is not welcome in Pixie Hollow — and the scout fairies are determined to capture the mysterious beast, who they fear will destroy their home. Fawn must convince her fairy friends to risk everything to rescue the NeverBeast.",
-      "posterPath": "/3S0mmmpYStB3GqodRghcfOt81wQ.jpg",
-      "director": "Steve Loter",
+      "runtime": 132,
+      "synopsis": "Suave, charming and volatile, Reggie Kray and his unstable twin brother Ronnie start to leave their mark on the London underworld in the 1960s. Using violence to get what they want, the siblings orchestrate robberies and murders while running nightclubs and protection rackets. With police Detective Leonard \"Nipper\" Read hot on their heels, the brothers continue their rapid rise to power and achieve tabloid notoriety.",
+      "posterPath": "/4shf5Alq4KWCKqrAAQe0JGJHYp5.jpg",
+      "director": "Brian Helgeland",
       "moodTags": [
         "adventure",
         "animation",
         "family"
       ],
-      "tmdbId": 297270,
+      "tmdbId": 276907,
       "moods": [
         "electric",
-        "breezy",
-        "warm",
-        "sharp"
+        "tense"
       ],
       "keywords": [
-        "fairy tale",
-        "fairy",
-        "sequel",
-        "tinkerbell",
-        "3d animation"
+        "gangster",
+        "biography",
+        "based on true story",
+        "twins"
       ],
-      "voteCount": 1196,
-      "popularity": 7.382,
+      "voteCount": 4526,
+      "popularity": 7.6343,
       "actors": [
-        "Ginnifer Goodwin",
-        "Mae Whitman",
-        "Rosario Dawson",
-        "Lucy Liu",
-        "Raven-Symoné",
-        "Megan Hilty",
-        "Pamela Adlon",
-        "Danai Gurira",
-        "Chloe Bennet",
-        "Thomas Lennon"
+        "Tom Hardy",
+        "Emily Browning",
+        "Christopher Eccleston",
+        "David Thewlis",
+        "Taron Egerton",
+        "Chazz Palminteri",
+        "Colin Morgan",
+        "Paul Bettany",
+        "Tara Fitzgerald",
+        "Paul Anderson"
       ],
       "originalLanguage": "en",
       "countries": [
+        "FR",
+        "GB",
         "US"
       ]
     },
@@ -84938,48 +84787,41 @@
       "watchedDate": "2024-11-15",
       "letterboxdUri": "https://boxd.it/OLX4",
       "genres": [
-        "Drama",
-        "Thriller"
+        "Documentary"
       ],
-      "runtime": 143,
-      "synopsis": "A young woman reunites with her mother and sister after returning home after father's funeral. But the trauma of a brutal attack lingers in her mind.",
-      "posterPath": "/ue9oWMdrHoJuu4bPcmtRenLuOpb.jpg",
-      "director": "Jeremias Nyangoen",
+      "runtime": 116,
+      "synopsis": "Told in her own words, this candid documentary charts the unstoppable rise, sudden fall and hard-won comeback of lifestyle icon Martha Stewart.",
+      "posterPath": "/4WN19oCTXlK8jXC0QZgNkBpcJcw.jpg",
+      "director": "R.J. Cutler",
       "moodTags": [
         "drama",
         "thriller"
       ],
-      "tmdbId": 1164363,
+      "tmdbId": 1330409,
       "moods": [
-        "tense"
+        "cerebral"
       ],
       "keywords": [
-        "trauma",
-        "sexual harassment",
-        "family",
-        "traumatic accident",
-        "sexual exploitation",
-        "traumatized woman",
-        "dark",
-        "provocative"
+        "celebrity",
+        "stockbroker",
+        "female empowerment",
+        "insider trading",
+        "social media influencer",
+        "life and career",
+        "documentary",
+        "martha stewart",
+        "tv personality",
+        "convicted",
+        "american businesswoman"
       ],
-      "voteCount": 7,
-      "popularity": 0.9684,
+      "voteCount": 42,
+      "popularity": 0.6185,
       "actors": [
-        "Merlinda Dessy Adoe",
-        "Irma Novita Rihi",
-        "Sallum Ratu Ke",
-        "Van Jhoov",
-        "Yuel Bani",
-        "Boy Leonard",
-        "Willyam Wolfgang",
-        "Cewers Tasi",
-        "Putry Moruk",
-        "Norman R. Akyuwen"
+        "Martha Stewart"
       ],
-      "originalLanguage": "id",
+      "originalLanguage": "en",
       "countries": [
-        "ID"
+        "US"
       ]
     },
     {
@@ -87062,37 +86904,55 @@
       "watchedDate": "2021-07-03",
       "letterboxdUri": "https://boxd.it/1bVo",
       "genres": [
-        "Documentary"
+        "Action",
+        "Adventure",
+        "Horror",
+        "Science Fiction"
       ],
-      "runtime": 48,
-      "synopsis": "Resident Evil: Afterlife featurette.",
-      "posterPath": "/6pQ44d0hoeuiD4wlCgXS0ZCuGq8.jpg",
-      "director": "Jeffrey Schwarz",
+      "runtime": 97,
+      "synopsis": "In a world ravaged by a virus infection, turning its victims into the Undead, Alice continues on her journey to find survivors and lead them to safety. Her deadly battle with the Umbrella Corporation reaches new heights, but Alice gets some unexpected help from an old friend. A new lead that promises a safe haven from the Undead takes them to Los Angeles, but when they arrive the city is overrun by thousands of Undead - and Alice and her comrades are about to step into a deadly trap.",
+      "posterPath": "/qZHDnt8bnsD2cSJfIbjWbCkIq3G.jpg",
+      "director": "Paul W. S. Anderson",
       "moodTags": [
         "documentary"
       ],
-      "tmdbId": 1093770,
+      "tmdbId": 35791,
       "moods": [
         "cerebral",
-        "sharp"
+        "electric",
+        "breezy",
+        "gothic"
       ],
-      "keywords": [],
-      "voteCount": 4,
-      "popularity": 0.2451,
+      "keywords": [
+        "dystopia",
+        "post-apocalyptic future",
+        "undead",
+        "sequel",
+        "evil corporation",
+        "biohazard",
+        "zombie",
+        "one man army",
+        "based on video game",
+        "duringcreditsstinger"
+      ],
+      "voteCount": 4501,
+      "popularity": 0.3462,
       "actors": [
-        "Paul W. S. Anderson",
-        "Dennis Berardi",
-        "Jeremy Bolt",
-        "Don Carmody",
-        "Kacey Barnfield",
-        "Kim Coates",
         "Milla Jovovich",
-        "Sarah Crompton",
-        "Arvinder Greywal",
-        "Niven Howie"
+        "Ali Larter",
+        "Kim Coates",
+        "Shawn Roberts",
+        "Sergio Peris-Mencheta",
+        "Spencer Locke",
+        "Boris Kodjoe",
+        "Wentworth Miller",
+        "Sienna Guillory",
+        "Kacey Barnfield"
       ],
       "originalLanguage": "en",
       "countries": [
+        "CA",
+        "DE",
         "US"
       ]
     },
@@ -87707,46 +87567,47 @@
       "watchedDate": "2022-12-06",
       "letterboxdUri": "https://boxd.it/Cjym",
       "genres": [
-        "Drama",
-        "Horror",
-        "Mystery"
+        "Documentary"
       ],
-      "runtime": 105,
-      "synopsis": "Craig, a young boy living in a small town befriends an older, reclusive billionaire, Mr. Harrigan. The two form a bond over books and an iPhone, but when the man passes away the boy discovers that not everything dead is gone.",
-      "posterPath": "/gPn9e8eP7TeKQU4IeWAMzOajR40.jpg",
-      "director": "John Lee Hancock",
+      "runtime": 90,
+      "synopsis": "A portrait of the life and career of Robert Downey Sr. (1936-2021), the visionary and fearless US filmmaker — father of actor Robert Downey Jr. — who in the sixties and seventies laid the foundations for countercultural comedy.",
+      "posterPath": "/2lyqE4OQaEvNvNQwngsZH9xzg4B.jpg",
+      "director": "Chris Smith",
       "moodTags": [
         "drama",
         "horror",
         "mystery"
       ],
-      "tmdbId": 723419,
+      "tmdbId": 1013577,
       "moods": [
-        "warm",
-        "devastating"
+        "cerebral"
       ],
       "keywords": [
-        "small town",
-        "materialism",
-        "coming of age",
-        "grief",
-        "cell phone",
-        "based on short story",
-        "adaptation"
+        "show business",
+        "interview",
+        "biography",
+        "family relationships",
+        "candid",
+        "reflective",
+        "father son relationship",
+        "life and career",
+        "intimate",
+        "testimony",
+        "biographical documentary"
       ],
-      "voteCount": 968,
-      "popularity": 2.0195,
+      "voteCount": 69,
+      "popularity": 3.0058,
       "actors": [
-        "Donald Sutherland",
-        "Jaeden Martell",
-        "Kirby Howell-Baptiste",
-        "Joe Tippett",
-        "Cyrus Arnold",
-        "Conor William Wright",
-        "Alexa Shae Niziak",
-        "Bennett Saltzman",
-        "Joseph Paul Kennedy",
-        "Thomas Francis Murphy"
+        "Robert Downey Sr.",
+        "Robert Downey Jr.",
+        "Chris Smith",
+        "Alan Arkin",
+        "Sean Hayes",
+        "Norman Lear",
+        "Lawrence Wolf",
+        "Exton Elias Downey",
+        "Avri Roel Downey",
+        "Kevin Ford"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -89107,20 +88968,44 @@
       "rating": 2.5,
       "watchedDate": "2021-06-04",
       "letterboxdUri": "https://boxd.it/u0FW",
-      "genres": [],
-      "runtime": null,
-      "synopsis": "Mini drama about 2 guys that feel love one for each other, but their parents don't accept that relationship, So they decide to escape together and thus be happy for an eternity.",
-      "posterPath": "/juCJF8WlZo5iOKfciHLmpEf7nVT.jpg",
-      "director": "Enoc Daniel Rodriguez",
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 59,
+      "synopsis": "Longing for love, obsessed with sex, Linda is on the hunt for the perfect lover. But finding Mr. Right is much harder than she thought.",
+      "posterPath": "/dHSLmNXesBcfSl3Th7EUa1Y71eJ.jpg",
+      "director": "Emily Mortimer",
       "moodTags": [],
-      "tmdbId": 741286,
-      "moods": [],
-      "keywords": [],
-      "voteCount": 0,
-      "popularity": 0.0495,
-      "actors": [],
+      "tmdbId": 118947,
+      "moods": [
+        "warm",
+        "sharp"
+      ],
+      "keywords": [
+        "based on novel or book",
+        "friendship",
+        "friends",
+        "romance",
+        "miniseries"
+      ],
+      "voteCount": 50,
+      "popularity": 2.7948,
+      "actors": [
+        "Lily James",
+        "Emily Beecham",
+        "Andrew Scott",
+        "Dominic West",
+        "Emily Mortimer",
+        "Dolly Wells",
+        "Beattie Edmondson",
+        "Assaad Bouab",
+        "Shazad Latif",
+        "Freddie Fox"
+      ],
       "originalLanguage": "en",
-      "countries": []
+      "countries": [
+        "GB"
+      ]
     },
     {
       "id": "8bdA",
@@ -91363,56 +91248,50 @@
       "watchedDate": "2025-09-26",
       "letterboxdUri": "https://boxd.it/K5hi",
       "genres": [
-        "History"
+        "Documentary",
+        "Music"
       ],
-      "runtime": 138,
-      "synopsis": "The life of Henri Grouès, known as Abbé Pierre, from his time in the Resistance in WWII to his fights against poverty and for the homeless.",
-      "posterPath": "/8pVYr2YzKosbvBESJ9GSGcSKOKW.jpg",
-      "director": "Frédéric Tellier",
+      "runtime": 94,
+      "synopsis": "Originally formed amidst the chaos of the 1970 Kent State anti-Vietnam War protest killings, the not quite new wave band Devo scored a hit with \"Whip It\" and gained mainstream success with their message of societal \"de-evolution.\"",
+      "posterPath": "/6aO7f1J5kr8SlSqHnHpYawzHPAS.jpg",
+      "director": "Chris Smith",
       "moodTags": [
         "history"
       ],
-      "tmdbId": 944117,
+      "tmdbId": 1214554,
       "moods": [
-        "warm",
-        "epic"
+        "cerebral",
+        "funny-dark",
+        "electric"
       ],
       "keywords": [
-        "biography",
-        "community service",
-        "kindness",
-        "human rights",
-        "social documentary",
-        "humanitarian",
-        "community action",
-        "community spirit",
-        "social history",
-        "humanitarian work",
-        "generosity",
-        "famous people",
-        "abbey",
-        "human dignity",
-        "community development",
-        "community life",
-        "figure study"
+        "satire",
+        "performance art",
+        "subversion",
+        "music documentary",
+        "devolution",
+        "famous song",
+        "biographical documentary",
+        "music band",
+        "new wave music"
       ],
-      "voteCount": 98,
-      "popularity": 0.6293,
+      "voteCount": 21,
+      "popularity": 1.0679,
       "actors": [
-        "Benjamin Lavernhe",
-        "Emmanuelle Bercot",
-        "Michel Vuillermoz",
-        "Antoine Laurent",
-        "Alain Sachs",
-        "Leïla Muse",
-        "Malik Amraoui",
-        "Chloé Stefani",
-        "Djibril Pavadé",
-        "Didier Nobletz"
+        "Mark Mothersbaugh",
+        "Gerald V. Casale",
+        "Robert Mothersbaugh",
+        "Alan Myers",
+        "Bob Casale",
+        "Brian Eno",
+        "Michael W. Schwartz",
+        "Mark Goodman",
+        "Elliot Roberts",
+        "Robert Mothersbaugh Sr."
       ],
-      "originalLanguage": "fr",
+      "originalLanguage": "en",
       "countries": [
-        "FR"
+        "US"
       ]
     },
     {
@@ -96533,47 +96412,41 @@
       "watchedDate": "2020-10-17",
       "letterboxdUri": "https://boxd.it/awu2",
       "genres": [
-        "Action",
-        "Crime",
-        "Drama",
-        "Thriller"
+        "Comedy"
       ],
-      "runtime": 92,
-      "synopsis": "A man is out for justice after a group of corrupt police officers are unable to catch his wife's killer.",
-      "posterPath": "/6NvLA3BP5ktLaZ1qdLY0oHsaqwD.jpg",
-      "director": "Chuck Russell",
+      "runtime": 99,
+      "synopsis": "A titan of industry is sent to prison after she's caught for insider trading. When she emerges ready to rebrand herself as America's latest sweetheart, not everyone she screwed over is so quick to forgive and forget.",
+      "posterPath": "/f43EUrZvE9bV0EmuqgtPgWVXnUc.jpg",
+      "director": "Ben Falcone",
       "moodTags": [
         "action",
         "crime",
         "drama",
         "thriller"
       ],
-      "tmdbId": 332411,
+      "tmdbId": 323676,
       "moods": [
-        "electric",
-        "tense"
+        "breezy"
       ],
       "keywords": [
-        "revenge",
-        "murder",
-        "police corruption",
-        "corrupt politician",
-        "barber",
-        "governer"
+        "business woman",
+        "ex-con",
+        "duringcreditsstinger",
+        "girl scouts"
       ],
-      "voteCount": 748,
-      "popularity": 3.1346,
+      "voteCount": 1453,
+      "popularity": 3.4513,
       "actors": [
-        "John Travolta",
-        "Christopher Meloni",
-        "Amanda Schull",
-        "Sam Trammell",
-        "Patrick St. Esprit",
-        "Rebecca De Mornay",
-        "Asante Jones",
-        "Paul Sloan",
-        "Luis Da Silva, Jr.",
-        "Jordan Whalen"
+        "Melissa McCarthy",
+        "Kristen Bell",
+        "Peter Dinklage",
+        "Kathy Bates",
+        "Tyler Labine",
+        "Timothy Simons",
+        "Kristen Schaal",
+        "Ella Anderson",
+        "Michael McDonald",
+        "Annie Mumolo"
       ],
       "originalLanguage": "en",
       "countries": [
@@ -103782,28 +103655,51 @@
       "watchedDate": "2020-06-22",
       "letterboxdUri": "https://boxd.it/ppHI",
       "genres": [
-        "Animation"
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Mystery"
       ],
-      "runtime": 3,
-      "synopsis": "Reality demands radical changes in the construction of a human being.",
-      "posterPath": "/2slHYYuAoh2aunoQLHeARf50WIX.jpg",
-      "director": "Sasha Svirsky",
+      "runtime": 52,
+      "synopsis": "Young computer engineer Lily Chan investigates the secretive development division of her employer, a cutting-edge tech company based in San Francisco, which she believes is behind the murder of her boyfriend.",
+      "posterPath": "/uv63iNWOh69bSJYJQZjiX6n8B3m.jpg",
+      "director": "Alex Garland",
       "moodTags": [
         "animation"
       ],
-      "tmdbId": 620481,
+      "tmdbId": 81349,
       "moods": [
-        "warm",
-        "breezy",
+        "tense",
+        "twisted",
         "sharp"
       ],
-      "keywords": [],
-      "voteCount": 1,
-      "popularity": 0.0547,
-      "actors": [],
-      "originalLanguage": "ru",
+      "keywords": [
+        "simulation",
+        "silicon valley",
+        "mysterious",
+        "complex",
+        "anxious",
+        "determinism",
+        "intimate",
+        "baffled",
+        "distressing"
+      ],
+      "voteCount": 932,
+      "popularity": 13.1502,
+      "actors": [
+        "Sonoya Mizuno",
+        "Nick Offerman",
+        "Jin Ha",
+        "Cailee Spaeny",
+        "Stephen McKinley Henderson",
+        "Alison Pill",
+        "Zach Grenier",
+        "Jefferson Hall",
+        "Amaya Mizuno-André",
+        "Oliver Powell"
+      ],
+      "originalLanguage": "en",
       "countries": [
-        "RU"
+        "US"
       ]
     },
     {
@@ -104581,60 +104477,58 @@
       "watchedDate": "2020-01-11",
       "letterboxdUri": "https://boxd.it/1WQA",
       "genres": [
-        "Science Fiction"
+        "Drama",
+        "Music",
+        "Romance"
       ],
-      "runtime": 112,
-      "synopsis": "Thirty years ago, aliens arrive on Earth. Not to conquer or give aid, but to find refuge from their dying planet. Separated from humans in a South African area called District 9, the aliens are managed by Multi-National United, which is unconcerned with the aliens' welfare but will do anything to master their advanced technology. When a company field agent contracts a mysterious virus that begins to alter his DNA, there is only one place he can hide: District 9.",
-      "posterPath": "/tuGlQkqLxnodDSk6mp5c2wvxUEd.jpg",
-      "director": "Neill Blomkamp",
+      "runtime": 118,
+      "synopsis": "Arrogant, self-centered movie director Guido Contini finds himself struggling to find meaning, purpose, and a script for his latest film endeavor. With only a week left before shooting begins, he desperately searches for answers and inspiration from his wife, his mistress, his muse, and his mother.",
+      "posterPath": "/bSxdTXktgPQPNwlkQ0DZtuAJXlb.jpg",
+      "director": "Rob Marshall",
       "moodTags": [
         "science fiction"
       ],
-      "tmdbId": 17654,
+      "tmdbId": 10197,
       "moods": [
-        "cerebral",
-        "funny-dark"
+        "late-night",
+        "devastating",
+        "cerebral"
       ],
       "keywords": [
-        "street gang",
-        "government",
-        "genetics",
-        "slum",
-        "mutation",
-        "dystopia",
-        "transformation",
-        "south africa",
-        "johannesburg, south africa",
-        "satire",
-        "alien",
-        "prawn",
-        "alternate history",
-        "racism",
-        "metamorphosis",
-        "xenophobia",
-        "found footage",
-        "weapons dealer",
-        "internment camp",
-        "alien technology"
+        "creative crisis",
+        "melancholy",
+        "musical",
+        "memory",
+        "sidewalk cafe",
+        "room key",
+        "driving a car",
+        "coastline",
+        "stairway",
+        "search for meaning",
+        "sequins",
+        "singing photograph",
+        "costume designer",
+        "duringcreditsstinger",
+        "1960s",
+        "philosophical",
+        "film director"
       ],
-      "voteCount": 10402,
-      "popularity": 14.4765,
+      "voteCount": 658,
+      "popularity": 3.1973,
       "actors": [
-        "Sharlto Copley",
-        "Jason Cope",
-        "Nathalie Boltt",
-        "Sylvaine Strike",
-        "Elizabeth Mkandawie",
-        "John Sumner",
-        "William Allen Young",
-        "Nick Blake",
-        "Greg Melvill-Smith",
-        "Robert Hobbs"
+        "Daniel Day-Lewis",
+        "Marion Cotillard",
+        "Penélope Cruz",
+        "Nicole Kidman",
+        "Judi Dench",
+        "Sophia Loren",
+        "Kate Hudson",
+        "Fergie",
+        "Ricky Tognazzi",
+        "Enzo Cilenti"
       ],
       "originalLanguage": "en",
       "countries": [
-        "NZ",
-        "ZA",
         "US"
       ]
     },
@@ -108299,6 +108193,6 @@
       ]
     }
   ],
-  "total": 1792,
-  "generated": "2026-12-25T21:12:09.381Z"
+  "total": 1789,
+  "generated": "2026-12-25T21:58:36.021Z"
 }

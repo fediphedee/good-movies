@@ -349,6 +349,7 @@ const DREAMCORE_TITLES: [string, number][] = [
   ['Eternal Sunshine of the Spotless Mind', 2004],
   ['Brazil', 1985],
   ['2001: A Space Odyssey', 1968],
+  ['Teenage Sex and Death at Camp Miasma', 2026],
 ]
 
 // "best films of the 80s" → this hand-curated list instead of the raw

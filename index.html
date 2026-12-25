@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // iPhone Safari zooms in when a field under 16px is focused. maximum-scale
+      // stops that, and iOS still allows pinch-zoom. Other browsers would block
+      // pinch-zoom because of it, so it's only set on iPhone.
+      if (/iPhone|iPod/.test(navigator.userAgent)) {
+        document.querySelector('meta[name="viewport"]').content += ', maximum-scale=1'
+      }
+    </script>
     <title>Pretty Good Movies</title>
     <meta name="description" content="What do you feel like watching tonight? Search my film collection by mood." />
 

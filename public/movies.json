@@ -26396,6 +26396,75 @@
       ]
     },
     {
+      "id": "teenage-sex-and-death-at-camp-miasma",
+      "title": "Teenage Sex and Death at Camp Miasma",
+      "year": 2026,
+      "rating": 4,
+      "watchedDate": "2026-12-25",
+      "letterboxdUri": "https://letterboxd.com/film/teenage-sex-and-death-at-camp-miasma",
+      "genres": [
+        "Comedy",
+        "Horror",
+        "Romance"
+      ],
+      "runtime": 112,
+      "synopsis": "After years of slapdash sequels, the Camp Miasma franchise is handed over to an enthusiastic young director for resurrection. But when she visits the original’s star, a now-reclusive actress shrouded in mystery, the two women fall into a blood-soaked world of desire, fear, and delirium.",
+      "posterPath": "/jcGvB76v8p1sqYXXkBetWASV0uM.jpg",
+      "director": "Jane Schoenbrun",
+      "moodTags": [
+        "contemporary",
+        "modern"
+      ],
+      "tmdbId": 1240889,
+      "moods": [
+        "cerebral",
+        "funny-dark",
+        "tense",
+        "gothic"
+      ],
+      "keywords": [
+        "sexuality",
+        "trauma",
+        "satire",
+        "casting",
+        "loss of virginity",
+        "remake",
+        "lesbian relationship",
+        "marijuana",
+        "serial killer",
+        "camp",
+        "slasher",
+        "polyamory",
+        "recluse",
+        "lgbt",
+        "camp counselor",
+        "aftercreditsstinger",
+        "older woman younger woman relationship",
+        "talent agent",
+        "transphobia",
+        "meta"
+      ],
+      "voteCount": 477,
+      "popularity": 13.8147,
+      "actors": [
+        "Hannah Einbinder",
+        "Gillian Anderson",
+        "Amanda Fix",
+        "Arthur Conti",
+        "Eva Victor",
+        "Zach Cherry",
+        "Sarah Sherman",
+        "Patrick Fischler",
+        "Dylan Baker",
+        "Jasmin Savoy Brown"
+      ],
+      "originalLanguage": "en",
+      "countries": [
+        "GB",
+        "US"
+      ]
+    },
+    {
       "id": "texas-2005",
       "title": "Texas",
       "year": 2005,
@@ -108230,6 +108299,6 @@
       ]
     }
   ],
-  "total": 1791,
-  "generated": "2026-12-13T21:27:35.698Z"
+  "total": 1792,
+  "generated": "2026-12-25T21:12:09.381Z"
 }

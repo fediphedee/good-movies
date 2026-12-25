@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { Button } from '@cloudflare/kumo/components/button'
-import { Input } from '@cloudflare/kumo/components/input'
 import { Text } from '@cloudflare/kumo/components/text'
 import { Header } from './components/Header'
 import { HeroTitle, introClipUrls } from './components/HeroTitle'
@@ -67,7 +66,7 @@ export default function App() {
     transition: 'opacity 0.55s ease',
     pointerEvents: introDone ? 'auto' : 'none',
   } as const
-  const inputRef = useRef<HTMLInputElement>(null)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
 
   // Animated placeholder: type a mood out, pause, delete it, move to the next —
@@ -122,6 +121,21 @@ export default function App() {
     return () => mq.removeEventListener('change', on)
   }, [])
 
+  // Grow the search box with its text: one line by default, taller as a long
+  // query wraps. Re-measured on resize, since the wrap points move.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = inputRef.current
+      if (!el) return
+      el.style.height = 'auto'
+      const borders = el.offsetHeight - el.clientHeight
+      el.style.height = `${el.scrollHeight + borders}px`
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [query, isMobile])
+
   // After a search runs, scroll the results into view so they're seen first
   useEffect(() => {
     if (hasSearched && resultsRef.current) {
@@ -153,8 +167,11 @@ export default function App() {
     setCurated(vibe)
   }
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Enter') handleSearch(e.currentTarget.value)
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    // Enter searches rather than adding a line (but not while an IME is composing)
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return
+    e.preventDefault()
+    handleSearch(e.currentTarget.value)
   }
 
   function applyPrompt(p: string) {
@@ -224,19 +241,20 @@ export default function App() {
 
           {/* Search input */}
           <div style={{ marginBottom: '24px', position: 'relative' }}>
-            <Input
+            {/* A textarea so long queries wrap and the box grows (see `fit`).
+                Pasted line breaks become spaces: it's still a one-line query. */}
+            <textarea
               ref={inputRef}
+              rows={1}
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={e => setQuery(e.target.value.replace(/[\r\n]+/g, ' '))}
               onKeyDown={handleKeyDown}
               onFocus={() => setInputFocused(true)}
               onBlur={() => setInputFocused(false)}
               placeholder={placeholder}
-              /* Keep the input's own text at 16px (prevents iOS zoom-on-focus),
-                 but size the animated placeholder to match the paragraph (13px)
-                 on mobile so long example phrases fit instead of being clipped;
-                 back to 16px from sm up, where the input is wide enough. */
-              className="rgm-input w-full ring-0! text-base tracking-wide h-(--space-48)! placeholder:text-[13px]! sm:placeholder:text-base! focus:placeholder:text-transparent! pl-(--space-16)! pr-[84px]! py-0!"
+              aria-label="What do you feel like watching?"
+              enterKeyHint="search"
+              className="rgm-input"
             />
             {query && (
               <button
@@ -266,7 +284,7 @@ export default function App() {
 
           {/* Submit — the primary "find a film" action now lives as the search icon
               inside the input above. Here: the seasonal Christmas shortcut,
-              then "Surprise me" as a quiet text link. */}
+              then "Surprise me" as the secondary button. */}
           <div style={isMobile
             ? { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', width: '100%' }
             : { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
@@ -286,7 +304,7 @@ export default function App() {
 
             <button
               type="button"
-              className="rgm-chip"
+              className="rgm-btn-secondary"
               onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5); setCurated(false) }}
               disabled={loading}
             >

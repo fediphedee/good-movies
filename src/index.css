@@ -80,17 +80,32 @@
 /* Search field chrome — shared across themes; colours come from the tokens
    above so it switches automatically with the theme. */
 .rgm-input {
-  background:    var(--field-bg) !important;
-  border:        1px solid var(--field-border) !important;
-  border-radius: var(--field-radius) !important;
-  box-shadow:    var(--field-shadow) !important;
-  transition:    border-color 0.15s ease, box-shadow 0.15s ease;
+  display:        block;
+  width:          100%;
+  box-sizing:     border-box;
+  min-height:     48px;
+  /* 11 + 24 line + 11 + borders = 48px on one line; right side clears the icons */
+  padding:        11px 84px 11px 16px;
+  font-family:    var(--font);
+  font-size:      16px;
+  line-height:    24px;
+  letter-spacing: 0.025em;
+  color:          var(--fg);
+  background:     var(--field-bg);
+  border:         1px solid var(--field-border);
+  border-radius:  var(--field-radius);
+  box-shadow:     var(--field-shadow);
+  outline:        none;
+  resize:         none;
+  overflow:       hidden;
+  overflow-wrap:  anywhere;
+  transition:     border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.rgm-input:focus,
-.rgm-input:focus-visible {
-  border-color: var(--focus) !important;
-  outline:      none !important;
-}
+.rgm-input:focus { border-color: var(--focus); }
+.rgm-input::placeholder { color: var(--muted); opacity: 1; }
+.rgm-input:focus::placeholder { color: transparent; }
+/* The animated example always stays on one line */
+.rgm-input:placeholder-shown { white-space: nowrap; }
 
 /* In-field submit — a rounded square that sits inside the input.
    Muted + inert while the field is empty; lights up in the accent colour
@@ -98,8 +113,7 @@
 .rgm-submit {
   position:        absolute;
   right:           6px;
-  top:             50%;
-  transform:       translateY(-50%);
+  bottom:          6px; /* stays on the last line as the box grows */
   display:         flex;
   align-items:     center;
   justify-content: center;
@@ -118,8 +132,7 @@
 .rgm-clear {
   position:        absolute;
   right:           44px;
-  top:             50%;
-  transform:       translateY(-50%);
+  bottom:          8px;
   display:         flex;
   align-items:     center;
   justify-content: center;
@@ -143,7 +156,7 @@
 }
 :root[data-theme='dark'] .rgm-submit.is-active { color: #000; }
 .rgm-submit.is-active:hover  { background: color-mix(in srgb, var(--accent) 88%, black); }
-.rgm-submit.is-active:active { transform: translateY(-50%) scale(0.94); }
+.rgm-submit.is-active:active { transform: scale(0.94); }
 
 /* ── Buttons — states per the Figma Button component ─────────────
    primary: accent fill / bg label; hover → muted fill; disabled →
@@ -165,8 +178,29 @@
 /* link: bare text — fg label; hover → accent + underline; disabled → muted */
 .rgm-btn-link { padding: 12px 28px !important; background: none !important; border: none !important; color: var(--fg) !important; cursor: pointer; }
 .rgm-btn-link:disabled { color: var(--muted) !important; }
-/* chip: an outlined pill matching the "Try asking" button group — used by
-   "Surprise me" and the Lights up/down toggle so they read as the same family */
+/* secondary: white fill, black label in both themes; light adds a black outline
+   so it holds against the cream page. Type and height match the "Try asking"
+   buttons. Used by "Surprise me". */
+.rgm-btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  color: #0F0F0F;
+  background: #FFFFFF;
+  border: none;
+  box-shadow: 0 0 0 1px #0F0F0F; /* outside the box, like the suggestion buttons */
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+:root[data-theme='dark'] .rgm-btn-secondary { box-shadow: 0 0 0 1px #FFFFFF; }
+.rgm-btn-secondary:disabled { opacity: 0.4; cursor: default; }
+/* chip: an outlined pill, used by the Lights up/down toggle */
 .rgm-chip {
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font);
@@ -189,6 +223,7 @@
   .rgm-btn-christmas:hover:not(:disabled) { background-color: #8f2740 !important; }
   .rgm-btn-ghost:hover:not(:disabled) { border-color: transparent !important; background: transparent !important; }
   .rgm-btn-link:hover:not(:disabled) { color: var(--accent) !important; text-decoration: underline; }
+  .rgm-btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, #FFFFFF 88%, black); }
   .rgm-chip:hover:not(:disabled) { color: var(--fg); border-color: var(--fg); }
 }
 /* Pressed state — tap/click feedback, 20% darker than each button's default
@@ -201,6 +236,7 @@
 .rgm-btn-christmas:active:not(:disabled) { background-color: color-mix(in srgb, #be2740 80%, black) !important; }
 .rgm-btn-ghost:active:not(:disabled) { border-color: color-mix(in srgb, var(--fg) 80%, black) !important; color: color-mix(in srgb, var(--fg) 80%, black) !important; }
 .rgm-btn-link:active:not(:disabled) { color: color-mix(in srgb, var(--fg) 80%, black) !important; }
+.rgm-btn-secondary:active:not(:disabled) { background: color-mix(in srgb, #FFFFFF 80%, black); }
 
 /* Desktop result cards: no dividers at rest; the whole card is one link. On
    hover an outline appears, the poster zooms within its frame, and a link cue
@@ -224,10 +260,11 @@
 @media (max-width: 640px) {
   /* Mobile title ~30% larger than the continuous desktop clamp */
   .rgm-hero { font-size: clamp(57px, 17vw, 133px); }
-  /* iOS auto-zooms (and stays zoomed) when a focused input is < 16px */
-  main input { font-size: 16px !important; }
-  /* comfortable 48px touch targets: input, action buttons, and chips */
-  main input,
+  /* Smaller search text so more of a query fits per line. iOS would zoom in on
+     a focused field under 16px; the script in index.html prevents that. */
+  .rgm-input { font-size: 13px; line-height: 20px; padding-block: 13px; }
+  /* comfortable 48px touch targets: action buttons and chips */
+  .rgm-btn-secondary,
   main button[data-kumo-component='Button'] { height: 48px !important; }
   /* nav sun-countdown chip: compact next to the logo on small screens */
   .rgm-sun-chip { padding: 8px 12px !important; font-size: 10px !important; }

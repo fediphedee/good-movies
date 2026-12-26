@@ -43623,57 +43623,6 @@
       ]
     },
     {
-      "id": "7oqg",
-      "title": "Kiki's Delivery Service",
-      "year": 2014,
-      "rating": 3.5,
-      "watchedDate": "2021-07-31",
-      "letterboxdUri": "https://boxd.it/7oqg",
-      "genres": [
-        "Fantasy",
-        "Adventure",
-        "Comedy"
-      ],
-      "runtime": 108,
-      "synopsis": "A young girl named Kiki must leave her home for a year to begin training in witchcraft. She leaves on her broom, but first says goodbye to her friends and family. Kiki then begins her new life with her trusted cat Jiji.",
-      "posterPath": "/4okVsLYuRH9DSzLAvg44DcckkiB.jpg",
-      "director": "Takashi Shimizu",
-      "moodTags": [
-        "fantasy",
-        "adventure",
-        "comedy"
-      ],
-      "tmdbId": 252391,
-      "moods": [
-        "gothic",
-        "strange"
-      ],
-      "keywords": [
-        "witch",
-        "based on children's book",
-        "talking cat"
-      ],
-      "voteCount": 83,
-      "popularity": 1.4455,
-      "actors": [
-        "Fuka Koshiba",
-        "Ryohei Hirota",
-        "Machiko Ono",
-        "Hiroshi Yamamoto",
-        "Yoh Yoshida",
-        "Hirofumi Arai",
-        "Kotaro Shiga",
-        "Yousei Bun",
-        "Duan Wenning",
-        "Minako Kotobuki"
-      ],
-      "originalLanguage": "ja",
-      "countries": [
-        "HK",
-        "JP"
-      ]
-    },
-    {
       "id": "1JAY",
       "title": "Kiki's Delivery Service",
       "year": 1989,
@@ -108193,6 +108142,6 @@
       ]
     }
   ],
-  "total": 1789,
+  "total": 1788,
   "generated": "2026-12-25T21:58:36.021Z"
 }

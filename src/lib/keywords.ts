@@ -517,6 +517,9 @@ export const KEYWORDS: Keyword[] = [
       '1blA', // Cure (1997)
       'oinu', // Dinner in America (2020)
       'vBVO', // Hit the Road (2021)
+      'Ogf6', // The Assessment (2024)
+      'yqmk', // The Beast (2023)
+      'zdry', // Jurassic Punk (2022)
     ],
   },
   {

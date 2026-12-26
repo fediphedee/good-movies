@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import type { Movie } from '../hooks/useMovieSearch'
 import { posterUrl } from '../lib/poster'
+import { PosterSticker } from './PosterSticker'
 
 // Mobile single-movie view: one film at a time, poster-forward and centred.
 // Tapping the poster flips it over to reveal the synopsis and a link out to
@@ -195,10 +196,10 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
               gap: '16px',
             }}
           >
+            {/* 20% smaller than the card so the whole thing fits one screen. */}
+            <div style={{ width: '80%', position: 'relative' }}>
             <div
               style={{
-                // 20% smaller than the card so the whole thing fits one screen.
-                width: '80%',
                 aspectRatio: '2 / 3',
                 background: 'var(--divider)',
                 overflow: 'hidden',
@@ -209,6 +210,8 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
               }}
             >
               {poster}
+            </div>
+            <PosterSticker movie={movie} />
             </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, paddingTop: '8px' }}>
               {movie.title}

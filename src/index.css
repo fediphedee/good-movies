@@ -104,6 +104,10 @@
 .rgm-input:focus { border-color: var(--focus); }
 .rgm-input::placeholder { color: var(--muted); opacity: 1; }
 .rgm-input:focus::placeholder { color: transparent; }
+/* Desktop: the animated example matches the intro paragraph (12px) */
+@media (min-width: 641px) {
+  .rgm-input::placeholder { font-size: 12px; }
+}
 /* The animated example always stays on one line */
 .rgm-input:placeholder-shown { white-space: nowrap; }
 
@@ -251,6 +255,17 @@
   .rgm-card:hover .rgm-card-link { opacity: 1; }
 }
 
+/* Sticker on the poster's top-right corner: hangs off the edge into the gap
+   beside it, without reaching the title. */
+.rgm-sticker {
+  --sticker-size: 80px; /* width of a single ticket */
+  position:       absolute;
+  top:            -12px;
+  right:          -20px;
+  height:         auto;
+  pointer-events: none;
+}
+
 /* Hero title sizing. The title sits dimmed; keyword words reveal a film still
    below them on hover (mouse) / tap (touch). */
 /* One continuous clamp across all widths: scales smoothly from 166px on wide
@@ -263,6 +278,7 @@
   /* Smaller search text so more of a query fits per line. iOS would zoom in on
      a focused field under 16px; the script in index.html prevents that. */
   .rgm-input { font-size: 13px; line-height: 20px; padding-block: 13px; }
+  .rgm-sticker { --sticker-size: 112px; top: -2px; right: -32px; }
   /* comfortable 48px touch targets: action buttons and chips */
   .rgm-btn-secondary,
   main button[data-kumo-component='Button'] { height: 48px !important; }

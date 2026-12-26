@@ -1,5 +1,6 @@
 import type { Movie } from '../hooks/useMovieSearch'
 import { posterUrl } from '../lib/poster'
+import { PosterSticker } from './PosterSticker'
 
 interface MovieResultProps {
   movie: Movie
@@ -27,7 +28,7 @@ export function MovieResult({ movie, index }: MovieResultProps) {
   const cardStyle = {
     display: 'grid',
     gridTemplateColumns: '156px 1fr',
-    gap: '0 24px',
+    gap: '0 36px', // leaves room for a sticker hanging off the poster
     alignItems: 'start',
     padding: '16px',
     // base border lives in CSS (.rgm-card) so the :hover outline can override it
@@ -40,6 +41,7 @@ export function MovieResult({ movie, index }: MovieResultProps) {
   const inner = (
     <>
       {/* Poster slot — zooms within its frame on card hover */}
+      <div style={{ position: 'relative' }}>
       <div
         className="rgm-poster"
         style={{
@@ -53,6 +55,8 @@ export function MovieResult({ movie, index }: MovieResultProps) {
         }}
       >
         {poster}
+      </div>
+      <PosterSticker movie={movie} />
       </div>
 
       {/* Info */}

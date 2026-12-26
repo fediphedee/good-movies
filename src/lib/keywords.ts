@@ -618,6 +618,14 @@ export const KEYWORDS: Keyword[] = [
       '1VPm', // The Englishman Who Went Up a Hill But Came Down a Mountain (1995)
       '1xcg', // An Education (2009)
       'PGtA', // Splitsville (2025)
+      '6xza', // Coherence (2013)
+      'tEzs', // Sick of Myself (2022)
+      'HxDK', // Vermiglio (2024)
+      '1WVU', // Waking Ned Devine (1998)
+      'DOV4', // It's What's Inside (2024)
+      'SBYa', // The Baltimorons (2025)
+      'txPo', // The Outrun (2024)
+      'oeu2', // The Wolf of Snow Hollow (2020)
     ],
   },
   {

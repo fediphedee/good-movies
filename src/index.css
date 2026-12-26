@@ -22,7 +22,8 @@
   --fg:      #0F0F0F;
   --muted:   rgba(17, 17, 17, 0.7);
   --divider: rgba(15, 15, 15, 0.18);
-  --accent:  #7796FF;
+  --accent:  #FF82EC; /* the logo's MOVIES ticket */
+  --on-accent: #0F0F0F; /* icons and labels on the accent, both themes */
   --focus:   #0F0F0F;
 
   /* Search field — a clearly recognisable input box.
@@ -66,7 +67,7 @@
   --fg:      #F5F0E8;
   --muted:   rgba(245, 240, 232, 0.7);
   --divider: rgba(245, 240, 232, 0.18);
-  --accent:  #FF6F52;
+  --accent:  #7BD3AD; /* the logo's PRETTY ticket */
   --focus:   #F5F0E8;
 
   --field-bg:     #1E1E1E;
@@ -152,24 +153,23 @@
   transition:      color 0.15s ease;
 }
 .rgm-clear:hover { color: var(--fg); }
-/* Typed: the icon gets its accent box back, arrow white in both themes. */
+/* Typed: the icon gets its accent box back. */
 .rgm-submit.is-active {
-  color:      #fff;
+  color:      var(--on-accent);
   background: var(--accent);
   cursor:     pointer;
 }
-:root[data-theme='dark'] .rgm-submit.is-active { color: #000; }
 .rgm-submit.is-active:hover  { background: color-mix(in srgb, var(--accent) 88%, black); }
 .rgm-submit.is-active:active { transform: scale(0.94); }
 
 /* ── Buttons — states per the Figma Button component ─────────────
-   primary: accent fill / bg label; hover → muted fill; disabled →
+   primary: accent fill / black label; hover → muted fill; disabled →
    muted fill at 40%. ghost: divider outline / fg label; hover →
    outline fades; disabled → muted label. */
 .rgm-btn-primary, .rgm-btn-ghost, .rgm-btn-christmas { border-radius: var(--radius) !important; }
 .rgm-btn-primary, .rgm-btn-ghost { padding: 12px 28px !important; }
-.rgm-btn-primary { background-color: var(--accent) !important; background-image: none !important; box-shadow: none !important; }
-.rgm-btn-primary:disabled { background-color: var(--muted) !important; opacity: 0.4 !important; }
+.rgm-btn-primary { color: var(--on-accent) !important; background-color: var(--accent) !important; background-image: none !important; box-shadow: none !important; }
+.rgm-btn-primary:disabled { color: var(--bg) !important; background-color: var(--muted) !important; opacity: 0.4 !important; }
 /* Kumo paints the primary surface via a gradient on an inner span — hide it
    so the button's own flat token background shows through in every state */
 .rgm-btn-primary span { background-image: none !important; }
@@ -223,7 +223,7 @@
 /* Hover styles only where hovering exists — on touch, a tap would otherwise
    leave the button stuck in its hover state after the card re-renders */
 @media (hover: hover) {
-  .rgm-btn-primary:hover:not(:disabled) { background-color: var(--muted) !important; }
+  .rgm-btn-primary:hover:not(:disabled) { color: var(--bg) !important; background-color: var(--muted) !important; }
   .rgm-btn-christmas:hover:not(:disabled) { background-color: #8f2740 !important; }
   .rgm-btn-ghost:hover:not(:disabled) { border-color: transparent !important; background: transparent !important; }
   .rgm-btn-link:hover:not(:disabled) { color: var(--accent) !important; text-decoration: underline; }
@@ -236,7 +236,7 @@
    the finger/pointer is down it can't get stuck the way :hover would. For the
    fill-less ghost and link, the "button colour" is the border/text, so those
    darken instead. */
-.rgm-btn-primary:active:not(:disabled) { background-color: color-mix(in srgb, var(--accent) 80%, black) !important; }
+.rgm-btn-primary:active:not(:disabled) { color: var(--on-accent) !important; background-color: color-mix(in srgb, var(--accent) 80%, black) !important; }
 .rgm-btn-christmas:active:not(:disabled) { background-color: color-mix(in srgb, #be2740 80%, black) !important; }
 .rgm-btn-ghost:active:not(:disabled) { border-color: color-mix(in srgb, var(--fg) 80%, black) !important; color: color-mix(in srgb, var(--fg) 80%, black) !important; }
 .rgm-btn-link:active:not(:disabled) { color: color-mix(in srgb, var(--fg) 80%, black) !important; }
@@ -287,6 +287,23 @@
   main button[data-kumo-component='Button'] { height: 48px !important; }
   /* nav sun-countdown chip: compact next to the logo on small screens */
   .rgm-sun-chip { padding: 8px 12px !important; font-size: 10px !important; }
+}
+
+/* ── Logo: three tickets; the loader stamps them down in turn ── */
+.rgm-logo { position: relative; display: block; }
+.rgm-logo-ticket { position: absolute; display: block; }
+.rgm-logo-ticket img { display: block; width: 100%; height: auto; }
+.rgm-logo.is-animated .rgm-logo-ticket { animation: rgmStamp 0.4s ease-out calc(var(--i) * 0.3s) both; }
+.rgm-logo.is-animated img { animation: rgmHop 2.4s ease-in-out calc(1.7s + var(--i) * 0.18s) infinite; }
+@keyframes rgmStamp {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+  20%  { opacity: 1; }
+  55%  { opacity: 1; transform: scale(0.93) rotate(2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rgmHop {
+  0%, 18%, 100% { transform: none; }
+  8%            { transform: translateY(-12%) rotate(-4deg); }
 }
 
 /* ── Animations ──────────────────────────────────────────────── */

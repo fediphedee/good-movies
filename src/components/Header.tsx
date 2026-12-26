@@ -1,4 +1,4 @@
-import { asset } from '../lib/asset'
+import { StickerLogo } from './StickerLogo'
 import { SunCountdown } from './SunCountdown'
 
 interface HeaderProps {
@@ -7,8 +7,8 @@ interface HeaderProps {
   dark?: boolean
   /** Sun-chip click — toggles light/dark mode. */
   onToggleTheme?: () => void
-  /** During the landing intro only the wordmark shows; the logo, countdown and
-      divider (the "chrome") fade in once the intro finishes. Defaults to on. */
+  /** The logo, countdown and divider (the "chrome") fade in once the landing
+      intro finishes. Defaults to on. */
   showChrome?: boolean
 }
 
@@ -22,10 +22,8 @@ export function Header({ onHome, dark = false, onToggleTheme, showChrome = true 
     <header>
       <div
         style={{
-          // 1fr | auto | 1fr keeps the wordmark centred now that nothing
-          // balances the logo on the right
-          display: 'grid',
-          gridTemplateColumns: '1fr auto 1fr',
+          display: 'flex',
+          justifyContent: 'space-between',
           alignItems: 'center',
           padding: '20px 24px 18px',
         }}
@@ -39,32 +37,12 @@ export function Header({ onHome, dark = false, onToggleTheme, showChrome = true 
               onHome()
             }
           }}
-          style={{ display: 'block', lineHeight: 0, justifySelf: 'start', ...chrome }}
+          style={{ display: 'block', lineHeight: 0, ...chrome }}
         >
-          <img
-            src={asset('/muybridge_race.gif')}
-            alt="Pretty Good Movies"
-            style={{ height: '60px', display: 'block' }}
-          />
+          {/* 60px tall */}
+          <StickerLogo width={98} />
         </a>
-        <p
-          className="max-sm:hidden"
-          style={{
-            fontFamily: 'var(--font)',
-            fontSize: '11px',
-            fontWeight: 400,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            lineHeight: 1.4,
-            textAlign: 'center',
-            color: 'var(--fg)',
-          }}
-        >
-          Pretty Good<br />Movies
-        </p>
-        {/* explicit column: the wordmark is display:none on mobile, which
-            would otherwise let this auto-place into the centre slot */}
-        <div style={{ gridColumn: 3, justifySelf: 'end', ...chrome }}>
+        <div style={chrome}>
           {onToggleTheme && <SunCountdown dark={dark} onToggle={onToggleTheme} />}
         </div>
       </div>

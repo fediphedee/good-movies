@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { asset } from '../lib/asset'
 import { preloadVideos } from '../lib/preload'
+import { StickerLogo } from './StickerLogo'
 
-// The opening loader: a small centred Muybridge race loop with a numeric
-// counter, on the light background, that dissolves away to reveal the page.
+// The opening loader: the logo's three tickets stamped down in turn, with a
+// numeric counter, that dissolves away to reveal the page.
 //
 // The counter is *real*: it tracks the actual decoding of the hero clips the
 // intro is about to flash. Previously it was a fixed 2s timer, so on a cold
@@ -12,7 +12,7 @@ import { preloadVideos } from '../lib/preload'
 // are ready (bounded by MIN_MS…MAX_MS), so the first run shows real film — the
 // same way it already did after a theme switch had warmed the cache.
 const FADE_OUT = 550 // ms the overlay takes to dissolve away once full
-const MIN_MS = 900 // keep the loader up at least this long, even on warm cache
+const MIN_MS = 1300 // keep the loader up at least this long, so the logo gets composed
 const MAX_MS = 9000 // …but never trap the user past this if a clip is slow
 const CREEP_MS = 5000 // the counter trickles toward ~90% over this long while loading
 
@@ -86,11 +86,7 @@ export function Loader({ clipUrls, onDone }: { clipUrls: string[]; onDone: () =>
         pointerEvents: leaving ? 'none' : 'auto',
       }}
     >
-      <img
-        src={asset('/muybridge_race.gif')}
-        alt=""
-        style={{ width: '112px', height: 'auto', display: 'block' }}
-      />
+      <StickerLogo width={180} animate />
       <p
         style={{
           fontFamily: 'var(--font)',

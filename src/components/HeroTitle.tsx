@@ -179,7 +179,7 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
       fontWeight: 400,
       letterSpacing: '-0.03em',
       lineHeight: 1.05,
-      marginTop: '40px',
+      marginTop: '20px',
       marginBottom: '40px',
       textAlign: 'center',
       isolation: 'isolate',

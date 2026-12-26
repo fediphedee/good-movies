@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258.79 158.34">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #35635b;
+      }
+
+      .cls-1, .cls-2 {
+        font-family: GendyRegular, Gendy;
+        font-size: 27.91px;
+      }
+
+      .cls-3 {
+        stroke: #35635b;
+      }
+
+      .cls-3, .cls-4 {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 2.83px;
+      }
+
+      .cls-4 {
+        stroke: #8c3c20;
+      }
+
+      .cls-5 {
+        fill: #ff7a20;
+      }
+
+      .cls-6 {
+        letter-spacing: 0em;
+      }
+
+      .cls-2 {
+        fill: #8c3c20;
+      }
+
+      .cls-7 {
+        fill: #7bd3ad;
+      }
+
+      .cls-8 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-9 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-10 {
+        letter-spacing: 0em;
+      }
+
+      .cls-11 {
+        letter-spacing: .07em;
+      }
+
+      .cls-12 {
+        letter-spacing: .04em;
+      }
+
+      .cls-13 {
+        fill: #ff82ec;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-7" d="M169.54,67.09l-5.38-55.09c-.07-.7-.61-1.25-1.31-1.35-5.11-.71-9.36-4.44-10.66-9.5-.19-.73-.85-1.22-1.6-1.15L11.2,13.63c-.76.07-1.32.7-1.36,1.45-.31,5.26-3.82,9.79-8.77,11.42-.68.23-1.13.88-1.06,1.59l5.37,54.99c.07.71.63,1.26,1.34,1.35,5.83.73,10.59,5.4,11.19,11.49.02.2.02.41.03.61l142.07-13.89c-.03-.2-.07-.4-.09-.6-.59-6.03,3.1-11.48,8.58-13.38.67-.23,1.1-.88,1.03-1.58Z"/>
+      <g>
+        <rect class="cls-3" x="14.05" y="13.99" width="141.56" height="68.46" rx="10.48" ry="10.48" transform="translate(-4.29 8.48) rotate(-5.58)"/>
+        <line class="cls-3" x1="23.79" y1="19.79" x2="30.45" y2="87.93"/>
+        <line class="cls-3" x1="138.56" y1="8.58" x2="145.22" y2="76.71"/>
+      </g>
+      <text class="cls-1" transform="translate(36.13 63.57) rotate(-5.58)"><tspan x="0" y="0">PRE</tspan><tspan class="cls-12" x="47.89" y="0">T</tspan><tspan class="cls-11" x="65.17" y="0">T</tspan><tspan x="83.05" y="0">Y</tspan></text>
+    </g>
+    <g>
+      <path class="cls-5" d="M192,146.3l11.19-54.21c.14-.69-.21-1.37-.85-1.67-4.67-2.19-7.62-7.02-7.37-12.23.04-.75-.45-1.42-1.19-1.57L56.63,48.3c-.74-.15-1.47.27-1.73.99-1.85,4.93-6.55,8.21-11.76,8.31-.72.01-1.34.5-1.48,1.2l-11.17,54.11c-.14.7.23,1.39.88,1.69,5.35,2.42,8.52,8.3,7.28,14.29-.04.2-.1.39-.15.59l139.8,28.85c.03-.2.05-.4.09-.6,1.22-5.94,6.36-10.05,12.16-10.24.71-.02,1.31-.51,1.46-1.2Z"/>
+      <g>
+        <rect class="cls-4" x="45.92" y="68.93" width="141.56" height="68.46" rx="10.48" ry="10.48" transform="translate(23.26 -21.46) rotate(11.66)"/>
+        <line class="cls-4" x1="66.83" y1="57.92" x2="52.99" y2="124.97"/>
+        <line class="cls-4" x1="179.76" y1="81.23" x2="165.92" y2="148.28"/>
+      </g>
+      <text class="cls-2" transform="translate(77.4 105.81) rotate(11.66)"><tspan class="cls-9" x="0" y="0">G</tspan><tspan x="19.15" y="0">OOD</tspan></text>
+    </g>
+    <g>
+      <path class="cls-13" d="M258.77,68.06l-9.25-54.58c-.12-.69-.7-1.2-1.4-1.25-5.15-.34-9.65-3.78-11.3-8.73-.24-.71-.94-1.16-1.68-1.04L97.06,25.87c-.75.13-1.27.79-1.26,1.55.06,5.27-3.12,10.03-7.94,12.01-.66.27-1.06.95-.94,1.66l9.23,54.48c.12.71.72,1.22,1.43,1.26,5.87.32,10.95,4.64,11.97,10.68.03.2.05.4.07.61l140.74-23.84c-.04-.2-.1-.39-.13-.6-1.01-5.98,2.28-11.67,7.62-13.95.65-.28,1.04-.95.92-1.65Z"/>
+      <g>
+        <rect class="cls-4" x="102.17" y="20.96" width="141.56" height="68.46" rx="10.48" ry="10.48" transform="translate(-6.79 29.66) rotate(-9.62)"/>
+        <line class="cls-4" x1="110.06" y1="31.13" x2="121.49" y2="98.63"/>
+        <line class="cls-4" x1="223.75" y1="11.87" x2="235.18" y2="79.37"/>
+      </g>
+      <text class="cls-2" transform="translate(128.4 73.43) rotate(-9.62)"><tspan x="0" y="0">M</tspan><tspan class="cls-8" x="22.38" y="0">O</tspan><tspan class="cls-6" x="40.8" y="0">VI</tspan><tspan class="cls-10" x="63.1" y="0">E</tspan><tspan class="cls-6" x="77.72" y="0">S</tspan></text>
+    </g>
+  </g>
+</svg>

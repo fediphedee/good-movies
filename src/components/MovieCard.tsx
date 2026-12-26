@@ -287,7 +287,6 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
           style={{
             width: '100%',
             minHeight: '48px',
-            color: 'var(--bg)',
             border: 'none',
             fontFamily: 'var(--font)',
             fontSize: '12px',

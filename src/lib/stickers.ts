@@ -13,7 +13,7 @@ const STICKERS = {
   great: { src: great, alt: 'Absolute cinema', scale: 1 },
   masterpiece: { src: masterpiece, alt: 'Absolute cinema, twice over', scale: 1.2 },
   hidden_gem: { src: hiddenGem, alt: 'Hidden gem', scale: 0.86 },
-  tear: { src: tear, alt: 'Tears of joy', scale: 0.8 },
+  tear: { src: tear, alt: 'Tears but happy', scale: 0.8 },
   extra_tears: { src: extraTears, alt: 'Warm tears club', scale: 0.8 },
 }
 

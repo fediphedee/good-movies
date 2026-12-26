@@ -249,10 +249,13 @@
 .rgm-poster { border-radius: var(--radius); }
 .rgm-poster-img { transition: transform 0.45s ease; }
 .rgm-card-link { opacity: 0; transition: opacity 0.2s ease; }
+/* Mobile card: title (28px × 1.05, two lines, 8px above) + 16px + credits */
+.rgm-card-caption { display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 100px; }
 @media (hover: hover) {
   .rgm-card:hover { border-color: var(--fg); }
   .rgm-card:hover .rgm-poster-img { transform: scale(1.12); }
   .rgm-card:hover .rgm-card-link { opacity: 1; }
+  .rgm-card:hover .rgm-card-link-text { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* Sticker on the poster's top-right corner: hangs off the edge into the gap

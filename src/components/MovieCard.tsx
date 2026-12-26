@@ -159,8 +159,9 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
           touchAction: 'pan-y',
         }}
       >
-        {/* Flip card — tap anywhere to turn the whole thing over. Both faces
-            are stacked in one grid cell so the card sizes to the taller side. */}
+        {/* Flip card — tap anywhere to turn the whole thing over. The front sets
+            the size; a synopsis too long for the back scrolls inside it, so it
+            never moves the "Next movie" button. */}
         <div
           role={canFlip ? 'button' : undefined}
           tabIndex={canFlip ? 0 : undefined}
@@ -171,7 +172,7 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) }
           } : undefined}
           style={{
-            display: 'grid',
+            position: 'relative',
             transformStyle: 'preserve-3d',
             WebkitTransformStyle: 'preserve-3d',
             transition: 'transform 0.6s ease',
@@ -183,7 +184,6 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
           {/* Front — poster + title + credits, framed by the card outline */}
           <div
             style={{
-              gridArea: '1 / 1',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
               pointerEvents: flipped ? 'none' : 'auto',
@@ -213,6 +213,9 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
             </div>
             <PosterSticker movie={movie} />
             </div>
+            {/* Always as tall as a two-line title plus credits, so "Next movie"
+                stays put from film to film. Longer titles still push it down. */}
+            <div className="rgm-card-caption">
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.05, paddingTop: '8px' }}>
               {movie.title}
             </h2>
@@ -220,12 +223,14 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
               <span>{movie.year}</span>
               {movie.director && <span>{movie.director}</span>}
             </div>
+            </div>
           </div>
 
           {/* Back — synopsis + "see what people say" */}
           <div
             style={{
-              gridArea: '1 / 1',
+              position: 'absolute',
+              inset: 0,
               transform: 'rotateY(180deg)',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
@@ -241,7 +246,7 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
             }}
           >
             {movie.synopsis && (
-              <p style={{ fontSize: '13px', color: 'var(--fg)', lineHeight: 1.7 }}>
+              <p style={{ fontSize: '13px', color: 'var(--fg)', lineHeight: 1.7, minHeight: 0, overflowY: 'auto' }}>
                 {movie.synopsis}
               </p>
             )}
@@ -253,6 +258,7 @@ export function MovieCard({ movie, onNext }: { movie: Movie; onNext?: () => void
                 onClick={e => e.stopPropagation()}
                 style={{
                   marginTop: 'auto',
+                  flexShrink: 0,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '7px',

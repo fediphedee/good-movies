@@ -93,7 +93,7 @@ export function MovieResult({ movie, index }: MovieResultProps) {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
               <path d="M3.5 8.5 8.5 3.5M8.5 3.5H4M8.5 3.5V8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            see what people say
+            <span className="rgm-card-link-text">see what people say</span>
           </span>
         )}
       </div>

@@ -1034,6 +1034,8 @@ export const KEYWORDS: Keyword[] = [
       'rnri', // Cyrano (2021)
       '29nQ', // Hook (1991)
       'vzVi', // La Chimera (2023)
+      'gACc', // Blue Planet II (2017)
+      '29u8', // Close Encounters of the Third Kind (1977)
     ],
   },
   {

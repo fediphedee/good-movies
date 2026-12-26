@@ -1,4 +1,5 @@
 import type { Movie } from '../hooks/useMovieSearch'
+import { FILM_STICKERS } from './filmStickers'
 import { KEYWORDS } from './keywords'
 import great from '../../stickers/great.svg'
 import masterpiece from '../../stickers/masterpiece.svg'
@@ -14,9 +15,6 @@ const STICKERS = {
   tear: { src: tear, alt: 'Sad', scale: 0.56 },
   extra_tears: { src: extraTears, alt: 'Very sad', scale: 0.7 },
 }
-
-// Hand-picked by Federica, by movie id. 'none' leaves a hidden gem without one.
-const FILM_STICKERS: Record<string, keyof typeof STICKERS | 'none'> = {}
 
 // Films on the hidden gem list get that sticker unless another was picked
 const HIDDEN_GEMS = new Set(KEYWORDS.find(k => k.name === 'hidden gem')?.films)

@@ -128,4 +128,6 @@ export const FILM_STICKERS: Record<string, 'masterpiece' | 'great' | 'hidden_gem
   'Arw0': 'extra_tears', // Aftersun (2022)
   'woVy': 'extra_tears', // Hamnet (2025)
   'kjMW': 'extra_tears', // Guillermo del Toro's Pinocchio (2022)
+  'w5Pm': 'extra_tears', // The Iron Claw (2023)
+  'ioLA': 'tear', // Soul (2020)
 }

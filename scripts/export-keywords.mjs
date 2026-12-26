@@ -24,7 +24,7 @@ const EXTRA = {
   horror: ['horrors', 'scarier', 'scariest', 'frightened', 'horrifying', 'horrific', 'terrified', 'terrify', 'spook', 'halloween'],
   fun: ['light', 'light hearted'],
   funny: ['comedies'],
-  romantic: ['romances', 'romcom', 'romcoms', 'rom com', 'rom coms'],
+  romantic: ['romantically', 'romances', 'romcom', 'romcoms', 'rom com', 'rom coms'],
   cozy: ['feelgood'],
   festive: ['winter'],
 }

@@ -296,7 +296,6 @@ export const KEYWORDS: Keyword[] = [
       '1VvQ', // Birth (2004)
       'ym4c', // Red Rooms (2023)
       'RTTU', // The Testament of Ann Lee (2025)
-      'HSw6', // The Bride! (2026)
       'mM02', // Babylon (2022)
       'sDCe', // Nope (2022)
       'IWYq', // The Curse (2023)
@@ -618,6 +617,7 @@ export const KEYWORDS: Keyword[] = [
       'nzoW', // Pig (2021)
       '1VPm', // The Englishman Who Went Up a Hill But Came Down a Mountain (1995)
       '1xcg', // An Education (2009)
+      'PGtA', // Splitsville (2025)
     ],
   },
   {
@@ -701,6 +701,8 @@ export const KEYWORDS: Keyword[] = [
       'igNS', // Booksmart (2019)
       'carrie-1976', // Carrie (1976)
       '41Xg', // Frances Ha (2012)
+      'dGNE', // Lady Bird (2017)
+      '21HS', // Practical Magic (1998)
     ],
   },
   {
@@ -1185,7 +1187,7 @@ export const KEYWORDS: Keyword[] = [
   },
   {
     name: 'romantic',
-    words: ['romantic', 'romantically', 'romance', 'love', 'love story', 'falling in love', 'in love', 'swoon', 'swoony', 'date night', 'passionate', 'romances', 'romcom', 'romcoms', 'rom com', 'rom coms'],
+    words: ['romantic', 'romance', 'love', 'love story', 'falling in love', 'in love', 'swoon', 'swoony', 'date night', 'passionate', 'romantically', 'romances', 'romcom', 'romcoms', 'rom com', 'rom coms'],
     films: [
       'Ywg', // Mississippi Masala (1991)
       'the-squid-and-the-whale', // The Squid and the Whale (2005)

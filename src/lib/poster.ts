@@ -24,6 +24,8 @@ const OVERRIDES: Record<string, string> = {
   'IWYq': 'the-curse.jpg',              // The Curse (2023, mini-series)
   '5RFA': 'birdman.jpg',                // Birdman or (The Unexpected Virtue of Ignorance) (2014)
   '1ZNE': 'il_divo.jpg',                // Il Divo (2008)
+  'Wngm': 'billy-joel.jpg',             // Billy Joel: And So It Goes (2025)
+  '10m2G': 'mel-brooks.jpg',            // Mel Brooks: The 99 Year Old Man! (2026)
 }
 
 

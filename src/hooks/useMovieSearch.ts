@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { asset } from '../lib/asset'
-import { isMumblecore } from '../lib/mumblecore'
-import { isCalm, isChaos, isDark, isStrange, isSlowSad, isFeelSomething, isLateNight, isDreamcore, isEighties, isHiddenGems, isUnseenClassic, isGirlhood, isHorrorExtra, isDocumentaryBlock, isDocumentarySecond, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
+import { matchKeywords } from '../lib/matchKeywords'
+import type { Keyword } from '../lib/keywords'
+import { isDocumentaryBlock, isDocumentarySecond, isSeventiesPin, isSeventiesBlock, isItalianPin, isItalianBlock } from '../lib/vibes'
 import { selectChristmasPicks } from '../lib/christmas'
 
 export interface Movie {
@@ -132,14 +133,33 @@ const GENRE_TRIGGERS: Record<string, string[]> = {
   mystery: ['tense', 'twisted'],
 }
 
-// A query hits a curated vibe when it maps to one of the hand-picked lists
-// (slow-and-sad, calm, chaos, dark, strange, mumblecore). Those are finite,
-// intentional lists, so the UI shows them in full instead of applying the
-// open-ended-search 30-cap. Defined after the wants* detectors below.
+// Broad keywords carry on past the hand-picked films: the picks come first, then
+// every other film of that kind. All other keywords show only the picks.
+interface Asked { documentary: boolean; comedy: boolean }
+const REST_OF_KEYWORD: Record<string, (m: Movie, asked: Asked) => boolean> = {
+  horror: m => m.genres.includes('Horror'),
+  animation: m => m.genres.includes('Animation'),
+  fantasy: m => m.genres.includes('Fantasy'),
+  romantic: m => m.genres.includes('Romance'),
+  space: m => hasKeyword(m, /\bspace\b/),
+  queer: m => hasKeyword(m, /\b(lgbt|gay|queer|lesbian|transgender)\b/),
+  // "a comedy", or funny plus something else ("scary and funny"), means any
+  // comedy; just "funny" or "fun" means the light ones
+  // (music documentaries count as light, but not as funny)
+  funny: (m, asked) => asked.comedy || asked.documentary ? m.genres.includes('Comedy') : isFun(m),
+  fun: (m, asked) => isFun(m, asked.documentary),
+  festive: m => isChristmasFilm(m),
+}
+const hasKeyword = (m: Movie, re: RegExp) => m.keywords.some(k => re.test(k.toLowerCase()))
+const isPick = (m: Movie, k: Keyword) => k.films.includes(m.id)
+const fitsKeyword = (m: Movie, k: Keyword, asked: Asked) =>
+  isPick(m, k) || (REST_OF_KEYWORD[k.name]?.(m, asked) ?? false)
+
+// A query that lands only on hand-picked lists. Those are finite, so the UI
+// shows them in full instead of applying the open-ended-search 30-cap.
 export function isCuratedVibeQuery(query: string): boolean {
-  const q = query.toLowerCase()
-  return wantsSlowSad(q) || wantsFeelSomething(q) || wantsLateNight(q) || wantsDreamcore(q) ||
-    wantsEighties(q) || wantsHiddenGems(q) || wantsUnseenClassic(q) || wantsGirlhood(q) || wantsCalm(q) || wantsChaos(q) || wantsDark(q) || wantsStrange(q) || wantsMumblecore(q)
+  const { wanted } = matchKeywords(query)
+  return wanted.length > 0 && wanted.every(k => !REST_OF_KEYWORD[k.name])
 }
 
 function tokenize(text: string): string[] {
@@ -202,28 +222,17 @@ const wantsMusical = (q: string) => /\bmusicals?\b/.test(q)
 const isMusical = (m: Movie) =>
   m.genres.includes('Music') || m.keywords.some(k => k.toLowerCase().includes('musical'))
 
-// "laugh" → comedies only (hard genre filter).
-const wantsComedy = (q: string) => /\blaugh(s|ing)?\b/.test(q)
-
-// "fun" / "funny" / "light" / "feel-good" → genuinely light films only: must be
+// The rest of "fun" and "funny", after the picks: genuinely light films. Must be
 // Comedy / Family / Music, and must NOT carry Drama, Horror or Thriller (a
 // comedy-drama like The Worst Person in the World or Elizabethtown isn't "fun").
 // Animation is out entirely (Watership Down, Dumbo, Song of the Sea, Nausicaä
 // kept leaking in), and so are documentaries unless a doc is asked for.
 const FUN_LIGHT_GENRES = new Set(['Comedy', 'Family', 'Music'])
 const NOT_FUN_GENRES = new Set(['Drama', 'Horror', 'Thriller', 'Animation'])
-const wantsFun = (q: string) =>
-  /\b(fun|funny|light|light-?hearted|feel-?good|feelgood|easygoing)\b/.test(q)
 const isFun = (m: Movie, allowDocs = false) =>
   m.genres.some(g => FUN_LIGHT_GENRES.has(g)) &&
   !m.genres.some(g => NOT_FUN_GENRES.has(g)) &&
   (allowDocs || !m.genres.includes('Documentary'))
-
-// "horror" / "scary" / "terrified" / "creepy" / "halloween" (and friends) →
-// Horror genre only, plus a few hand-picked non-Horror films (HORROR_EXTRA in
-// vibes.ts, e.g. Watership Down).
-const wantsHorror = (q: string) =>
-  /\b(horrors?|scary|scarier|scariest|scared|frighten(ing|ed)?|horrif(ying|ic)|terror|terrif(y|ying|ied)|creepy|bloody|spook(y|ie|ier)?|halloween)\b/.test(q)
 
 // "happy" / "joy" / "merry" → pure comedies only: Comedy genre without Drama,
 // so bittersweet dramedies don't leak into upbeat queries. Films that pass the
@@ -233,83 +242,14 @@ const PURE_COMEDY_EXCLUDE = new Set(['Southland Tales'])
 const isPureComedy = (m: Movie) =>
   m.genres.includes('Comedy') && !m.genres.includes('Drama') && !PURE_COMEDY_EXCLUDE.has(m.title)
 
-// "mumblecore" (and close cousins) → only films on the manual curated list.
-// Cousins: the genre's hallmarks (improvised/conversational dialogue, everyday
-// relationship struggles among young adults), how it's made (DIY, low budget,
-// indie) and its era/scene (early 2000s, indie sleaze).
-const wantsMumblecore = (q: string) =>
-  /\b(mumblecore|indies?|lo-?fi|naturalistic|improv(ised|isation|ization)?|conversational|diy|low[\s-]?budget|everyday relationships?|relationship struggles?|young adults?|early (2000s|two thousands|noughties|aughts)|indie sleaze)\b/.test(q)
-
-// "calm" / "relaxed" (and friends) → only films on the manual calm list
-// (lib/vibes.ts).
-const wantsCalm = (q: string) =>
-  /\b(calm|calming|relax(ed|ing)?|soothing|chill|gentle|quiet)\b/.test(q)
-
-// "chaos" / "wild" / "shocking" (and friends) → only films on the manual
-// chaos list (lib/vibes.ts). "cahotic" kept on purpose — favourite typo.
-const wantsChaos = (q: string) =>
-  /\b(chaos|chaotic|cahotic|havoc|anarchy|anarchic|wild|shock(ing|ed)?|unhinged|crazy|feral)\b/.test(q)
-
-// "dark" / "bleak" / "hopeless" (and friends) → only films on the manual
-// dark list (lib/vibes.ts).
-const wantsDark = (q: string) =>
-  /\b(dark|bleak|sinister|ominous|cold|miserable|hopeless|feel bad)\b/.test(q)
-
-// "dreamcore" → only films on the manual dream-logic / liminal list (vibes.ts).
-const wantsDreamcore = (q: string) =>
-  /\bdream\s?core\b|\bfeels? like (a|being in a) dream\b/.test(q)
-
-// "best films of the 80s" → the hand-curated 80s list, not the raw decade sort.
-// Only fires when "best" accompanies the decade, so plain "80s" / "80s horror"
-// still run the normal decade search.
-const wantsEighties = (q: string) => /\bbest\b[\s\S]*\b(80s|eighties|1980s)\b/.test(q)
-
-// "a hidden gem" → the hand-curated gems list (vibes.ts), not the dynamic
-// bottom-15%-votes filter. Only "hidden gem(s)"; other obscure cues
-// ("obscure", "underrated", "cult") still use the dynamic fame filter.
-const wantsHiddenGems = (q: string) => /\bhidden gems?\b/.test(q)
-
-// "a classic I haven't seen" → the hand-curated classics list (vibes.ts).
-// Needs "classic" plus a not-seen cue, so a plain "classic" still runs the
-// open ≤1980 search. Also "unseen classic(s)".
-const wantsUnseenClassic = (q: string) =>
-  /\bclassics?\b[\s\S]*\b(haven['’]?t|have not|never|not)\s+(seen|watched)\b/.test(q) ||
-  /\bunseen classics?\b/.test(q)
-
-// "something for the girls" (the landing prompt), "girlhood" → the
-// hand-curated girlhood list.
-const wantsGirlhood = (q: string) => /\bgirlhood\b|\bfor the girls\b/.test(q)
-
-// "late night, can't sleep" / "insomnia" / "3am" → only films on the manual
-// quiet-nocturnal-drift list (lib/vibes.ts), hand-curated by Federica.
-const wantsLateNight = (q: string) =>
-  /\b(late night|late-night|can'?t sleep|cannot sleep|insomnia|insomniac|sleepless|3 ?am|wide awake|nocturnal|wee hours|middle of the night)\b/.test(q)
-
-// "I want to feel something" / "feel something" → only films on the manual
-// feel-something list (lib/vibes.ts), hand-curated by Federica.
-const wantsFeelSomething = (q: string) =>
-  /\b(feel something|want to feel|feel alive|feel things|make me feel|move me|make me (cry|sob|weep)|something to cry to|want to cry|need a (good )?cry)\b/.test(q)
-
-// "slow and sad" / "sad" / "melancholy" (and friends) → only films on the
-// manual slow-and-sad list (lib/vibes.ts), hand-curated by Federica.
-const wantsSlowSad = (q: string) =>
-  /\b(sad|saddest|slow and sad|melancholy|melancholic|melancholia|wistful|bittersweet|mournful|sombre|somber|tearjerker|heart-?breaking|quietly devastating)\b/.test(q)
-
 // "70s vibes" → the whole 1970s decade (parseDecade already restricts the year),
 // but with the six SEVENTIES_PIN titles pulled to the top and the over-famous
 // SEVENTIES_BLOCK titles hidden. Not a closed list — the rest of the decade still
 // shows below the pins.
 const wantsSeventiesVibes = (q: string) => /\b(70s|seventies)\s+vibes?\b/.test(q)
 
-// "strange" / "surreal" / "weird" (and friends) → only films on the manual
-// strange list (lib/vibes.ts), not the noisy auto "strange" mood.
-const wantsStrange = (q: string) =>
-  /\b(strange|surreal|surrealist|weird|bizarre|dreamlike|uncanny|trippy|psychedelic|experimental|off-?beat|off-?kilter|lynchian|mind-?bending)\b/.test(q)
-
-// Christmas films are hidden unless the query is explicitly festive; then only
-// they show. Matched on the "christmas" keyword.
-const CHRISTMAS_CUES = ['christmas', 'xmas', 'festive', 'winter']
-const wantsChristmas = (q: string) => CHRISTMAS_CUES.some(c => matchesCue(c, q))
+// Christmas films are hidden unless the query is festive or they were picked for
+// the keyword that was asked for. Matched on the "christmas" keyword.
 const isChristmasFilm = (m: Movie) => m.keywords.some(k => k.toLowerCase().includes('christmas'))
 
 function matchesCue(cue: string, fullQuery: string): boolean {
@@ -335,6 +275,7 @@ const LANGUAGE_TRIGGERS: Record<string, LangCue> = {
   // French films are French-language; France co-produces a lot of foreign
   // cinema, so country FR is too noisy — match by language only.
   french: { lang: 'fr' }, france: { lang: 'fr' },
+  anime: { lang: 'ja' }, ghibli: { lang: 'ja' },
   japanese: { lang: 'ja', country: 'JP' }, japan: { lang: 'ja', country: 'JP' },
   korean: { lang: 'ko', country: 'KR' }, korea: { lang: 'ko', country: 'KR' },
   spanish: { lang: 'es' }, spain: { lang: 'es', country: 'ES' },
@@ -425,37 +366,58 @@ function wantsBlackAndWhite(fullQuery: string): boolean {
   return BW_CUES.some(c => fullQuery.includes(c))
 }
 
-function scoreMovie(movie: Movie, query: string, targetMoods: Set<string>): number {
+// Everyday words that say nothing about a film. Without this, "something good"
+// would favour anyone called Goodman.
+const FILLER_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'for', 'with', 'from', 'that', 'this', 'some', 'something', 'anything',
+  'movie', 'movies', 'film', 'films', 'watch', 'watching', 'tonight', 'want', 'feel', 'feels', 'feeling',
+  'like', 'make', 'makes', 'good', 'great', 'best', 'really', 'very', 'not', 'but', 'seen', 'haven\'t',
+])
+
+// How well a film matches the words of a search (leaving out the ones that led to
+// a hand-picked keyword). Star ratings deliberately play
+// no part: they decide which films get in (3 and up), not where they appear.
+// Films with the same score are shuffled in search().
+function scoreMovie(movie: Movie, query: string, moodCues: string[][]): number {
   let score = 0
-  const tokens = tokenize(query)
-  const namesLower = [movie.director, ...movie.actors].filter(Boolean).join(' | ').toLowerCase()
+  const names = [movie.director, ...movie.actors].filter(Boolean).join(' | ').toLowerCase()
   const keywordsLower = movie.keywords.map(k => k.toLowerCase())
   const genresLower = movie.genres.map(g => g.toLowerCase())
 
-  // Mood match — primary signal
-  for (const mood of targetMoods) {
-    if (movie.moods.includes(mood)) score += 4
+  // Mood match — primary signal. One word can map to several moods; any of them
+  // will do, so films with all of them don't always come out on top.
+  for (const moods of moodCues) {
+    if (moods.some(mood => movie.moods.includes(mood))) score += 4
   }
 
-  // Cast / director / keyword / genre match (film titles intentionally excluded)
-  for (const token of tokens) {
-    if (token.length < 3) continue
-    if (namesLower.includes(token)) score += 3
-    if (keywordsLower.some(k => k.includes(token))) score += 1
-    if (genresLower.some(g => g.includes(token))) score += 2
+  // Cast / director / genre / keyword match (film titles intentionally
+  // excluded). Each word counts once, at its strongest. Words that already
+  // filter the results (decades, countries, themes) don't count again.
+  for (const token of new Set(tokenize(query))) {
+    if (token.length < 3 || FILLER_WORDS.has(token) || /^\d/.test(token)) continue
+    if (LANGUAGE_TRIGGERS[token] || THEME_TRIGGERS[token]) continue
+    if (new RegExp(`\\b${escapeRegex(token)}\\b`).test(names)) score += 3
+    else if (genresLower.some(g => g.includes(token))) score += 2
+    else if (keywordsLower.some(k => k.includes(token))) score += 1
   }
-
-  // Decade is applied as a hard filter in search(); no scoring needed here.
-  const fullQuery = query.toLowerCase()
 
   // Runtime cues
+  const fullQuery = query.toLowerCase()
   if (/\bshort\b|\bquick\b|under 90|90 min/.test(fullQuery) && movie.runtime && movie.runtime < 90) score += 3
   if (/\blong\b|\bepic\b/.test(fullQuery) && movie.runtime && movie.runtime > 150) score += 2
 
-  // Boost by personal rating — your taste IS the filter
-  score += movie.rating * 0.8
-
   return score
+}
+
+// A fair shuffle. (Sorting by `Math.random() - 0.5` isn't one: it leaves films
+// near where they started, and movies.json starts with the 5★ ones.)
+export function shuffle<T>(items: T[]): T[] {
+  const out = [...items]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
 }
 
 export function useMovieSearch() {
@@ -481,37 +443,33 @@ export function useMovieSearch() {
     return { obscureMax: at(0.15), famousMin: at(0.85) }
   }, [allMovies])
 
-  const search = useCallback((query: string): Movie[] => {
-    if (!query.trim() || allMovies.length === 0) return []
+  // Which films have been on screen since the page loaded, and in which search.
+  // Among equal matches, films not shown yet come first, then the ones shown
+  // longest ago.
+  const shownIn = useRef(new Map<string, number>())
+  const searchCount = useRef(0)
+  const markShown = useCallback((movies: Movie[]) => {
+    for (const m of movies) shownIn.current.set(m.id, searchCount.current)
+  }, [])
+  const lastShown = (m: Movie) => shownIn.current.get(m.id) ?? 0
 
-    const tokens = tokenize(query)
+  const run = useCallback((query: string, useKeywords: boolean): Movie[] => {
     const fullQuery = query.toLowerCase()
+    // Hand-picked keywords first; the rest of the query goes through the
+    // automatic moods, themes and genres below.
+    const { wanted, unwanted, rest } = useKeywords ? matchKeywords(query) : { wanted: [], unwanted: [], rest: fullQuery }
+    const tokens = tokenize(rest)
     const decade = parseDecade(query)
-    const wantFame = fame ? detectFame(fullQuery) : null
-    const { langs, countries } = detectLangCountry(tokens, fullQuery)
+    const wantFame = fame ? detectFame(rest) : null
+    const { langs, countries } = detectLangCountry(tokenize(query), fullQuery)
     const bw = wantsBlackAndWhite(fullQuery)
-    const themes = detectThemes(fullQuery)
-    const classic = wantsClassic(fullQuery)
+    const themes = detectThemes(rest)
+    const classic = wantsClassic(rest)
     const documentary = wantsDocumentary(fullQuery)
-    const festive = wantsChristmas(fullQuery)
+    const asked: Asked = { documentary, comedy: wanted.length > 1 || /\bcomed(y|ies)\b/.test(fullQuery) }
+    const keywordsMet = (m: Movie) => wanted.filter(k => fitsKeyword(m, k, asked)).length
     const musical = wantsMusical(fullQuery)
-    const comedy = wantsComedy(fullQuery)
-    const fun = wantsFun(fullQuery)
-    const horror = wantsHorror(fullQuery)
-    const pureComedy = wantsPureComedy(fullQuery)
-    const mumblecore = wantsMumblecore(fullQuery)
-    const calm = wantsCalm(fullQuery)
-    const chaos = wantsChaos(fullQuery)
-    const dark = wantsDark(fullQuery)
-    const strange = wantsStrange(fullQuery)
-    const slowSad = wantsSlowSad(fullQuery)
-    const feelSomething = wantsFeelSomething(fullQuery)
-    const lateNight = wantsLateNight(fullQuery)
-    const dreamcore = wantsDreamcore(fullQuery)
-    const eighties = wantsEighties(fullQuery)
-    const hiddenGems = wantsHiddenGems(fullQuery)
-    const unseenClassic = wantsUnseenClassic(fullQuery)
-    const girlhood = wantsGirlhood(fullQuery)
+    const pureComedy = wantsPureComedy(rest)
     const seventies = wantsSeventiesVibes(fullQuery)
     // "something italian" → the Italian-language filter is active (langs has 'it');
     // pin the curated picks to the top and block the Zhivago co-production leak.
@@ -519,23 +477,25 @@ export function useMovieSearch() {
     // "…I haven't seen" → surface obscure picks first (ascending popularity)
     const obscureFirst = /haven'?t\s+(seen|watched|heard)|never\s+seen|unseen|underseen/.test(fullQuery)
     const targetMoods = new Set<string>()
+    const moodCues: string[][] = [] // the same moods, kept per word that asked for them
 
     // Map query words → moods
     for (const token of tokens) {
       const m = MOOD_TRIGGERS[token]
-      if (m) m.forEach(x => targetMoods.add(x))
+      if (m) { m.forEach(x => targetMoods.add(x)); moodCues.push(m) }
       const g = GENRE_TRIGGERS[token]
-      if (g) g.forEach(x => targetMoods.add(x))
+      if (g) { g.forEach(x => targetMoods.add(x)); moodCues.push(g) }
     }
 
     // Also check multi-word phrases
     for (const [phrase, moods] of Object.entries(MOOD_TRIGGERS)) {
-      if (phrase.includes(' ') && fullQuery.includes(phrase)) {
+      if (phrase.includes(' ') && rest.includes(phrase)) {
         moods.forEach(x => targetMoods.add(x))
+        moodCues.push(moods)
       }
     }
 
-    const scored = allMovies
+    const anyMatch = allMovies
       .filter(m => m.rating >= 3)
       .filter(m => decade === null || Math.floor(m.year / 10) * 10 === decade)
       .filter(m => {
@@ -544,7 +504,7 @@ export function useMovieSearch() {
           m.countries.some(c => countries.has(c))
       })
       .filter(m => {
-        if (hiddenGems || unseenClassic || girlhood || !wantFame || !fame) return true
+        if (!wantFame || !fame) return true
         if (typeof m.voteCount !== 'number') return false
         return wantFame === 'obscure'
           ? m.voteCount <= fame.obscureMax
@@ -554,37 +514,14 @@ export function useMovieSearch() {
       // classic = 1980 or earlier
       .filter(m => !classic || m.year <= CLASSIC_MAX_YEAR)
       .filter(m => !documentary || (m.genres.includes('Documentary') && !isDocumentaryBlock(m.title, m.year)))
-      // christmas films only surface for festive queries; hidden otherwise —
-      // except explicit curated vibe picks (The Green Knight has a "christmas"
-      // keyword but belongs to the chaos list)
-      .filter(m => (festive ? isChristmasFilm(m) : calm || chaos || dark || strange || slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || unseenClassic || girlhood || !isChristmasFilm(m)))
+      // Any of the keywords will do for now; see `matches` below
+      .filter(m => wanted.length === 0 || keywordsMet(m) > 0)
+      .filter(m => !unwanted.some(k => fitsKeyword(m, k, asked)))
+      .filter(m => !isChristmasFilm(m) || wanted.some(k => k.name === 'festive' || isPick(m, k)))
       // "musical" → real musicals only
       .filter(m => !musical || isMusical(m))
-      // "laugh" → comedies only
-      .filter(m => !comedy || m.genres.includes('Comedy'))
-      // "fun" / "funny" / "light" → light genres only (no epics, docs, etc.)
-      // "a funny documentary": docs are normally excluded from fun; let them in
-      // when a documentary is what's asked for (same genre rules otherwise).
-      .filter(m => !fun || isFun(m, documentary))
-      // "scary" / "creepy" / "halloween" → horror only
-      .filter(m => !horror || m.genres.includes('Horror') || isHorrorExtra(m.title, m.year))
       // "happy" / "joy" / "merry" → pure comedies only (no Drama)
       .filter(m => !pureComedy || isPureComedy(m))
-      // "mumblecore" → manual curated list only
-      .filter(m => !mumblecore || isMumblecore(m.title, m.year))
-      // "calm" / "chaos" → manual curated vibe lists only
-      .filter(m => !calm || isCalm(m.title, m.year))
-      .filter(m => !chaos || isChaos(m.title, m.year))
-      .filter(m => !dark || isDark(m.title, m.year))
-      .filter(m => !strange || isStrange(m.title, m.year))
-      .filter(m => !slowSad || isSlowSad(m.title, m.year))
-      .filter(m => !feelSomething || isFeelSomething(m.title, m.year))
-      .filter(m => !lateNight || isLateNight(m.title, m.year))
-      .filter(m => !dreamcore || isDreamcore(m.title, m.year))
-      .filter(m => !eighties || isEighties(m.title, m.year))
-      .filter(m => !hiddenGems || isHiddenGems(m.title, m.year))
-      .filter(m => !unseenClassic || isUnseenClassic(m.title, m.year))
-      .filter(m => !girlhood || isGirlhood(m.title, m.year))
       // "70s vibes" hides the over-famous titles (both Godfathers, Jaws)
       .filter(m => !seventies || !isSeventiesBlock(m.title, m.year))
       // "something italian" hides Doctor Zhivago (leaks in as an Italian co-production)
@@ -596,20 +533,29 @@ export function useMovieSearch() {
           return [...themes].some(t => new RegExp(`\\b${escapeRegex(t)}\\b`).test(kl))
         })
       })
-      // A curated slow-and-sad pick stays in even if it lacks the sad/languid
-      // moods (Small Body, Honeyland, High Life aren't mood-tagged) — the list
-      // itself is the filter, so don't let targetMoods prune it further.
-      .filter(m => slowSad || feelSomething || lateNight || dreamcore || eighties || hiddenGems || unseenClassic || girlhood || mumblecore || (horror && isHorrorExtra(m.title, m.year)) || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
-      // Small random jitter (< the 0.4 half-star step) so tied films — e.g. all
-      // the 5★ ones when nothing in the query is recognised — shuffle instead of
-      // always resolving to alphabetical order.
-      .map(m => ({ movie: m, score: scoreMovie(m, query, targetMoods) + Math.random() * 0.35 }))
-      .filter(({ score }) => score > 2)
-      .sort((a, b) => obscureFirst
-        ? ((a.movie.voteCount ?? Infinity) - (b.movie.voteCount ?? Infinity)) || (Math.random() - 0.5)
-        : b.score - a.score)
+      // With a hand-picked keyword, moods only affect the order: the list is the filter
+      .filter(m => wanted.length > 0 || targetMoods.size === 0 || m.moods.some(mood => targetMoods.has(mood)))
 
-    const ordered = scored.map(({ movie }) => movie)
+    // Asked for two things at once ("queer romance")? Show only films that are
+    // both, unless there are too few to fill a page: then they just come first.
+    const both = anyMatch.filter(m => keywordsMet(m) === wanted.length)
+    const matches = both.length >= 5 ? both : anyMatch
+
+    // Best match first; equal matches are shuffled, with recently shown films
+    // last. "…I haven't seen" goes by how few people have seen a film instead.
+    // Films that fit more of the keywords lead, and within a broad keyword the picks
+    // come before the rest unless other words in the query say otherwise.
+    searchCount.current++
+    const scoreOf = (m: Movie) =>
+      scoreMovie(m, rest, moodCues) +
+      keywordsMet(m) * 20 +
+      (wanted.some(k => isPick(m, k)) ? 1 : 0)
+    const ordered = shuffle(matches)
+      .map(m => ({ movie: m, score: scoreOf(m), shown: lastShown(m) }))
+      .sort((a, b) => obscureFirst
+        ? (a.shown - b.shown) || ((a.movie.voteCount ?? Infinity) - (b.movie.voteCount ?? Infinity) || 0)
+        : (b.score - a.score) || (a.shown - b.shown))
+      .map(({ movie }) => movie)
 
     // Documentaries: the pinned doc always sits second.
     if (documentary) {
@@ -636,9 +582,18 @@ export function useMovieSearch() {
     return ordered
   }, [allMovies, fame])
 
+  const search = useCallback((query: string): Movie[] => {
+    if (!query.trim() || allMovies.length === 0) return []
+    const found = run(query, true)
+    // Nothing on the hand-picked list is, say, Korean: use the automatic moods
+    // rather than show an empty page
+    return found.length ? found : run(query, false)
+  }, [allMovies, run])
+
   const random = useCallback((): Movie[] => {
+    searchCount.current++
     const pool = allMovies.filter(m => m.rating >= 4)
-    return [...pool].sort(() => Math.random() - 0.5)
+    return shuffle(pool).sort((a, b) => lastShown(a) - lastShown(b))
   }, [allMovies])
 
   // Direct lookup by Letterboxd id (the `id` field in movies.json), for
@@ -656,5 +611,5 @@ export function useMovieSearch() {
     [allMovies]
   )
 
-  return { search, random, byId, christmas, loading, total: allMovies.length }
+  return { search, random, markShown, byId, christmas, loading, total: allMovies.length }
 }

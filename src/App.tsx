@@ -6,7 +6,7 @@ import { HeroTitle, introClipUrls } from './components/HeroTitle'
 import { Loader } from './components/Loader'
 import { MovieResult } from './components/MovieResult'
 import { MovieCard } from './components/MovieCard'
-import { useMovieSearch, isCuratedVibeQuery } from './hooks/useMovieSearch'
+import { shuffle, useMovieSearch, isCuratedVibeQuery } from './hooks/useMovieSearch'
 import type { Movie } from './hooks/useMovieSearch'
 import { useTheme } from './hooks/useDaylight'
 import { isChristmasSeasonOpen } from './lib/christmas'
@@ -34,7 +34,7 @@ const PLACEHOLDER_MOODS = [
 ]
 
 export default function App() {
-  const { search, random, christmas, loading } = useMovieSearch()
+  const { search, random, markShown, christmas, loading } = useMovieSearch()
   // Seasonal "Christmas Movies" button; auto-retires on 5 Jan 2027.
   // Hidden for now to unclutter the start screen: flip SHOW_CHRISTMAS to bring it back.
   const SHOW_CHRISTMAS = false
@@ -143,11 +143,17 @@ export default function App() {
     }
   }, [results, hasSearched])
 
+  // Note which films have been on screen, so the next search leads with others
+  useEffect(() => {
+    if (!hasSearched) return
+    markShown(isMobile ? results.slice(cardIndex, cardIndex + 1) : results.slice(0, visibleCount))
+  }, [hasSearched, results, isMobile, cardIndex, visibleCount, markShown])
+
   // Advance the mobile deck; when it runs out, reshuffle and keep going
   function nextMovie() {
     const ni = cardIndex + 1
     if (ni >= results.length) {
-      setResults([...results].sort(() => Math.random() - 0.5))
+      setResults(shuffle(results))
       setCardIndex(0)
     } else {
       setCardIndex(ni)

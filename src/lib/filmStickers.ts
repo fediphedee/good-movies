@@ -125,4 +125,7 @@ export const FILM_STICKERS: Record<string, 'masterpiece' | 'great' | 'hidden_gem
   '1VPm': 'hidden_gem', // The Englishman Who Went Up a Hill But Came Down a Mountain (1995)
   '1xcg': 'hidden_gem', // An Education (2009)
   '1RNm': 'none', // Titus (1999)
+  'Arw0': 'extra_tears', // Aftersun (2022)
+  'woVy': 'extra_tears', // Hamnet (2025)
+  'kjMW': 'extra_tears', // Guillermo del Toro's Pinocchio (2022)
 }

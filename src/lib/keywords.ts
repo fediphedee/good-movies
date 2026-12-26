@@ -608,6 +608,16 @@ export const KEYWORDS: Keyword[] = [
       'MBDY', // Sister Midnight (2024)
       'vAZ6', // Small Body (2021)
       '1Qg2', // Tokyo Godfathers (2003)
+      '28Za', // Stranger Than Fiction (2006)
+      'lx5a', // After Yang (2021)
+      '3Ic6', // Song of the Sea (2014)
+      'lXFe', // Fanny and Alexander (1984)
+      'sG9O', // Station Eleven (2021)
+      '8AvY', // Lost Soul: The Doomed Journey of Richard Stanley's Island of Dr. Moreau (2014)
+      '1IGQ', // Moon (2009)
+      'nzoW', // Pig (2021)
+      '1VPm', // The Englishman Who Went Up a Hill But Came Down a Mountain (1995)
+      '1xcg', // An Education (2009)
     ],
   },
   {

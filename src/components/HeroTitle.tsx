@@ -55,12 +55,10 @@ function heroClipUrls(dark: boolean): string[] {
     .map(asset)
 }
 
-// Mobile shows a static poster frame behind "watching" rather than autoplaying
-// film: iOS can't be relied on to autoplay inline (Low Power Mode blocks it
-// outright), so the poster fills the first-land gap and the clip plays on the
-// first gesture — tapping a word, or the theme toggle, which is exactly why
-// playback already works after a light/dark switch. Frames chosen from the
-// watching clip: light @1.5s, dark @0.5s.
+// Mobile plays the one 'watching' clip, over a static poster frame. iOS can't be
+// relied on to autoplay inline (Low Power Mode blocks it outright), so the
+// poster fills the gap until it does, or until the first touch anywhere on the
+// page. Frames chosen from the watching clip: light @1.5s, dark @0.5s.
 const MOBILE_POSTER = {
   light: '/movies-stills/watching-placeholder.png',
   dark: '/videos/watching-dark-poster.jpg',
@@ -112,11 +110,9 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
   useEffect(() => {
     if (!revealed) return
 
-    // Mobile: no autoplay flourish. Light "watching" so its poster frame shows
-    // at once (the <video poster> renders with no playback needed); the clip
-    // itself plays on the first gesture — a tap, or the theme toggle — which is
-    // why it already plays after a light/dark switch. Static, so it's also
-    // reduced-motion friendly, and nothing here waits on a download.
+    // Mobile: no flashing sequence. Light "watching" so its poster frame shows
+    // at once (the <video poster> renders with no playback needed), and the clip
+    // loops over it as soon as the phone allows. Nothing waits on a download.
     if (mobile) { setActive('watching'); return () => setActive(null) }
 
     const reduce =
@@ -151,10 +147,31 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
     if (!v) return
     if (!activeClip) { v.pause(); return }
     const full = asset(activeClip)
+    // React only sets muted as a property; iOS also looks for the attribute
+    // when it decides whether a video may start by itself.
+    v.defaultMuted = true
+    v.muted = true
     if (v.getAttribute('src') !== full) { v.src = full; v.load() }
     v.currentTime = 0
-    const p = v.play()
-    if (p) p.catch(() => {})
+    const play = () => { if (v.paused && !document.hidden) v.play()?.catch(() => {}) }
+    play()
+
+    // Phones can refuse that first play (Low Power Mode, data savers) or pause
+    // the clip when the page goes to the background. Try again once it has
+    // loaded, on coming back to the page, and on a touch anywhere: a touch is
+    // what iOS needs to allow it.
+    v.addEventListener('canplay', play)
+    window.addEventListener('pageshow', play)
+    document.addEventListener('visibilitychange', play)
+    document.addEventListener('touchend', play, { passive: true })
+    document.addEventListener('click', play)
+    return () => {
+      v.removeEventListener('canplay', play)
+      window.removeEventListener('pageshow', play)
+      document.removeEventListener('visibilitychange', play)
+      document.removeEventListener('touchend', play)
+      document.removeEventListener('click', play)
+    }
   }, [activeClip])
 
   // Centre the (behind-everything) clip layer on the active word. Re-runs on

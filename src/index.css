@@ -182,28 +182,6 @@
 /* link: bare text — fg label; hover → accent + underline; disabled → muted */
 .rgm-btn-link { padding: 12px 28px !important; background: none !important; border: none !important; color: var(--fg) !important; cursor: pointer; }
 .rgm-btn-link:disabled { color: var(--muted) !important; }
-/* secondary: white fill, black label in both themes; light adds a black outline
-   so it holds against the cream page. Type and height match the "Try asking"
-   buttons. Used by "Surprise me". */
-.rgm-btn-secondary {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 36px;
-  padding: 0 16px;
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.025em;
-  white-space: nowrap;
-  color: #0F0F0F;
-  background: #FFFFFF;
-  border: none;
-  box-shadow: 0 0 0 1px #0F0F0F; /* outside the box, like the suggestion buttons */
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-:root[data-theme='dark'] .rgm-btn-secondary { box-shadow: 0 0 0 1px #FFFFFF; }
-.rgm-btn-secondary:disabled { opacity: 0.4; cursor: default; }
 /* chip: an outlined pill, used by the Lights up/down toggle */
 .rgm-chip {
   display: inline-flex; align-items: center; justify-content: center;
@@ -227,7 +205,6 @@
   .rgm-btn-christmas:hover:not(:disabled) { background-color: #8f2740 !important; }
   .rgm-btn-ghost:hover:not(:disabled) { border-color: transparent !important; background: transparent !important; }
   .rgm-btn-link:hover:not(:disabled) { color: var(--accent) !important; text-decoration: underline; }
-  .rgm-btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, #FFFFFF 88%, black); }
   .rgm-chip:hover:not(:disabled) { color: var(--fg); border-color: var(--fg); }
 }
 /* Pressed state — tap/click feedback, 20% darker than each button's default
@@ -240,7 +217,6 @@
 .rgm-btn-christmas:active:not(:disabled) { background-color: color-mix(in srgb, #be2740 80%, black) !important; }
 .rgm-btn-ghost:active:not(:disabled) { border-color: color-mix(in srgb, var(--fg) 80%, black) !important; color: color-mix(in srgb, var(--fg) 80%, black) !important; }
 .rgm-btn-link:active:not(:disabled) { color: color-mix(in srgb, var(--fg) 80%, black) !important; }
-.rgm-btn-secondary:active:not(:disabled) { background: color-mix(in srgb, #FFFFFF 80%, black); }
 
 /* Desktop result cards: no dividers at rest; the whole card is one link. On
    hover an outline appears, the poster zooms within its frame, and a link cue
@@ -283,7 +259,6 @@
   .rgm-input { font-size: 13px; line-height: 20px; padding-block: 13px; }
   .rgm-sticker { --sticker-size: 112px; top: -2px; right: -32px; }
   /* comfortable 48px touch targets: action buttons and chips */
-  .rgm-btn-secondary,
   main button[data-kumo-component='Button'] { height: 48px !important; }
   /* nav sun-countdown chip: compact next to the logo on small screens */
   .rgm-sun-chip { padding: 8px 12px !important; font-size: 10px !important; }

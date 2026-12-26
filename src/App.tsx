@@ -234,8 +234,8 @@ export default function App() {
             compacts once results/suggestions are shown. 24px padding; the
             horizontal 24 comes from <main>. */}
         <div style={!hasSearched
-          ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }
-          : { padding: isMobile ? '24px 0 40px' : '64px 0 40px' }}>
+          ? { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0 48px' }
+          : { padding: isMobile ? '24px 0 48px' : '64px 0 48px' }}>
           <HeroTitle dark={dark} revealed={introDone} mobile={mobileIntro} />
 
           <div style={reveal}>
@@ -246,7 +246,7 @@ export default function App() {
           </div>
 
           {/* Search input */}
-          <div style={{ marginBottom: '24px', position: 'relative' }}>
+          <div style={{ position: 'relative' }}>
             {/* A textarea so long queries wrap and the box grows (see `fit`).
                 Pasted line breaks become spaces: it's still a one-line query. */}
             <textarea
@@ -288,15 +288,10 @@ export default function App() {
             </button>
           </div>
 
-          {/* Submit — the primary "find a film" action now lives as the search icon
-              inside the input above. Here: the seasonal Christmas shortcut,
-              then "Surprise me" as the secondary button. */}
-          <div style={isMobile
-            ? { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', width: '100%' }
-            : { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
-            {/* Seasonal: a festive shortcut to the curated Christmas list.
-                Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
-            {christmasOpen && (
+          {/* Seasonal: a festive shortcut to the curated Christmas list.
+              Renders only while isChristmasSeasonOpen() — auto-retires 5 Jan 2027. */}
+          {christmasOpen && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '24px' }}>
               <Button
                 variant="primary"
                 onClick={showChristmas}
@@ -306,17 +301,8 @@ export default function App() {
               >
                 <span aria-hidden>🎄</span> Pretty Good Christmas Movies
               </Button>
-            )}
-
-            <button
-              type="button"
-              className="rgm-btn-secondary"
-              onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5); setCurated(false) }}
-              disabled={loading}
-            >
-              Surprise me
-            </button>
-          </div>
+            </div>
+          )}
           </div>
         </div>
 
@@ -347,6 +333,14 @@ export default function App() {
                   {p}
                 </Button>
               ))}
+              <Button
+                variant="outline"
+                className="rounded-[4px]! text-xs tracking-wide text-(--muted) border-(--divider) hover:text-(--fg) px-(--space-8)! py-(--space-4)!"
+                onClick={() => { setResults(random()); setQuery(''); setHasSearched(true); setCardIndex(0); setVisibleCount(5); setCurated(false) }}
+                disabled={loading}
+              >
+                Surprise me
+              </Button>
             </div>
           </div>
         )}

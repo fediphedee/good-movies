@@ -55,13 +55,13 @@ function heroClipUrls(dark: boolean): string[] {
     .map(asset)
 }
 
-// Mobile plays the one 'watching' clip, over a static poster frame. iOS can't be
-// relied on to autoplay inline (Low Power Mode blocks it outright), so the
-// poster fills the gap until it does, or until the first touch anywhere on the
-// page. Frames chosen from the watching clip: light @1.5s, dark @0.5s.
+// Mobile plays the one 'watching' clip, under a still that hides once it runs.
+// iOS can't be relied on to autoplay inline (Low Power Mode blocks it outright),
+// so the still fills the gap until it does, or until the first touch anywhere on
+// the page. The stills are Federica's picks, one per theme.
 const MOBILE_POSTER = {
   light: '/movies-stills/watching-placeholder.png',
-  dark: '/videos/watching-dark-poster.jpg',
+  dark: '/movies-stills/watching-placeholder-dark.avif',
 }
 function mobilePosterUrl(dark: boolean): string {
   return asset(dark ? MOBILE_POSTER.dark : MOBILE_POSTER.light)
@@ -79,6 +79,9 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
   // The word whose clip is currently revealed (hovered on desktop, tapped on
   // mobile, or lit by the opening sequence). Null = nothing revealed.
   const [active, setActive] = useState<string | null>(null)
+  // Mobile: whether the clip is really running. Until it is, a still covers the
+  // video, because iOS draws its own play button on one it won't autoplay.
+  const [playing, setPlaying] = useState(false)
   // Remember how the last interaction started, so a touch-tap toggles the
   // clip while a mouse-click doesn't fight the hover state.
   const ptr = useRef<'mouse' | 'pen' | 'touch'>('mouse')
@@ -110,9 +113,8 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
   useEffect(() => {
     if (!revealed) return
 
-    // Mobile: no flashing sequence. Light "watching" so its poster frame shows
-    // at once (the <video poster> renders with no playback needed), and the clip
-    // loops over it as soon as the phone allows. Nothing waits on a download.
+    // Mobile: no flashing sequence. Light "watching" so its still shows
+    // at once, and the clip takes over as soon as the phone allows. Nothing waits on a download.
     if (mobile) { setActive('watching'); return () => setActive(null) }
 
     const reduce =
@@ -250,10 +252,10 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
           tabIndex={-1}
           disableRemotePlayback
           controls={false}
-          // Mobile only: the chosen still frame, shown until the clip actually
-          // plays (i.e. until the first gesture). Desktop autoplays, so no
-          // poster there — a 'watching' still behind other words would be wrong.
-          poster={mobile ? mobilePosterUrl(dark) : undefined}
+          onPlaying={() => setPlaying(true)}
+          onEmptied={() => setPlaying(false)}
+          // Paused by the phone, not by us: the play button would be back
+          onPause={() => { if (activeClip) setPlaying(false) }}
           preload="none"
           style={{
             width: '100%',
@@ -262,6 +264,15 @@ export function HeroTitle({ dark, revealed, mobile = false }: { dark: boolean; r
             display: 'block',
           }}
         />
+        {/* The still belongs to 'watching', so other words get a
+            plain cover for the moment their clip takes to start. */}
+        {mobile && (
+          <span style={{ position: 'absolute', inset: 0, background: 'var(--bg)', visibility: playing ? 'hidden' : 'visible' }}>
+            {active === 'watching' && (
+              <img src={mobilePosterUrl(dark)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            )}
+          </span>
+        )}
       </span>
 
       {WORDS.map(({ word, videoLight, videoDark }) => {
